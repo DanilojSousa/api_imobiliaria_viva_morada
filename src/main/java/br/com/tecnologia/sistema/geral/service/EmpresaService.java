@@ -4,7 +4,7 @@ import br.com.tecnologia.sistema.geral.dto.EmpresaDTO;
 import br.com.tecnologia.sistema.geral.model.EmpresaEntity;
 import br.com.tecnologia.sistema.geral.repository.EmpresaRepository;
 import br.com.tecnologia.sistema.pessoa.service.*;
-import br.com.tecnologia.sistema.produto.dto.PaginacaoDTO;
+import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;

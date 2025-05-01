@@ -1,22 +1,16 @@
 package br.com.tecnologia.sistema.pessoa.service;
 
-import br.com.tecnologia.sistema.acesso.model.UsuarioEnderecoEntity;
-import br.com.tecnologia.sistema.acesso.model.UsuarioEntity;
-import br.com.tecnologia.sistema.acesso.service.UsuarioEnderecoService;
 import br.com.tecnologia.sistema.pessoa.dto.EnderecoDTO;
 import br.com.tecnologia.sistema.pessoa.model.EnderecoEntity;
 import br.com.tecnologia.sistema.pessoa.repository.EnderecoRepository;
-import br.com.tecnologia.sistema.produto.dto.PaginacaoDTO;
-import br.com.tecnologia.sistema.produto.model.ImovelEntity;
+import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class EnderecoService {

@@ -1,10 +1,9 @@
 package br.com.tecnologia.sistema.pessoa.service;
 
 import br.com.tecnologia.sistema.pessoa.dto.CondominioDTO;
-import br.com.tecnologia.sistema.pessoa.dto.EnderecoDTO;
 import br.com.tecnologia.sistema.pessoa.model.CondominioEntity;
 import br.com.tecnologia.sistema.pessoa.repository.CondominioRepository;
-import br.com.tecnologia.sistema.produto.dto.PaginacaoDTO;
+import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

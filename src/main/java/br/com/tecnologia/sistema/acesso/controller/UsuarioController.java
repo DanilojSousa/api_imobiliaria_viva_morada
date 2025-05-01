@@ -3,7 +3,7 @@ package br.com.tecnologia.sistema.acesso.controller;
 import br.com.tecnologia.sistema.acesso.dto.UsuarioAlterarSenhaDTO;
 import br.com.tecnologia.sistema.acesso.dto.UsuarioDTO;
 import br.com.tecnologia.sistema.acesso.service.UsuarioService;
-import br.com.tecnologia.sistema.produto.dto.PaginacaoDTO;
+import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import jakarta.validation.Valid;
 import jakarta.websocket.server.PathParam;
 import lombok.RequiredArgsConstructor;

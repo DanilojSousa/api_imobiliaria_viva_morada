@@ -2,7 +2,7 @@ package br.com.tecnologia.sistema.geral.controller;
 
 import br.com.tecnologia.sistema.geral.dto.EmpresaDTO;
 import br.com.tecnologia.sistema.geral.service.EmpresaService;
-import br.com.tecnologia.sistema.produto.dto.PaginacaoDTO;
+import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import jakarta.websocket.server.PathParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
