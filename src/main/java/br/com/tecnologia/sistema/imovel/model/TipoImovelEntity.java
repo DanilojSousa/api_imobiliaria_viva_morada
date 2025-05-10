@@ -12,8 +12,6 @@ public class TipoImovelEntity implements Serializable {
     private Long tpiCodigo;
     private String tpiDescricao;
 
-    public TipoImovelEntity() {
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "tipo_imovel_seq")
     @SequenceGenerator(name = "tipo_imovel_seq", sequenceName = "produto_tipo_imovel_seq", allocationSize = 1)

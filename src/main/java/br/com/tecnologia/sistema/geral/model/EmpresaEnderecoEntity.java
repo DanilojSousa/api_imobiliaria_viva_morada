@@ -14,10 +14,6 @@ public class EmpresaEnderecoEntity implements Serializable {
     private EmpresaEntity empresa;
     private EnderecoEntity endereco;
 
-    public EmpresaEnderecoEntity() {
-        this.empresa = new EmpresaEntity();
-        this.endereco = new EnderecoEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "empresa_endereco_seq")
     @SequenceGenerator(name = "empresa_endereco_seq", sequenceName = "geral_empresa_endereco_seq", allocationSize = 1)

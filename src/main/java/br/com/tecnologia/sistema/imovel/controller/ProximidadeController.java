@@ -16,6 +16,7 @@ public class ProximidadeController {
 
     @Autowired
     private ProximidadeService dao;
+
     @GetMapping(path = "/getAllPorImvCodigo")
     public ResponseEntity<List<ProximidadeDTO>> getAllPorImvCodigo(@RequestParam Long imvCodigo){
         return ResponseEntity.ok(dao.getAllPorImvCodigo(imvCodigo));
@@ -35,7 +36,7 @@ public class ProximidadeController {
     public ResponseEntity<Page<ProximidadeDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
         return ResponseEntity.ok(dao.getAllPaginado(paginacao));
     }
-    @GetMapping(path = "/delete")
+    @DeleteMapping(path = "/delete")
     public void delete(@RequestParam Long prxCodigo){
         dao.delete(prxCodigo);
     }

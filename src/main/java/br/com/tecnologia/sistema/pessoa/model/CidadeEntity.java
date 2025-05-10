@@ -14,16 +14,6 @@ public class CidadeEntity implements Serializable {
     private String cidDescricao;
     private EstadoEntity estado;
 
-    public CidadeEntity() {
-        estado = new EstadoEntity();
-    }
-
-    public CidadeEntity(Long cidCodigo, String cidDescricao, EstadoEntity estado) {
-        this.cidCodigo = cidCodigo;
-        this.cidDescricao = cidDescricao;
-        this.estado = estado;
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "cidade_seq")
     @SequenceGenerator(name = "cidade_seq", sequenceName = "pessoa_cidade_seq", allocationSize = 1)

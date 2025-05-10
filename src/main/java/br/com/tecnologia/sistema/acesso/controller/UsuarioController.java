@@ -4,6 +4,7 @@ import br.com.tecnologia.sistema.acesso.dto.UsuarioAlterarSenhaDTO;
 import br.com.tecnologia.sistema.acesso.dto.UsuarioDTO;
 import br.com.tecnologia.sistema.acesso.service.UsuarioService;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
+import jakarta.annotation.security.PermitAll;
 import jakarta.validation.Valid;
 import jakarta.websocket.server.PathParam;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping(path = "/usuario")
-@RequiredArgsConstructor
 public class UsuarioController {
 	@Autowired
 	private UsuarioService dao;
@@ -34,19 +34,18 @@ public class UsuarioController {
 	public ResponseEntity<UsuarioDTO> getByIdDTO(@RequestParam Long usrCodigo) {
 		return new ResponseEntity<>(dao.getByIdDTO(usrCodigo), HttpStatus.OK);
 	}
-	@PutMapping("/alterarSenha")
-	public void alterarSenha(@RequestBody @Valid UsuarioAlterarSenhaDTO usuarioAlterarSenhaDTO) {
-		dao.aletrarSenha(usuarioAlterarSenhaDTO);
-	}
+
 	@GetMapping(path = "/desativar")
 	public void desativar(@RequestParam Long usrCodigo){
 		dao.desativar(usrCodigo);
 	}
+
 	@PostMapping(path = "/getAllPaginado")
 	public ResponseEntity<Page<UsuarioDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
 		return ResponseEntity.ok(dao.getAllPaginado(paginacao));
 	}
-	@GetMapping(path = "/delete")
+
+	@DeleteMapping(path = "/delete")
 	public void delete(@RequestParam Long usrCodigo){
 		dao.delete(usrCodigo);
 	}

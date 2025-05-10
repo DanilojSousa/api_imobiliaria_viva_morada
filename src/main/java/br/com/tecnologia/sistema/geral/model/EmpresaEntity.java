@@ -21,17 +21,13 @@ public class EmpresaEntity implements Serializable {
 	private String empIe;
 	private String empFantasia;
 	private Date empDataRegistro;
-	private Boolean empDelete;
+	private boolean empDelete;
 	private byte[] empCertificado;
 	private byte[] empLogo;
 	private SituacaoEntity situacao;
 	private String empSenhaCertificado;
 	private byte[] empIcone;
 
-	public EmpresaEntity() {
-		situacao = new SituacaoEntity();
-	}
-	
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "empresa_seq")
 	@SequenceGenerator(name = "empresa_seq", sequenceName = "geral_empresa_seq", allocationSize = 1)
@@ -87,12 +83,12 @@ public class EmpresaEntity implements Serializable {
 		this.empDataRegistro = empDataRegistro;
 	}
 
-	@Column(name = "emp_delete")
-	public Boolean getEmpDelete() {
+	@Column(name = "emp_delete", nullable = false)
+	public boolean getEmpDelete() {
 		return empDelete;
 	}
 
-	public void setEmpDelete(Boolean empDelete) {
+	public void setEmpDelete(boolean empDelete) {
 		this.empDelete = empDelete;
 	}
 

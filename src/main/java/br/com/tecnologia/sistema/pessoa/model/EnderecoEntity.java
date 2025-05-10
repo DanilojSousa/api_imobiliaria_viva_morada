@@ -20,10 +20,6 @@ public class EnderecoEntity implements Serializable {
     private CidadeEntity cidade;
     private String endCondominio;
 
-    public EnderecoEntity() {
-        cidade = new CidadeEntity();
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "endereco_seq")
     @SequenceGenerator(name = "endereco_seq", sequenceName = "pessoa_pessoa_endereco_seq", allocationSize = 1)

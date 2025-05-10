@@ -14,10 +14,6 @@ public class UsuarioEnderecoEntity implements Serializable {
     private UsuarioEntity usuario;
     private EnderecoEntity endereco;
 
-    public UsuarioEnderecoEntity() {
-        usuario = new UsuarioEntity();
-        endereco = new EnderecoEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "usuario_endereco_seq")
     @SequenceGenerator(name = "usuario_endereco_seq", sequenceName = "acesso_usuario_endereco_seq", allocationSize = 1)

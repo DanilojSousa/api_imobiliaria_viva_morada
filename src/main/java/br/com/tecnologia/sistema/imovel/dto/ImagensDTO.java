@@ -1,6 +1,7 @@
 package br.com.tecnologia.sistema.imovel.dto;
 
 import br.com.tecnologia.sistema.imovel.model.ImagensEntity;
+import br.com.tecnologia.sistema.imovel.model.ImovelImagensEntity;
 import lombok.Data;
 
 import java.util.Base64;
@@ -10,14 +11,15 @@ public class ImagensDTO {
 
     private Long imgCodigo;
     private String imgImagem;
-    private Boolean imgPrincipal;
+    private boolean imgPrincipal;
 
     public ImagensDTO() {
     }
 
-    public ImagensDTO(ImagensEntity imagens) {
-        this.imgCodigo = imagens.getImgCodigo();
-        this.imgImagem = Base64.getEncoder().encodeToString(imagens.getImgImagem());
-        this.imgPrincipal = imagens.getImgPrincipal();
+    public ImagensDTO(ImovelImagensEntity imovelImagens) {
+        this.imgCodigo = imovelImagens.getImagens().getImgCodigo();
+        this.imgImagem = Base64.getEncoder().encodeToString(imovelImagens.getImagens().getImgImagem());
+        this.imgPrincipal = imovelImagens.isImiPrincipal();
     }
+
 }

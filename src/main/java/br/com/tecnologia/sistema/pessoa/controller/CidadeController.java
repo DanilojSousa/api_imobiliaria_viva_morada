@@ -15,11 +15,6 @@ public class CidadeController {
         @Autowired
         private CidadeService dao;
 
-        @GetMapping(path = "/getAllPorEstCodigo")
-        public ResponseEntity<List<CidadeDTO>> getAllPorEstCodigo(@RequestParam(required = false) Long estCodigo){
-                return ResponseEntity.ok(dao.getAllPorEstCodigo(estCodigo));
-        }
-
         @GetMapping(path = "/getAllPorEstCodigoGeral")
         public ResponseEntity<List<CidadeDTO>> getAllPorEstCodigoGeral(@RequestParam(required = false) Long estCodigo){
                 return ResponseEntity.ok(dao.getAllPorEstCodigoGeral(estCodigo));

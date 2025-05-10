@@ -3,6 +3,7 @@ package br.com.tecnologia.sistema.imovel.controller;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import br.com.tecnologia.sistema.imovel.dto.TipoImovelDTO;
 import br.com.tecnologia.sistema.imovel.service.TipoImovelService;
+import jakarta.annotation.security.PermitAll;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -21,10 +22,7 @@ public class TipoImovelController {
     public ResponseEntity<TipoImovelDTO> salvar(@RequestBody(required = true) TipoImovelDTO tipoImovel){
         return ResponseEntity.ok(dao.salvar(tipoImovel));
     }
-    @GetMapping(path = "/getAllPorImovelAtivo")
-    public ResponseEntity<List<TipoImovelDTO>> getAllPorImovelAtivo(){
-        return ResponseEntity.ok(dao.getAllPorImovelAtivo());
-    }
+
     @GetMapping(path = "/getById")
     public ResponseEntity<TipoImovelDTO> getById(@RequestParam(required = false) Long tpiCodigo){
         return ResponseEntity.ok(dao.getByIdDTO(tpiCodigo));
@@ -34,7 +32,7 @@ public class TipoImovelController {
     public ResponseEntity<Page<TipoImovelDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
         return ResponseEntity.ok(dao.getAllPaginado(paginacao));
     }
-    @GetMapping(path = "/delete")
+    @DeleteMapping(path = "/delete")
     public void delete(@RequestParam Long tpiCodigo){
         dao.delete(tpiCodigo);
     }

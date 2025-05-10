@@ -14,10 +14,6 @@ public class UsuarioRedeSocialEntity implements Serializable {
     private UsuarioEntity usuario;
     private RedeSocialEntity redeSocial;
 
-    public UsuarioRedeSocialEntity() {
-        usuario = new UsuarioEntity();
-        redeSocial = new RedeSocialEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "usuario_rede_social_seq")
     @SequenceGenerator(name = "usuario_rede_social_seq", sequenceName = "acesso_usuario_rede_social_seq", allocationSize = 1)

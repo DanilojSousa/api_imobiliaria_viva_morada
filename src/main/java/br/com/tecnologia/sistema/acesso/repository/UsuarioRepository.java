@@ -70,4 +70,10 @@ public interface UsuarioRepository extends JpaRepository<UsuarioEntity, Long> {
 			" FROM UsuarioEntity u " +
 			" WHERE u.usrCodigo = :usrCodigo AND u.usrDelete = false ")
     byte[] getByImagem(Integer usrCodigo);
+
+	@Query("SELECT u.usrImagem " +
+			" FROM UsuarioEntity u " +
+			" WHERE u.usrCodigo = :usrCodigo ")
+    byte[] getImagemPorUsrCodigo(Long usrCodigo);
+
 }

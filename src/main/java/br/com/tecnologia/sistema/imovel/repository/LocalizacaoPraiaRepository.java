@@ -12,12 +12,12 @@ import java.util.List;
 
 @Repository
 public interface LocalizacaoPraiaRepository extends JpaRepository<LocalizacaoPraiaEntity, Long> {
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.LocalizacaoPraiaDTO(e)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.LocalizacaoPraiaDTO(e)" +
             " FROM LocalizacaoPraiaEntity e " +
             " WHERE e.lcpCodigo > 0 order by e.lcpCodigo asc ")
     Page<LocalizacaoPraiaDTO> getAllPaginado(Pageable pageable);
 
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.LocalizacaoPraiaDTO(e)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.LocalizacaoPraiaDTO(e)" +
             " FROM LocalizacaoPraiaEntity e " +
             " WHERE e.lcpCodigo > 0 order by e.lcpDescricao asc ")
     List<LocalizacaoPraiaDTO> getAll();

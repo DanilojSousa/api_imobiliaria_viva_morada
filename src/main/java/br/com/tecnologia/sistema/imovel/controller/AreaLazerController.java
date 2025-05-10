@@ -36,7 +36,7 @@ public class AreaLazerController {
     public ResponseEntity<Page<AreaLazerDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
         return ResponseEntity.ok(dao.getAllPaginado(paginacao));
     }
-    @GetMapping(path = "/delete")
+    @DeleteMapping(path = "/delete")
     public void delete(@RequestParam Long arlCodigo){
         dao.delete(arlCodigo);
     }

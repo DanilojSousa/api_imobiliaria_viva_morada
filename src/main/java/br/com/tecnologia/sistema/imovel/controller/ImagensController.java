@@ -2,6 +2,7 @@ package br.com.tecnologia.sistema.imovel.controller;
 
 import br.com.tecnologia.sistema.imovel.dto.ImagensDTO;
 import br.com.tecnologia.sistema.imovel.service.ImagensService;
+import jakarta.annotation.security.PermitAll;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpHeaders;
@@ -24,17 +25,4 @@ public class ImagensController {
         return ResponseEntity.ok(dao.getAllPorImvCodigoDTO(imvCodigo));
     }
 
-    @GetMapping(path = "/getImagem")
-    public ResponseEntity<ByteArrayResource> getImagemPorImvCodigo(@RequestParam Long imgCodigo){
-        try{
-            ByteArrayResource resource = new ByteArrayResource(dao.getImagemPorImvCodigo(imgCodigo));
-
-            return ResponseEntity.ok()
-                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"empresa_" + imgCodigo + ".png\"")
-                    .contentType(MediaType.IMAGE_PNG)
-                    .body(resource);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-    }
 }

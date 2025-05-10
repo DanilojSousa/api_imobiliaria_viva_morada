@@ -94,15 +94,17 @@ public class ImovelService {
         imovel.setUsuario(usuarioService.getById(imovelDTO.getUsuario().getUsrCodigo()));
         imovel.setEndereco(enderecoService.getById(imovelDTO.getEndereco().getEndCodigo()));
 
+        ImovelEntity imovelRetorno = dao.save(imovel);
         List<ImagensEntity> imagens;
         imagensService.deletarPorimvCodigo(imovelDTO.getImvCodigo());
-        imagens = imagensService.salvar(imovelDTO.getImagens());
+        imovelDTO.getImagens().forEach(img ->{
+            if(img.getImgCodigo() != null){
+                imovelImagensService.deletar(img.getImgCodigo());
+                imagensService.deletar(img.getImgCodigo());
+            }
+            imagensService.salvarImagens(img, imovelRetorno);
+        });
 
-        ImovelEntity imovelRetorno = dao.save(imovel);
-
-        if(imagens != null && !imagens.isEmpty()) {
-            imovelImagensService.editar(imagens, imovelRetorno);
-        }
         if(imovelDTO.getAreaLazer() != null && !imovelDTO.getAreaLazer().isEmpty()){
             salvaImovelCondominio(imovelDTO.getAreaLazer(), imovelRetorno);
         }
@@ -123,11 +125,12 @@ public class ImovelService {
         }
     }
 
-    public List<ImovelDestaqueDTO> getAllDestaque() {
-        return dao.getAllDestaque();
-    }
-    public List<ImovelDestaqueDTO> getAllLancamento(){
-        Pageable pageable = PageRequest.of(0, 6);
+//    public List<ImovelCardDTO> getAllDestaque(PaginacaoDTO page) {
+//        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
+//        return dao.getAllOportunidade(pageable).stream().toList();
+//    }
+    public List<ImovelCardDTO> getAllLancamento(PaginacaoDTO page){
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
         return dao.getAllLancamento(pageable).stream().toList();
     }
     public Page<ImovelDTO> getAllFilter(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO){
@@ -184,17 +187,17 @@ public class ImovelService {
                 pesquisaFiltradaImovelDTO.getImvDormitorio(),
                 pesquisaFiltradaImovelDTO.getImvSuite(),
                 pesquisaFiltradaImovelDTO.getImvGaragem(),
-                pesquisaFiltradaImovelDTO.getImvMinhaCasaMinhaVida(),
-                pesquisaFiltradaImovelDTO.getImvMobiliado(),
+                pesquisaFiltradaImovelDTO.isImvMinhaCasaMinhaVida(),
+                pesquisaFiltradaImovelDTO.isImvMobiliado(),
                 pesquisaFiltradaImovelDTO.getLcpCodigo(),
-                pesquisaFiltradaImovelDTO.getImvAceitaFinanciamento(),
+                pesquisaFiltradaImovelDTO.isImvAceitaFinanciamento(),
                 pesquisaFiltradaImovelDTO.getAreaTotalMaximo() != null
                         && pesquisaFiltradaImovelDTO.getAreaTotalMaximo() > 0
                         ? pesquisaFiltradaImovelDTO.getAreaTotalMaximo() : null,
                 pesquisaFiltradaImovelDTO.getAreaTotalMinimo() != null
                         && pesquisaFiltradaImovelDTO.getAreaTotalMinimo() > 0
                         ? pesquisaFiltradaImovelDTO.getAreaTotalMinimo() : null,
-                pesquisaFiltradaImovelDTO.getImvDestaque(),
+                pesquisaFiltradaImovelDTO.isImvDestaque(),
                 pageable);
     }
 
@@ -227,17 +230,17 @@ public class ImovelService {
                 pesquisaFiltradaImovelDTO.getImvDormitorio(),
                 pesquisaFiltradaImovelDTO.getImvSuite(),
                 pesquisaFiltradaImovelDTO.getImvGaragem(),
-                pesquisaFiltradaImovelDTO.getImvMinhaCasaMinhaVida(),
-                pesquisaFiltradaImovelDTO.getImvMobiliado(),
+                pesquisaFiltradaImovelDTO.isImvMinhaCasaMinhaVida(),
+                pesquisaFiltradaImovelDTO.isImvMobiliado(),
                 pesquisaFiltradaImovelDTO.getLcpCodigo(),
-                pesquisaFiltradaImovelDTO.getImvAceitaFinanciamento(),
+                pesquisaFiltradaImovelDTO.isImvAceitaFinanciamento(),
                 pesquisaFiltradaImovelDTO.getAreaTotalMaximo() != null
                         && pesquisaFiltradaImovelDTO.getAreaTotalMaximo() > 0
                         ? pesquisaFiltradaImovelDTO.getAreaTotalMaximo() : null,
                 pesquisaFiltradaImovelDTO.getAreaTotalMinimo() != null
                         && pesquisaFiltradaImovelDTO.getAreaTotalMinimo() > 0
                         ? pesquisaFiltradaImovelDTO.getAreaTotalMinimo() : null,
-                pesquisaFiltradaImovelDTO.getImvDestaque(),
+                pesquisaFiltradaImovelDTO.isImvDestaque(),
                 pageable);
     }
 
@@ -270,17 +273,17 @@ public class ImovelService {
                 pesquisaFiltradaImovelDTO.getImvDormitorio(),
                 pesquisaFiltradaImovelDTO.getImvSuite(),
                 pesquisaFiltradaImovelDTO.getImvGaragem(),
-                pesquisaFiltradaImovelDTO.getImvMinhaCasaMinhaVida(),
-                pesquisaFiltradaImovelDTO.getImvMobiliado(),
+                pesquisaFiltradaImovelDTO.isImvMinhaCasaMinhaVida(),
+                pesquisaFiltradaImovelDTO.isImvMobiliado(),
                 pesquisaFiltradaImovelDTO.getLcpCodigo(),
-                pesquisaFiltradaImovelDTO.getImvAceitaFinanciamento(),
+                pesquisaFiltradaImovelDTO.isImvAceitaFinanciamento(),
                 pesquisaFiltradaImovelDTO.getAreaTotalMaximo() != null
                         && pesquisaFiltradaImovelDTO.getAreaTotalMaximo() > 0
                         ? pesquisaFiltradaImovelDTO.getAreaTotalMaximo() : null,
                 pesquisaFiltradaImovelDTO.getAreaTotalMinimo() != null
                         && pesquisaFiltradaImovelDTO.getAreaTotalMinimo() > 0
                         ? pesquisaFiltradaImovelDTO.getAreaTotalMinimo() : null,
-                pesquisaFiltradaImovelDTO.getImvDestaque(),
+                pesquisaFiltradaImovelDTO.isImvDestaque(),
                 pageable);
     }
 
@@ -299,8 +302,8 @@ public class ImovelService {
         return dao.getAllTipoImovel().parallelStream().map(TipoImovelDTO::new).toList();
     }
 
-    public List<ImovelDestaqueDTO> getAllOportunidade(){
-        Pageable pageable = PageRequest.of(0, 3);
+    public List<ImovelOportunidadeDTO> getAllOportunidade(PaginacaoDTO page) {
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
         return dao.getAllOportunidade(pageable).stream().toList();
     }
 
@@ -342,6 +345,11 @@ public class ImovelService {
 
     public void adicionaAreLazer(ImovelDTO imovel) {
         imovel.setProximidade(proximidadeService.getAllPorImvCodigo(imovel.getImvCodigo()));
+    }
+
+    public List<ImovelCardDTO> getAllCard(PaginacaoDTO page) {
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
+        return dao.getAllCard(pageable).stream().toList();
     }
 }
 

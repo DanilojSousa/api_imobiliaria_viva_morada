@@ -30,7 +30,7 @@ public class SituacaoImovelController {
     public ResponseEntity<Page<SituacaoImovelDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
         return ResponseEntity.ok(dao.getAllPaginado(paginacao));
     }
-    @GetMapping(path = "/delete")
+    @DeleteMapping(path = "/delete")
     public void delete(@RequestParam Long stiCodigo){
         dao.delete(stiCodigo);
     }

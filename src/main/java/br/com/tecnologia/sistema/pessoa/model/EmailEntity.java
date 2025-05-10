@@ -17,9 +17,9 @@ public class EmailEntity implements Serializable {
     private String emaHost;
     private String emaPort;
     private String emaTlsProtocol;
-    private Boolean emaPrincipal;
-    private Boolean emaStarttls;
-    private Boolean emaSsl;
+    private boolean emaPrincipal;
+    private boolean emaStarttls;
+    private boolean emaSsl;
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "email_seq")
@@ -73,30 +73,30 @@ public class EmailEntity implements Serializable {
         this.emaTlsProtocol = emaTlsProtocol;
     }
 
-    @Column(name = "ema_principal")
-    public Boolean getEmaPrincipal() {
+    @Column(name = "ema_principal", nullable = false)
+    public boolean getEmaPrincipal() {
         return emaPrincipal;
     }
 
-    public void setEmaPrincipal(Boolean emaPrincipal) {
+    public void setEmaPrincipal(boolean emaPrincipal) {
         this.emaPrincipal = emaPrincipal;
     }
 
-    @Column(name = "ema_starttls")
-    public Boolean getEmaStarttls() {
+    @Column(name = "ema_starttls", nullable = false)
+    public boolean getEmaStarttls() {
         return emaStarttls;
     }
 
-    public void setEmaStarttls(Boolean emaStarttls) {
+    public void setEmaStarttls(boolean emaStarttls) {
         this.emaStarttls = emaStarttls;
     }
 
-    @Column(name = "ema_ssl")
-    public Boolean getEmaSsl() {
+    @Column(name = "ema_ssl", nullable = false)
+    public boolean getEmaSsl() {
         return emaSsl;
     }
 
-    public void setEmaSsl(Boolean emaSsl) {
+    public void setEmaSsl(boolean emaSsl) {
         this.emaSsl = emaSsl;
     }
 

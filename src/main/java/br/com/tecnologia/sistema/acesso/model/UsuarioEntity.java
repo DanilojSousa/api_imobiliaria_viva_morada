@@ -30,17 +30,12 @@ public class UsuarioEntity implements UserDetails {
     private byte[] usrImagem;
     private Date usrDataRegistro;
     private SituacaoEntity situacao;
-    private Boolean usrDelete;
+    private boolean usrDelete;
     private EmpresaEntity empresa;
     private String id_google;
     private String usrCpf;
     private RoleEnum role;
     private String usrCreci;
-
-    public UsuarioEntity() {
-        this.situacao = new SituacaoEntity();
-        this.empresa = new EmpresaEntity();
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "usuario_seq")
@@ -116,12 +111,12 @@ public class UsuarioEntity implements UserDetails {
         this.situacao = situacao;
     }
 
-    @Column(name = "usr_delete")
-    public Boolean getUsrDelete() {
+    @Column(name = "usr_delete", nullable = false)
+    public boolean getUsrDelete() {
         return usrDelete;
     }
 
-    public void setUsrDelete(Boolean usrDelete) {
+    public void setUsrDelete(boolean usrDelete) {
         this.usrDelete = usrDelete;
     }
 

@@ -12,9 +12,6 @@ public class CondominioEntity implements Serializable {
     private String conDescricao;
     private EnderecoEntity endereco;
 
-    public CondominioEntity() {
-        endereco = new EnderecoEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "condominio_seq")
     @SequenceGenerator(name = "condominio_seq", sequenceName = "pessoa_condominio_seq", allocationSize = 1)

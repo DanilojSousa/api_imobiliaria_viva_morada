@@ -12,10 +12,6 @@ public class ImovelAreaLazerEntity implements Serializable{
     private AreaLazerEntity areaLazer;
     private ImovelEntity imovel;
 
-    public ImovelAreaLazerEntity() {
-        imovel = new ImovelEntity();
-        areaLazer = new AreaLazerEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "imovel_area_lazer_seq")
     @SequenceGenerator(name = "imovel_area_lazer_seq", sequenceName = "produto_imovel_area_lazer_seq", allocationSize = 1)

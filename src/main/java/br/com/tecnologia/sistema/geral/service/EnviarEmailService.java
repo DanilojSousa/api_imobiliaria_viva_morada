@@ -103,8 +103,8 @@ public class EnviarEmailService {
 
 		Properties props = mailSender.getJavaMailProperties();
 		props.put("mail.smtp.auth", "true");
-		props.put("mail.smtp.starttls.enable", email.getEmaStarttls() != null ? email.getEmaStarttls().toString() : "false" );
-		props.put("mail.smtp.ssl.enable", email.getEmaSsl() != null ? email.getEmaSsl().toString() : "true");
+		props.put("mail.smtp.starttls.enable", email.getEmaStarttls());
+		props.put("mail.smtp.ssl.enable", email.getEmaSsl());
 		props.put("mail.smtp.ssl.trust", email.getEmaHost());
 
 		return mailSender;

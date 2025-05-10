@@ -12,19 +12,19 @@ import java.util.List;
 
 @Repository
 public interface AreaLazerRepository extends JpaRepository<AreaLazerEntity, Long> {
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.AreaLazerDTO(a)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.AreaLazerDTO(a)" +
             " FROM AreaLazerEntity a " +
             " WHERE exists(SELECT ia FROM ImovelAreaLazerEntity ia " +
             " WHERE ia.imovel.imvCodigo = :imvCodigo " +
             " AND ia.areaLazer.arlCodigo = a.arlCodigo) order by a.arlDescricao asc ")
     List<AreaLazerDTO> getAllPorImvCodigo(Long imvCodigo);
 
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.AreaLazerDTO(a)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.AreaLazerDTO(a)" +
             " FROM AreaLazerEntity a " +
             " WHERE a.arlCodigo > 0 order by a.arlDescricao asc ")
     List<AreaLazerDTO> getAll();
 
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.AreaLazerDTO(a)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.AreaLazerDTO(a)" +
             " FROM AreaLazerEntity a " +
             " WHERE a.arlCodigo > 0 order by a.arlCodigo asc ")
     Page<AreaLazerDTO> getAllPaginado(Pageable pageable);

@@ -17,13 +17,11 @@ public class EnviarEmailEntity implements Serializable {
 	private String evmDestinatario;
 	private String evmAssunto;
 	private String evmConteudo;
-	private Boolean evmEnviado;
+	private boolean evmEnviado;
 	private Date evmData;
 	private Date evmDataEnvio;
 	private EmpresaEntity empresa;
-	
-	public EnviarEmailEntity() {}
-	
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "enviar_email_seq")
 	@SequenceGenerator(name = "enviar_email_seq", sequenceName = "geral_enviar_email_seq", allocationSize = 1)
@@ -61,12 +59,12 @@ public class EnviarEmailEntity implements Serializable {
 	public void setEvmConteudo(String evmConteudo) {
 		this.evmConteudo = evmConteudo;
 	}
-	@Column(name = "evm_enviado")
-	public Boolean getEvmEnviado() {
+	@Column(name = "evm_enviado", nullable = false)
+	public boolean getEvmEnviado() {
 		return evmEnviado;
 	}
 
-	public void setEvmEnviado(Boolean evmEnviado) {
+	public void setEvmEnviado(boolean evmEnviado) {
 		this.evmEnviado = evmEnviado;
 	}
 	@NotNull

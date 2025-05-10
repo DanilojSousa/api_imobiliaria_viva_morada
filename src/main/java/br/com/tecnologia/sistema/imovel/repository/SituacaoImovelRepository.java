@@ -13,12 +13,12 @@ import java.util.List;
 @Repository
 public interface SituacaoImovelRepository extends JpaRepository<SituacaoImovelEntity, Long> {
 
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.SituacaoImovelDTO(e)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.SituacaoImovelDTO(e)" +
             " FROM SituacaoImovelEntity e " +
             " WHERE e.stiCodigo > 0 order by e.stiCodigo asc ")
     Page<SituacaoImovelDTO> getAllPaginado(Pageable pageable);
 
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.SituacaoImovelDTO(e)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.SituacaoImovelDTO(e)" +
             " FROM SituacaoImovelEntity e " +
             " WHERE e.stiCodigo > 0 order by e.stiDescricao asc ")
     List<SituacaoImovelDTO> getAll();

@@ -3,6 +3,7 @@ package br.com.tecnologia.sistema.imovel.model;
 
 import br.com.tecnologia.sistema.imovel.dto.ImagensDTO;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 
 import java.io.Serializable;
 import java.util.Base64;
@@ -14,16 +15,6 @@ public class ImagensEntity implements Serializable {
 
     private Long imgCodigo;
     private byte[] imgImagem;
-    private Boolean imgPrincipal;
-
-    public ImagensEntity() {
-    }
-
-    public ImagensEntity(ImagensDTO imagens) {
-        this.imgCodigo = imagens.getImgCodigo();
-        this.imgImagem = Base64.getDecoder().decode(imagens.getImgImagem());
-        this.imgPrincipal = imagens.getImgPrincipal();
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "imagens_seq")
@@ -43,14 +34,6 @@ public class ImagensEntity implements Serializable {
 
     public void setImgImagem(byte[] imgImagem) {
         this.imgImagem = imgImagem;
-    }
-    @Column(name = "img_principal")
-    public Boolean getImgPrincipal() {
-        return imgPrincipal;
-    }
-
-    public void setImgPrincipal(Boolean imgPrincipal) {
-        this.imgPrincipal = imgPrincipal;
     }
 
     @Override

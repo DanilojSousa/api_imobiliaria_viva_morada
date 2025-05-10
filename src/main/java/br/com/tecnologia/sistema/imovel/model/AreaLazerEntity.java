@@ -1,6 +1,8 @@
 package br.com.tecnologia.sistema.imovel.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 import java.io.Serializable;
 import java.util.Objects;

@@ -12,9 +12,6 @@ public class LocalizacaoPraiaEntity implements Serializable {
     private Long lcpCodigo;
     private String lcpDescricao;
 
-    public LocalizacaoPraiaEntity() {
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "localizacao_praia_seq")
     @SequenceGenerator(name = "localizacao_praia_seq", sequenceName = "produto_localizacao_praia_seq", allocationSize = 1)

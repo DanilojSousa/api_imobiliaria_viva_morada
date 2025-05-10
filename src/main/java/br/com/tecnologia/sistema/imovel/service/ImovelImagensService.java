@@ -21,22 +21,6 @@ public class ImovelImagensService {
         return dao.save(imovelImagens);
     }
 
-    public void salvarEdicao(List<ImagensEntity> listaImagens, ImovelEntity imovel){
-        listaImagens.forEach(x ->{
-            ImovelImagensEntity imovelImagens = new ImovelImagensEntity();
-            imovelImagens.setImovel(imovel);
-            imovelImagens.setImagens(x);
-            salvar(imovelImagens);
-        });
-
-    }
-
-    public void editar(List<ImagensEntity> listaImagens, ImovelEntity imovel) {
-        List<ImovelImagensEntity> imovelImagensAtual = getAllPorImvCodigo(imovel.getImvCodigo());
-        imovelImagensAtual.forEach(x -> deletar(getById(x.getImiCodigo())));
-        salvarEdicao(listaImagens, imovel);
-    }
-
     public List<ImovelImagensEntity> getAllPorImvCodigo(Long imvCodigo){
         return dao.getAllPorImvCodigo(imvCodigo);
     }
@@ -46,8 +30,8 @@ public class ImovelImagensService {
     }
 
     @Transactional
-    public void deletar(ImovelImagensEntity imovelImagens){
-        dao.delete(getById(imovelImagens.getImiCodigo()));
+    public void deletar(Long imiCodigo){
+        dao.delete(getById(imiCodigo));
     }
 
     public void getDeletePorImvCodigo(Long imvCodigo) {
@@ -55,10 +39,18 @@ public class ImovelImagensService {
     }
 
     public void getDeletePorImvCodigoAndImgCodigo(Long imvCodigo, Long imgCodigo) {
-        deletar(getByImvCodigoAndImgCodigo(imvCodigo, imgCodigo));
+        deletar(getByImvCodigoAndImgCodigo(imvCodigo, imgCodigo).getImiCodigo());
     }
 
     private ImovelImagensEntity getByImvCodigoAndImgCodigo(Long imvCodigo, Long imgCodigo) {
         return dao.getByImvCodigoAndImgCodigo(imvCodigo, imgCodigo);
+    }
+
+    public void salvaImovlImagens(ImagensEntity imagens, ImovelEntity imovel, boolean imgPrincipal) {
+        ImovelImagensEntity imovelImagens = new ImovelImagensEntity();
+        imovelImagens.setImagens(imagens);
+        imovelImagens.setImovel(imovel);
+        imovelImagens.setImiPrincipal(imgPrincipal);
+        salvar(imovelImagens);
     }
 }

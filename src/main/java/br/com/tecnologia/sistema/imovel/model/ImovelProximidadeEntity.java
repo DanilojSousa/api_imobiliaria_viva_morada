@@ -13,10 +13,6 @@ public class ImovelProximidadeEntity implements Serializable {
     private ProximidadeEntity proximidade;
     private ImovelEntity imovel;
 
-    public ImovelProximidadeEntity() {
-        imovel = new ImovelEntity();
-        proximidade = new ProximidadeEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "imovel_proximidade_seq")
     @SequenceGenerator(name = "imovel_proximidade_seq", sequenceName = "produto_imovel_proximidade_seq", allocationSize = 1)

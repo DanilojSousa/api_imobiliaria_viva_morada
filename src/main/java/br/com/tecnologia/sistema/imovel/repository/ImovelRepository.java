@@ -1,7 +1,8 @@
 package br.com.tecnologia.sistema.imovel.repository;
 
 import br.com.tecnologia.sistema.imovel.dto.ImovelDTO;
-import br.com.tecnologia.sistema.imovel.dto.ImovelDestaqueDTO;
+import br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO;
+import br.com.tecnologia.sistema.imovel.dto.ImovelOportunidadeDTO;
 import br.com.tecnologia.sistema.imovel.model.ImovelEntity;
 import br.com.tecnologia.sistema.imovel.model.NegocioEntity;
 import br.com.tecnologia.sistema.imovel.model.TipoImovelEntity;
@@ -11,22 +12,23 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 
 @Repository
 public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
 
-    @Query("SELECT new br.com.tecnologia.sistema.produto.dto.ImovelDestaqueDTO(i, ii.imagens.imgCodigo) " +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imagens.imgCodigo) " +
             " FROM ImovelEntity i " +
             " inner join ImovelImagensEntity ii on ii.imovel.imvCodigo = i.imvCodigo " +
-            " WHERE i.imvAtivo = true AND i.imvDestaque = true AND ii.imagens.imgPrincipal = true")
-    List<ImovelDestaqueDTO> getAllDestaque();
-    @Query("SELECT new br.com.tecnologia.sistema.produto.dto.ImovelDestaqueDTO(i, ii.imagens.imgCodigo) " +
+            " WHERE i.imvAtivo = true AND i.imvDestaque = true AND ii.imiPrincipal = true")
+    Page<ImovelCardDTO>getAllDestaque(Pageable pageable);
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imagens.imgCodigo) " +
             " FROM ImovelEntity i " +
             " inner join ImovelImagensEntity ii on ii.imovel.imvCodigo = i.imvCodigo " +
-            " WHERE i.imvAtivo = true AND ii.imagens.imgPrincipal = true order by i.imvData desc")
-    Page<ImovelDestaqueDTO> getAllLancamento(Pageable pageable);
-    @Query("SELECT new br.com.tecnologia.sistema.produto.dto.ImovelDTO(i)" +
+            " WHERE i.imvAtivo = true AND ii.imiPrincipal = true order by i.imvData desc")
+    Page<ImovelCardDTO> getAllLancamento(Pageable pageable);
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDTO(i)" +
             " FROM ImovelEntity i " +
             " WHERE i.imvAtivo = true" +
             " AND (:ngcCodigo IS NULL OR i.negocio.ngcCodigo = :ngcCodigo) " +
@@ -53,12 +55,12 @@ public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
                                  Long cidCodigo, List<Long> endCodigo,
                                  List<Long> conCodigo, Integer imvDormitorio,
                                  Integer imvSuite, Integer imvGaragem,
-                                 Boolean imvMinhaCasaMinhaVida, Boolean imvMobiliado,
-                                 Long lcpCodigo, Boolean imvAceitaFinanciamento,
+                                 boolean imvMinhaCasaMinhaVida, boolean imvMobiliado,
+                                 Long lcpCodigo, boolean imvAceitaFinanciamento,
                                  Double areaTotalMaximo, Double areaTotalMinimo,
-                                 Boolean imvDestaque, Pageable pageable);
+                                 boolean imvDestaque, Pageable pageable);
 
-    @Query("SELECT new br.com.tecnologia.sistema.produto.dto.ImovelDTO(i)" +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDTO(i)" +
             " FROM ImovelEntity i " +
             " WHERE i.imvAtivo = true" +
             " AND (:ngcCodigo IS NULL OR i.negocio.ngcCodigo = :ngcCodigo) " +
@@ -85,12 +87,12 @@ public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
                                  Long cidCodigo, List<Long> endCodigo,
                                  List<Long> conCodigo, Integer imvDormitorio,
                                  Integer imvSuite, Integer imvGaragem,
-                                 Boolean imvMinhaCasaMinhaVida, Boolean imvMobiliado,
-                                 Long lcpCodigo, Boolean imvAceitaFinanciamento,
+                                 boolean imvMinhaCasaMinhaVida, boolean imvMobiliado,
+                                 Long lcpCodigo, boolean imvAceitaFinanciamento,
                                  Double areaTotalMaximo, Double areaTotalMinimo,
-                                 Boolean imvDestaque, Pageable pageable);
+                                 boolean imvDestaque, Pageable pageable);
 
-    @Query("SELECT new br.com.tecnologia.sistema.produto.dto.ImovelDTO(i)" +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDTO(i)" +
             " FROM ImovelEntity i " +
             " WHERE i.imvAtivo = true" +
             " AND (:ngcCodigo IS NULL OR i.negocio.ngcCodigo = :ngcCodigo) " +
@@ -117,10 +119,10 @@ public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
                                                 Long cidCodigo, List<Long> endCodigo,
                                                 List<Long> conCodigo, Integer imvDormitorio,
                                                 Integer imvSuite, Integer imvGaragem,
-                                                Boolean imvMinhaCasaMinhaVida, Boolean imvMobiliado,
-                                                Long lcpCodigo, Boolean imvAceitaFinanciamento,
+                                                boolean imvMinhaCasaMinhaVida, boolean imvMobiliado,
+                                                Long lcpCodigo, boolean imvAceitaFinanciamento,
                                                 Double areaTotalMaximo, Double areaTotalMinimo,
-                                                Boolean imvDestaque, Pageable pageable);
+                                                boolean imvDestaque, Pageable pageable);
 
     @Query("SELECT DISTINCT i.negocio " +
             " FROM ImovelEntity i " +
@@ -132,19 +134,25 @@ public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
             " WHERE i.imvAtivo = true ")
     List<TipoImovelEntity> getAllTipoImovel();
 
-    @Query("SELECT new br.com.tecnologia.sistema.produto.dto.ImovelDestaqueDTO(i, ii.imagens.imgCodigo) " +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelOportunidadeDTO(i, ii.imagens.imgCodigo) " +
             " FROM ImovelEntity i " +
             " inner join ImovelImagensEntity ii on ii.imovel.imvCodigo = i.imvCodigo " +
-            " WHERE i.imvAtivo = true AND ii.imagens.imgPrincipal = true order by i.imvValor asc")
-    Page<ImovelDestaqueDTO> getAllOportunidade(Pageable pageable);
+            " WHERE i.imvAtivo = true AND ii.imiPrincipal = true order by i.imvValor asc")
+    Page<ImovelOportunidadeDTO> getAllOportunidade(Pageable pageable);
 
-    @Query("SELECT new br.com.tecnologia.sistema.produto.dto.ImovelDTO(i)" +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDTO(i)" +
             " FROM ImovelEntity i " +
             " ORDER BY i.imvCodigo asc")
     Page<ImovelDTO> getAll(Pageable pageable);
 
-    @Query("SELECT new br.com.tecnologia.sistema.produto.dto.ImovelDTO(i)" +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDTO(i)" +
             " FROM ImovelEntity i " +
             " WHERE i.imvCodigo = :imvCodigo")
     ImovelDTO getByIdDTO(Long imvCodigo);
+
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imagens.imgCodigo) " +
+            " FROM ImovelEntity i " +
+            " inner join ImovelImagensEntity ii on ii.imovel.imvCodigo = i.imvCodigo " +
+            " WHERE i.imvAtivo = true AND ii.imiPrincipal = true order by i.imvData desc")
+    Page<ImovelCardDTO> getAllCard(Pageable pageable);
 }

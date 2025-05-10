@@ -171,4 +171,8 @@ public class UsuarioService {
     public byte[] getByImagem(Integer usrCodigo) {
 		return dao.getByImagem(usrCodigo);
     }
+
+    public byte[] getImagemPorUsrCodigo(Long usrCodigo) {
+		return dao.getImagemPorUsrCodigo(usrCodigo);
+    }
 }

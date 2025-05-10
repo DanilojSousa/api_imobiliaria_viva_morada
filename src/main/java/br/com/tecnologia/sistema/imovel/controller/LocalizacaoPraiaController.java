@@ -32,7 +32,7 @@ public class LocalizacaoPraiaController {
     public ResponseEntity<Page<LocalizacaoPraiaDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
         return ResponseEntity.ok(dao.getAllPaginado(paginacao));
     }
-    @GetMapping(path = "/delete")
+    @DeleteMapping(path = "/delete")
     public void delete(@RequestParam Long lcpCodigo){
         dao.delete(lcpCodigo);
     }

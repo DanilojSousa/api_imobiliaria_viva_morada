@@ -13,19 +13,19 @@ import java.util.List;
 @Repository
 public interface TipoImovelRepository extends JpaRepository<TipoImovelEntity, Long> {
 
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.TipoImovelDTO(ti)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.TipoImovelDTO(ti)" +
             " FROM TipoImovelEntity ti " +
             " WHERE exists(select i from ImovelEntity i " +
             " WHERE i.tipoImovel.tpiCodigo = ti.tpiCodigo " +
             " AND i.imvAtivo = true) order by ti.tpiDescricao asc ")
     List<TipoImovelDTO> getAllPorImovelAtivo();
 
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.TipoImovelDTO(e)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.TipoImovelDTO(e)" +
             " FROM TipoImovelEntity e " +
             " WHERE e.tpiCodigo > 0 order by e.tpiCodigo asc ")
     Page<TipoImovelDTO> getAllPaginado(Pageable pageable);
 
-    @Query(" SELECT new br.com.tecnologia.sistema.produto.dto.TipoImovelDTO(e)" +
+    @Query(" SELECT new br.com.tecnologia.sistema.imovel.dto.TipoImovelDTO(e)" +
             " FROM TipoImovelEntity e " +
             " WHERE e.tpiCodigo > 0 order by e.tpiDescricao asc ")
     List<TipoImovelDTO> getAll();
