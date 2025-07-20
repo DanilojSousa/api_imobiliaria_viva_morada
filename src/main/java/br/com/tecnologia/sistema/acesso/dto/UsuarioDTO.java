@@ -22,7 +22,7 @@ public class UsuarioDTO {
     private String usrPassword;
     private String usrCpf;
     private EmailDTO email;
-    private String usrImagem;
+    private byte[] usrImagem;
     private SituacaoDTO situacao;
     private String id_google;
     private EnderecoDTO endereco;
@@ -40,7 +40,7 @@ public class UsuarioDTO {
         this.usrNome = usuario.getUsrNome();
         this.usrLogin = usuario.getUsrLogin();
         this.usrCpf = usuario.getUsrCpf();
-        this.usrImagem = usuario.getUsrImagem() != null ? Base64.getEncoder().encodeToString(usuario.getUsrImagem()) : null;
+        this.usrImagem = usuario.getUsrImagem();
         this.situacao = new SituacaoDTO(usuario.getSituacao());
         this.id_google = usuario.getId_google();
         this.usrPassword = usuario.getUsrPassword();
@@ -55,7 +55,7 @@ public class UsuarioDTO {
         this.usrNome = usuario.getUsrNome();
         this.usrLogin = usuario.getUsrLogin();
         this.usrCpf = usuario.getUsrCpf();
-        this.usrImagem = usuario.getUsrImagem() != null ? Base64.getEncoder().encodeToString(usuario.getUsrImagem()) : null;
+        this.usrImagem = usuario.getUsrImagem();
         this.situacao = new SituacaoDTO(usuario.getSituacao());
         this.id_google = usuario.getId_google();
         if(usuarioEndereco != null) {
@@ -84,7 +84,7 @@ public class UsuarioDTO {
         this.usrPassword = usrPassword;
         this.usrCpf = usrCpf;
         this.email = email;
-        this.usrImagem = usrImagem != null ? Base64.getEncoder().encodeToString(usrImagem) : null;
+        this.usrImagem = usrImagem;
         this.situacao = situacao;
         this.id_google = id_google;
         this.endereco = endereco;

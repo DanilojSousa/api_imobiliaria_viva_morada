@@ -4,6 +4,7 @@ import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import br.com.tecnologia.sistema.imovel.dto.TipoImovelDTO;
 import br.com.tecnologia.sistema.imovel.model.TipoImovelEntity;
 import br.com.tecnologia.sistema.imovel.repository.TipoImovelRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -25,11 +26,8 @@ public class TipoImovelService {
         return dao.getAll();
     }
     public TipoImovelDTO salvar(TipoImovelDTO tipoImovel){
-        TipoImovelEntity ti = new TipoImovelEntity();
-        if(tipoImovel.getTpiCodigo() != null){
-            ti.setTpiCodigo(tipoImovel.getTpiCodigo());
-        }
-        ti.setTpiDescricao(tipoImovel.getTpiDescricao());
+        ModelMapper modelMapper = new ModelMapper();
+        TipoImovelEntity ti = modelMapper.map(tipoImovel, TipoImovelEntity.class);
         return new TipoImovelDTO(dao.save(ti));
     }
 

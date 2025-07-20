@@ -21,7 +21,7 @@ public class EmpresaEntity implements Serializable {
 	private String empIe;
 	private String empFantasia;
 	private Date empDataRegistro;
-	private boolean empDelete;
+	private Boolean empDelete;
 	private byte[] empCertificado;
 	private byte[] empLogo;
 	private SituacaoEntity situacao;
@@ -84,11 +84,11 @@ public class EmpresaEntity implements Serializable {
 	}
 
 	@Column(name = "emp_delete", nullable = false)
-	public boolean getEmpDelete() {
+	public Boolean getEmpDelete() {
 		return empDelete;
 	}
 
-	public void setEmpDelete(boolean empDelete) {
+	public void setEmpDelete(Boolean empDelete) {
 		this.empDelete = empDelete;
 	}
 

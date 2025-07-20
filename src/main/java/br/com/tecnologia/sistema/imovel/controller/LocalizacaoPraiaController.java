@@ -15,30 +15,30 @@ import java.util.List;
 public class LocalizacaoPraiaController {
 
     @Autowired
-    private LocalizacaoPraiaService dao;
+    private LocalizacaoPraiaService localizacaoPraiaService;
 
-    @PostMapping(path = "/salvar")
+    @PostMapping
     public ResponseEntity<LocalizacaoPraiaDTO> salvar(@RequestBody(required = false)
                                                       LocalizacaoPraiaDTO localizacaoPraia){
-        return ResponseEntity.ok(dao.salvar(localizacaoPraia));
+        return ResponseEntity.ok(localizacaoPraiaService.salvar(localizacaoPraia));
     }
 
-    @GetMapping(path = "/getById")
-    public ResponseEntity<LocalizacaoPraiaDTO> getById(@RequestParam(required = false) Long lcpCodigo){
-        return ResponseEntity.ok(dao.getByIdDTO(lcpCodigo));
+    @GetMapping("/{lcpCodigo}")
+    public ResponseEntity<LocalizacaoPraiaDTO> getById(@PathVariable(required = false) Long lcpCodigo){
+        return ResponseEntity.ok(localizacaoPraiaService.getByIdDTO(lcpCodigo));
     }
 
-    @PostMapping(path = "/getAllPaginado")
+    @PostMapping("/page")
     public ResponseEntity<Page<LocalizacaoPraiaDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-        return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+        return ResponseEntity.ok(localizacaoPraiaService.getAllPaginado(paginacao));
     }
-    @DeleteMapping(path = "/delete")
-    public void delete(@RequestParam Long lcpCodigo){
-        dao.delete(lcpCodigo);
+    @DeleteMapping("/{lcpCodigo}")
+    public void delete(@PathVariable Long lcpCodigo){
+        localizacaoPraiaService.delete(lcpCodigo);
     }
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<LocalizacaoPraiaDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAll());
+        return ResponseEntity.ok(localizacaoPraiaService.getAll());
     }
 }

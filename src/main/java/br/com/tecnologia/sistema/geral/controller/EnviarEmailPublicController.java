@@ -9,14 +9,14 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(path = "/public")
 public class EnviarEmailPublicController {
     @Autowired
-    private EnviarEmailService dao;
+    private EnviarEmailService enviarEmailService;
 
     @PostMapping("/salvar")
     public void salvar(@RequestBody EnviarEmailDTO email) {
-        dao.salvar(email);
+        enviarEmailService.salvar(email);
     }
-    @GetMapping("/esqueceuSenha")
-    public void esqueceuSenha(@RequestParam String email) {
-        dao.esqueceuSenha(email);
+    @PostMapping("/senha")
+    public void esqueceuSenha(@PathVariable String emaEmail) {
+        enviarEmailService.esqueceuSenha(emaEmail);
     }
 }

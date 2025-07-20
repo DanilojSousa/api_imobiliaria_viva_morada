@@ -1,9 +1,7 @@
 package br.com.tecnologia.sistema.geral.controller;
 
-import br.com.tecnologia.sistema.geral.dto.EnviarEmailDTO;
 import br.com.tecnologia.sistema.geral.model.EnviarEmailEntity;
 import br.com.tecnologia.sistema.geral.service.EnviarEmailService;
-import jakarta.annotation.security.PermitAll;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,21 +12,21 @@ import java.util.List;
 public class EnviarEmailController {
 
 	@Autowired
-	private EnviarEmailService dao;
+	private EnviarEmailService enviarEmailService;
 
-	@DeleteMapping(value = "/delete/{id}")
-	public void delete(@PathVariable(value = "id") Long id) {
-		dao.excluir(dao.getById(id));
+	@DeleteMapping("{evmCodigo}")
+	public void delete(@PathVariable Long evmCodigo) {
+		enviarEmailService.excluir(enviarEmailService.getById(evmCodigo));
 	}
 	
-	@GetMapping(path = "/getAll")
+	@GetMapping
 	public List<EnviarEmailEntity> getAll() {
-		return dao.getAll();
+		return enviarEmailService.getAll();
 	}
 	
-	@GetMapping(path = "/getById")
-	public EnviarEmailEntity getById(Long id) {
-		return  dao.getById(id);
+	@GetMapping("/{evmCodigo}")
+	public EnviarEmailEntity getById(@PathVariable Long evmCodigo) {
+		return  enviarEmailService.getById(evmCodigo);
 	}
 
 }

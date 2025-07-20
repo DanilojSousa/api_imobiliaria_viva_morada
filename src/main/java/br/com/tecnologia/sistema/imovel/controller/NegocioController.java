@@ -15,29 +15,29 @@ import java.util.List;
 @RequestMapping(path="/negocio")
 public class NegocioController {
     @Autowired
-    private NegocioService dao;
+    private NegocioService negocioService;
 
-    @PostMapping(path = "/salvar")
+    @PostMapping
     public ResponseEntity<NegocioDTO> salvar(@RequestBody(required = true) NegocioDTO negocio){
-        return ResponseEntity.ok(dao.salvar(negocio));
+        return ResponseEntity.ok(negocioService.salvar(negocio));
     }
 
-    @GetMapping(path = "/getById")
-    public ResponseEntity<NegocioDTO> getById(@RequestParam(required = false) Long ngcCodigo){
-        return ResponseEntity.ok(dao.getByIdDTO(ngcCodigo));
+    @GetMapping("/{ngcCodigo}")
+    public ResponseEntity<NegocioDTO> getById(@PathVariable(required = false) Long ngcCodigo){
+        return ResponseEntity.ok(negocioService.getByIdDTO(ngcCodigo));
     }
 
-    @PostMapping(path = "/getAllPaginado")
+    @PostMapping("/page")
     public ResponseEntity<Page<NegocioDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-        return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+        return ResponseEntity.ok(negocioService.getAllPaginado(paginacao));
     }
-    @DeleteMapping(path = "/delete")
-    public void delete(@RequestParam Long ngcCodigo){
-        dao.delete(ngcCodigo);
+    @DeleteMapping("/{ngcCodigo}")
+    public void delete(@PathVariable Long ngcCodigo){
+        negocioService.delete(ngcCodigo);
     }
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<NegocioDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAll());
+        return ResponseEntity.ok(negocioService.getAll());
     }
 }

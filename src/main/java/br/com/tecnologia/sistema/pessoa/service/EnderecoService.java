@@ -1,9 +1,11 @@
 package br.com.tecnologia.sistema.pessoa.service;
 
+import br.com.tecnologia.sistema.imovel.model.ImovelEntity;
 import br.com.tecnologia.sistema.pessoa.dto.EnderecoDTO;
 import br.com.tecnologia.sistema.pessoa.model.EnderecoEntity;
 import br.com.tecnologia.sistema.pessoa.repository.EnderecoRepository;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -21,15 +23,8 @@ public class EnderecoService {
     private CidadeService cidadeService;
 
     public EnderecoDTO salvar(EnderecoDTO endereco) {
-        EnderecoEntity end = new EnderecoEntity();
-        if(endereco.getEndCodigo() != null){
-            end.setEndCodigo(endereco.getEndCodigo());
-        }
-        end.setEndEndereco(endereco.getEndEndereco());
-        end.setEndBairro(endereco.getEndBairro());
-        end.setEndNumero(endereco.getEndNumero());
-        end.setEndComplemento(endereco.getEndComplemento());
-        end.setEndCep(endereco.getEndCep());
+        ModelMapper modelMapper = new ModelMapper();
+        EnderecoEntity end = modelMapper.map(endereco, EnderecoEntity.class);
         end.setCidade(cidadeService.getById(endereco.getCidade().getCidCodigo()));
         end = dao.save(end);
         return new EnderecoDTO(end);

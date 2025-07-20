@@ -15,34 +15,34 @@ import java.util.List;
 public class ProximidadeController {
 
     @Autowired
-    private ProximidadeService dao;
+    private ProximidadeService proximidadeService;
 
-    @GetMapping(path = "/getAllPorImvCodigo")
-    public ResponseEntity<List<ProximidadeDTO>> getAllPorImvCodigo(@RequestParam Long imvCodigo){
-        return ResponseEntity.ok(dao.getAllPorImvCodigo(imvCodigo));
-    }
-
-    @PostMapping(path = "/salvar")
+    @PostMapping
     public ResponseEntity<ProximidadeDTO> salvar(@RequestBody ProximidadeDTO proximidade){
-        return ResponseEntity.ok(dao.salvarDTO(proximidade));
+        try{
+            return ResponseEntity.ok(proximidadeService.salvarDTO(proximidade));
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<ProximidadeDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAll());
+        return ResponseEntity.ok(proximidadeService.getAll());
     }
 
-    @PostMapping(path = "/getAllPaginado")
+    @PostMapping("/page")
     public ResponseEntity<Page<ProximidadeDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-        return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+        return ResponseEntity.ok(proximidadeService.getAllPaginado(paginacao));
     }
-    @DeleteMapping(path = "/delete")
-    public void delete(@RequestParam Long prxCodigo){
-        dao.delete(prxCodigo);
+    @DeleteMapping("/{prxCodigo}")
+    public void delete(@PathVariable Long prxCodigo){
+        proximidadeService.delete(prxCodigo);
     }
 
-    @GetMapping(path = "/getById")
-    public ResponseEntity<ProximidadeDTO> getById(@RequestParam(required = false) Long prxCodigo){
-        return ResponseEntity.ok(dao.getByIdDTO(prxCodigo));
+    @GetMapping("/{prxCodigo}")
+    public ResponseEntity<ProximidadeDTO> getById(@PathVariable(required = false) Long prxCodigo){
+        return ResponseEntity.ok(proximidadeService.getByIdDTO(prxCodigo));
     }
 }

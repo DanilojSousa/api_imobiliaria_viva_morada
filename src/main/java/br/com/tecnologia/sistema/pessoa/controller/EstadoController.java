@@ -15,10 +15,10 @@ import java.util.List;
 public class EstadoController {
 
     @Autowired
-    private EstadoService dao;
+    private EstadoService estadoService;
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<EstadoDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAllDTO());
+        return ResponseEntity.ok(estadoService.getAllDTO());
     }
 }

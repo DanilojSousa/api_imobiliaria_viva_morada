@@ -16,38 +16,38 @@ import java.util.List;
 public class CondominioController {
 
     @Autowired
-    private CondominioService dao;
+    private CondominioService condominioService;
 
-    @PostMapping(path = "/salvar")
+    @PostMapping
     public ResponseEntity<CondominioDTO> salvar(@RequestBody(required = true) CondominioDTO condominio){
-        return ResponseEntity.ok(dao.salvar(condominio));
+        return ResponseEntity.ok(condominioService.salvar(condominio));
     }
 
-    @GetMapping(path = "/getById")
-    public ResponseEntity<CondominioDTO> getById(@RequestParam(required = true) Long conCodigo){
-        return ResponseEntity.ok(dao.getById(conCodigo));
+    @GetMapping("/{conCodigo}")
+    public ResponseEntity<CondominioDTO> getById(@PathVariable(required = true) Long conCodigo){
+        return ResponseEntity.ok(condominioService.getById(conCodigo));
     }
 
-    @GetMapping(path = "/getAllPorEndCodigo")
-    public ResponseEntity<List<CondominioDTO>> getAllPorEndCodigo(@RequestParam(required = false) Long endCodigo){
-        return ResponseEntity.ok(dao.getAllPorEndCodigo(endCodigo));
+    @GetMapping(path = "/endereco/{endCodigo}")
+    public ResponseEntity<List<CondominioDTO>> getAllPorEndCodigo(@PathVariable Long endCodigo){
+        return ResponseEntity.ok(condominioService.getAllPorEndCodigo(endCodigo));
     }
-    @PostMapping(path = "/getAllPorEnderecos")
-    public ResponseEntity<List<CondominioDTO>> getAllPorEnderecos(@RequestBody List<Long>  enderecos){
-        return ResponseEntity.ok(dao.getAllPorEnderecos(enderecos));
+    @PostMapping("/endereco")
+    public ResponseEntity<List<CondominioDTO>> getAllPorEnderecos(@RequestBody List<Long> enderecos){
+        return ResponseEntity.ok(condominioService.getAllPorEnderecos(enderecos));
     }
 
-    @GetMapping(path = "/getAllPorImovelAtivo")
+    @GetMapping("/ativo")
     public ResponseEntity<List<CondominioDTO>> getAllPorImovelAtivo(){
-        return ResponseEntity.ok(dao.getAllPorImovelAtivo());
+        return ResponseEntity.ok(condominioService.getAllPorImovelAtivo());
     }
-    @PostMapping(path = "/getAllPaginado")
+    @PostMapping("/page")
     public ResponseEntity<Page<CondominioDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-        return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+        return ResponseEntity.ok(condominioService.getAllPaginado(paginacao));
     }
 
-    @DeleteMapping(path = "/delete")
-    public void delete(@RequestParam Long conCodigo){
-        dao.delete(conCodigo);
+    @DeleteMapping("/{conCodigo}")
+    public void delete(@PathVariable Long conCodigo){
+        condominioService.delete(conCodigo);
     }
 }

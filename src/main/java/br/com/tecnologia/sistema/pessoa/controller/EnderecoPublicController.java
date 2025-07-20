@@ -15,10 +15,10 @@ import java.util.List;
 public class EnderecoPublicController {
 
     @Autowired
-    private EnderecoService dao;
+    private EnderecoService enderecoService;
 
-    @GetMapping(path = "/getAllPorImovelAtivo")
+    @GetMapping("/ativo")
     public ResponseEntity<List<EnderecoDTO>> getAllPorImovelAtivo(){
-        return ResponseEntity.ok(dao.getAllPorImovelAtivo());
+        return ResponseEntity.ok(enderecoService.getAllPorImovelAtivo());
     }
 }

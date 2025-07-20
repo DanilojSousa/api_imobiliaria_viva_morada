@@ -19,12 +19,15 @@ public class PesquisaFiltradaImovelDTO {
     private Integer imvDormitorio;
     private Integer imvSuite;
     private Integer imvGaragem;
-    private boolean imvAceitaFinanciamento;
-    private boolean imvMinhaCasaMinhaVida;
-    private boolean imvMobiliado;
+    private Boolean imvAceitaFinanciamento;
+    private Boolean imvMinhaCasaMinhaVida;
+    private Boolean imvMobiliado;
     private Long lcpCodigo;
-    private boolean imvDestaque;
+    private Boolean imvDestaque;
     private int page;
     private int size;
+    private Integer filter;
     private String ordenar;
+    private Long usrCodigo;
+    private Boolean user;
 }

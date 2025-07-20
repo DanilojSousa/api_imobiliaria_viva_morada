@@ -14,29 +14,29 @@ import java.util.List;
 @RequestMapping(path="/situacao/imovel")
 public class SituacaoImovelController {
     @Autowired
-    private SituacaoImovelService dao;
+    private SituacaoImovelService situacaoImovelService;
 
-    @PostMapping(path = "/salvar")
+    @PostMapping
     public ResponseEntity<SituacaoImovelDTO> salvar(@RequestBody(required = false)
                                                     SituacaoImovelDTO situacaoImovel){
-        return ResponseEntity.ok(dao.salvar(situacaoImovel));
+        return ResponseEntity.ok(situacaoImovelService.salvar(situacaoImovel));
     }
-    @GetMapping(path = "/getById")
-    public ResponseEntity<SituacaoImovelDTO> getById(@RequestParam(required = false) Long stiCodigo){
-        return ResponseEntity.ok(dao.getByIdDTO(stiCodigo));
+    @GetMapping("/{stiCodigo}")
+    public ResponseEntity<SituacaoImovelDTO> getById(@PathVariable(required = false) Long stiCodigo){
+        return ResponseEntity.ok(situacaoImovelService.getByIdDTO(stiCodigo));
     }
 
-    @PostMapping(path = "/getAllPaginado")
+    @PostMapping("/page")
     public ResponseEntity<Page<SituacaoImovelDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-        return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+        return ResponseEntity.ok(situacaoImovelService.getAllPaginado(paginacao));
     }
-    @DeleteMapping(path = "/delete")
-    public void delete(@RequestParam Long stiCodigo){
-        dao.delete(stiCodigo);
+    @DeleteMapping("/{stiCodigo}")
+    public void delete(@PathVariable Long stiCodigo){
+        situacaoImovelService.delete(stiCodigo);
     }
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<SituacaoImovelDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAll());
+        return ResponseEntity.ok(situacaoImovelService.getAll());
     }
 }

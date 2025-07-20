@@ -11,6 +11,7 @@ import br.com.tecnologia.sistema.pessoa.model.EmailEntity;
 import br.com.tecnologia.sistema.pessoa.model.RedeSocialEntity;
 import br.com.tecnologia.sistema.pessoa.repository.RedeSocialRepository;
 import jakarta.transaction.Transactional;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -26,11 +27,8 @@ public class RedeSocialService {
     private EmpresaRedeSocialService empresaRedeSocialService;
 
     public RedeSocialEntity salvar(RedeSocialDTO redeSocial){
-        RedeSocialEntity rs = new RedeSocialEntity();
-        if(redeSocial.getRsoCodigo() != null){
-            rs.setRsoCodigo(redeSocial.getRsoCodigo());
-        }
-        rs.setRsoInstagram(redeSocial.getRsoInstagram());
+        ModelMapper modelMapper = new ModelMapper();
+        RedeSocialEntity rs = modelMapper.map(redeSocial, RedeSocialEntity.class);
         return dao.save(rs);
     }
 

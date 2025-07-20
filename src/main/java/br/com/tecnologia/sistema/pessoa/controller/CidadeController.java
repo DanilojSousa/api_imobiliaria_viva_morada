@@ -13,10 +13,10 @@ import java.util.List;
 public class CidadeController {
 
         @Autowired
-        private CidadeService dao;
+        private CidadeService cidadeService;
 
-        @GetMapping(path = "/getAllPorEstCodigoGeral")
-        public ResponseEntity<List<CidadeDTO>> getAllPorEstCodigoGeral(@RequestParam(required = false) Long estCodigo){
-                return ResponseEntity.ok(dao.getAllPorEstCodigoGeral(estCodigo));
+        @GetMapping(path = "/estado/{estCodigo}")
+        public ResponseEntity<List<CidadeDTO>> getAllPorEstCodigoGeral(@PathVariable Long estCodigo){
+                return ResponseEntity.ok(cidadeService.getAllPorEstCodigoGeral(estCodigo));
         }
 }

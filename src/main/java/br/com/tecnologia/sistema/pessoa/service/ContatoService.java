@@ -12,6 +12,7 @@ import br.com.tecnologia.sistema.pessoa.model.ContatoEntity;
 import br.com.tecnologia.sistema.pessoa.model.EmailEntity;
 import br.com.tecnologia.sistema.pessoa.repository.ContatoRepository;
 import jakarta.transaction.Transactional;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -26,12 +27,8 @@ public class ContatoService {
     @Autowired
     private EmpresaContatoService empresaContatoService;
     public ContatoEntity salvar(ContatoDTO contato){
-        ContatoEntity cont = new ContatoEntity();
-        if(contato.getCntCodigo() != null){
-            cont.setCntCodigo(contato.getCntCodigo());
-        }
-        cont.setCntWhatsapp(contato.getCntWhatsapp());
-        cont.setCntTelefone(contato.getCntTelefone());
+        ModelMapper modelMapper = new ModelMapper();
+        ContatoEntity cont = modelMapper.map(contato, ContatoEntity.class);
         cont.setCntPrincipal(true);
         return dao.save(cont);
     }

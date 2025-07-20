@@ -1,16 +1,20 @@
 package br.com.tecnologia.sistema.imovel.service;
 
+import br.com.tecnologia.sistema.acesso.model.UsuarioEntity;
 import br.com.tecnologia.sistema.acesso.service.UsuarioService;
 import br.com.tecnologia.sistema.pessoa.service.CidadeService;
 import br.com.tecnologia.sistema.pessoa.service.EnderecoService;
 import br.com.tecnologia.sistema.imovel.dto.*;
 import br.com.tecnologia.sistema.imovel.model.*;
 import br.com.tecnologia.sistema.imovel.repository.ImovelRepository;
+import br.com.tecnologia.sistema.util.Util;
 import jakarta.transaction.Transactional;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -52,37 +56,35 @@ public class ImovelService {
 
     @Transactional
     public ImovelDTO salvar(ImovelDTO imovelDTO) {
-        boolean edicao = imovelDTO.getImvCodigo() != null;
-        ImovelEntity imovel = new ImovelEntity();
-        if(imovelDTO.getImvCodigo() != null){
-            imovel.setImvCodigo(imovelDTO.getImvCodigo());
-        }
-        imovel.setImvDescricao(imovelDTO.getImvDescricao());
-        imovel.setImvData(new Date());
-        imovel.setImvValor(imovelDTO.getImvValor());
-        imovel.setImvObservacao(imovelDTO.getImvObservacao());
-        imovel.setImvOfuro(imovelDTO.getImvOfuro());
-        imovel.setImvBanheira(imovelDTO.getImvBanheira());
-        imovel.setImvHidromassagem(imovelDTO.getImvHidromassagem());
-        imovel.setImvGaragem(imovelDTO.getImvGaragem());
-        imovel.setImvPiscina(imovelDTO.getImvPiscina());
-        imovel.setImvAreaConstruida(imovelDTO.getImvAreaConstruida());
-        imovel.setImvAreaTotal(imovelDTO.getImvAreaTotal());
-        imovel.setImvSuite(imovelDTO.getImvSuite());
-        imovel.setImvAtivo(imovelDTO.getImvAtivo());
-        imovel.setImvDestaque(imovelDTO.getImvDestaque());
-        imovel.setImvBanheiro(imovelDTO.getImvBanheiro());
-        imovel.setImvGaragemCoberta(imovelDTO.getImvGaragemCoberta());
-        imovel.setImvDormitorio(imovelDTO.getImvDormitorio());
-        imovel.setImvSalaJantar(imovelDTO.getImvSalaJantar());
-        imovel.setImvCozinha(imovelDTO.getImvCozinha());
-        imovel.setImvAreaServico(imovelDTO.getImvAreaServico());
-        imovel.setImvSalaEstar(imovelDTO.getImvSalaEstar());
-        imovel.setImvAverbado(imovelDTO.getImvAverbado());
-        imovel.setImvEscriturado(imovelDTO.getImvEscriturado());
-        imovel.setImvAceitaFinanciamento(imovelDTO.getImvAceitaFinanciamento());
-        imovel.setImvMinhaCasaMinhaVida(imovelDTO.getImvMinhaCasaMinhaVida());
-        imovel.setImvMobiliado(imovelDTO.getImvMobiliado());
+        ModelMapper modelMapper = new ModelMapper();
+        ImovelEntity imovel = modelMapper.map(imovelDTO, ImovelEntity.class);
+//        imovel.setImvCodigo(imovelDTO.getImvCodigo());
+//        imovel.setImvDescricao(imovelDTO.getImvDescricao());
+//        imovel.setImvData(new Date());
+//        imovel.setImvValor(imovelDTO.getImvValor());
+//        imovel.setImvObservacao(imovelDTO.getImvObservacao());
+//        imovel.setImvOfuro(imovelDTO.getImvOfuro());
+//        imovel.setImvBanheira(imovelDTO.getImvBanheira());
+//        imovel.setImvHidromassagem(imovelDTO.getImvHidromassagem());
+//        imovel.setImvGaragem(imovelDTO.getImvGaragem());
+//        imovel.setImvPiscina(imovelDTO.getImvPiscina());
+//        imovel.setImvAreaConstruida(imovelDTO.getImvAreaConstruida());
+//        imovel.setImvAreaTotal(imovelDTO.getImvAreaTotal());
+//        imovel.setImvSuite(imovelDTO.getImvSuite());
+//        imovel.setImvAtivo(imovelDTO.getImvAtivo());
+//        imovel.setImvDestaque(imovelDTO.getImvDestaque());
+//        imovel.setImvBanheiro(imovelDTO.getImvBanheiro());
+//        imovel.setImvGaragemCoberta(imovelDTO.getImvGaragemCoberta());
+//        imovel.setImvDormitorio(imovelDTO.getImvDormitorio());
+//        imovel.setImvSalaJantar(imovelDTO.getImvSalaJantar());
+//        imovel.setImvCozinha(imovelDTO.getImvCozinha());
+//        imovel.setImvAreaServico(imovelDTO.getImvAreaServico());
+//        imovel.setImvSalaEstar(imovelDTO.getImvSalaEstar());
+//        imovel.setImvAverbado(imovelDTO.getImvAverbado());
+//        imovel.setImvEscriturado(imovelDTO.getImvEscriturado());
+//        imovel.setImvAceitaFinanciamento(imovelDTO.getImvAceitaFinanciamento());
+//        imovel.setImvMinhaCasaMinhaVida(imovelDTO.getImvMinhaCasaMinhaVida());
+//        imovel.setImvMobiliado(imovelDTO.getImvMobiliado());
         if(imovelDTO.getLocalizacaoPraia() != null && imovelDTO.getLocalizacaoPraia().getLcpCodigo() != null){
             imovel.setLocalizacaoPraia(localizacaoPraiaService.getById(imovelDTO.getLocalizacaoPraia().getLcpCodigo()));
         }else{
@@ -97,9 +99,11 @@ public class ImovelService {
         ImovelEntity imovelRetorno = dao.save(imovel);
         List<ImagensEntity> imagens;
         imagensService.deletarPorimvCodigo(imovelDTO.getImvCodigo());
+        if(imovelDTO.getImvCodigo() != null){
+            imovelImagensService.getDeletePorImvCodigo(imovelRetorno.getImvCodigo());
+        }
         imovelDTO.getImagens().forEach(img ->{
             if(img.getImgCodigo() != null){
-                imovelImagensService.deletar(img.getImgCodigo());
                 imagensService.deletar(img.getImgCodigo());
             }
             imagensService.salvarImagens(img, imovelRetorno);
@@ -134,156 +138,43 @@ public class ImovelService {
         return dao.getAllLancamento(pageable).stream().toList();
     }
     public Page<ImovelDTO> getAllFilter(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO){
-        if (pesquisaFiltradaImovelDTO.getConCodigo() == null || pesquisaFiltradaImovelDTO.getConCodigo().isEmpty()) {
-            pesquisaFiltradaImovelDTO.setConCodigo(null);
-        }
-        if (pesquisaFiltradaImovelDTO.getEndCodigo() == null || pesquisaFiltradaImovelDTO.getEndCodigo().isEmpty()) {
-            pesquisaFiltradaImovelDTO.setEndCodigo(null);
-        }
-
-        Page<ImovelDTO> listaImovel = switch (pesquisaFiltradaImovelDTO.getOrdenar()) {
-            case "valor asc" -> filterOrdenarValorAsc(pesquisaFiltradaImovelDTO);
-            case "valor desc" -> filterOrdenarValorDesc(pesquisaFiltradaImovelDTO);
-            default -> filterOrdenarDataDesc(pesquisaFiltradaImovelDTO);
-        };
+        Page<ImovelDTO> listaImovel = filterImovel(pesquisaFiltradaImovelDTO);
 
         listaImovel.stream().parallel().forEach(imovel -> {
              if (imovel.getImagensCodigo() == null) {
                 imovel.setImagensCodigo(new ArrayList<>());
             }
-
             imovel.getImagensCodigo().addAll(imagensService.getPorImvCodigo(imovel.getImvCodigo()));
         });
 
         return listaImovel;
     }
 
-    public Page<ImovelDTO> filterOrdenarDataDesc(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO){
-        Pageable pageable = PageRequest.of(pesquisaFiltradaImovelDTO.getPage(), pesquisaFiltradaImovelDTO.getSize());
+    public Page<ImovelDTO> filterImovel(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO){
+        Sort.Direction direction = pesquisaFiltradaImovelDTO.getFilter().equals(1) ?
+                                   Sort.Direction.ASC: Sort.Direction.DESC;
+        Pageable pageable = PageRequest.of(pesquisaFiltradaImovelDTO.getPage(),
+                                           pesquisaFiltradaImovelDTO.getSize(),
+                                           Sort.by(direction, pesquisaFiltradaImovelDTO.getOrdenar()));
+
         return dao.getAllFilter(pesquisaFiltradaImovelDTO.getNgcCodigo(),
-                pesquisaFiltradaImovelDTO.getTpiCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getTpiCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getTpiCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getStiCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getStiCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getStiCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getValorMinimo() != null
-                        && pesquisaFiltradaImovelDTO.getValorMinimo() > 0
-                        ? pesquisaFiltradaImovelDTO.getValorMinimo() : null,
-                pesquisaFiltradaImovelDTO.getValorMaximo() != null
-                        && pesquisaFiltradaImovelDTO.getValorMaximo() > 0
-                        ? pesquisaFiltradaImovelDTO.getValorMaximo() : null,
+                pesquisaFiltradaImovelDTO.getTpiCodigo(),
+                pesquisaFiltradaImovelDTO.getStiCodigo(),
+                pesquisaFiltradaImovelDTO.getValorMinimo(),
+                pesquisaFiltradaImovelDTO.getValorMaximo(),
                 pesquisaFiltradaImovelDTO.getCidCodigo(),
-                pesquisaFiltradaImovelDTO.getEndCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getEndCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getEndCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getConCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getConCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getConCodigo()
-                        : null,
+                pesquisaFiltradaImovelDTO.getEndCodigo(),
+                pesquisaFiltradaImovelDTO.getConCodigo(),
                 pesquisaFiltradaImovelDTO.getImvDormitorio(),
                 pesquisaFiltradaImovelDTO.getImvSuite(),
                 pesquisaFiltradaImovelDTO.getImvGaragem(),
-                pesquisaFiltradaImovelDTO.isImvMinhaCasaMinhaVida(),
-                pesquisaFiltradaImovelDTO.isImvMobiliado(),
+                pesquisaFiltradaImovelDTO.getImvMinhaCasaMinhaVida(),
+                pesquisaFiltradaImovelDTO.getImvMobiliado(),
                 pesquisaFiltradaImovelDTO.getLcpCodigo(),
-                pesquisaFiltradaImovelDTO.isImvAceitaFinanciamento(),
-                pesquisaFiltradaImovelDTO.getAreaTotalMaximo() != null
-                        && pesquisaFiltradaImovelDTO.getAreaTotalMaximo() > 0
-                        ? pesquisaFiltradaImovelDTO.getAreaTotalMaximo() : null,
-                pesquisaFiltradaImovelDTO.getAreaTotalMinimo() != null
-                        && pesquisaFiltradaImovelDTO.getAreaTotalMinimo() > 0
-                        ? pesquisaFiltradaImovelDTO.getAreaTotalMinimo() : null,
-                pesquisaFiltradaImovelDTO.isImvDestaque(),
-                pageable);
-    }
-
-    public Page<ImovelDTO> filterOrdenarValorAsc(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO){
-        Pageable pageable = PageRequest.of(pesquisaFiltradaImovelDTO.getPage(), pesquisaFiltradaImovelDTO.getSize());
-        return dao.getAllFilterOrdenarValorAsc(pesquisaFiltradaImovelDTO.getNgcCodigo(),
-                pesquisaFiltradaImovelDTO.getTpiCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getTpiCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getTpiCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getStiCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getStiCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getStiCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getValorMinimo() != null
-                        && pesquisaFiltradaImovelDTO.getValorMinimo() > 0
-                        ? pesquisaFiltradaImovelDTO.getValorMinimo() : null,
-                pesquisaFiltradaImovelDTO.getValorMaximo() != null
-                        && pesquisaFiltradaImovelDTO.getValorMaximo() > 0
-                        ? pesquisaFiltradaImovelDTO.getValorMaximo() : null,
-                pesquisaFiltradaImovelDTO.getCidCodigo(),
-                pesquisaFiltradaImovelDTO.getEndCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getEndCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getEndCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getConCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getConCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getConCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getImvDormitorio(),
-                pesquisaFiltradaImovelDTO.getImvSuite(),
-                pesquisaFiltradaImovelDTO.getImvGaragem(),
-                pesquisaFiltradaImovelDTO.isImvMinhaCasaMinhaVida(),
-                pesquisaFiltradaImovelDTO.isImvMobiliado(),
-                pesquisaFiltradaImovelDTO.getLcpCodigo(),
-                pesquisaFiltradaImovelDTO.isImvAceitaFinanciamento(),
-                pesquisaFiltradaImovelDTO.getAreaTotalMaximo() != null
-                        && pesquisaFiltradaImovelDTO.getAreaTotalMaximo() > 0
-                        ? pesquisaFiltradaImovelDTO.getAreaTotalMaximo() : null,
-                pesquisaFiltradaImovelDTO.getAreaTotalMinimo() != null
-                        && pesquisaFiltradaImovelDTO.getAreaTotalMinimo() > 0
-                        ? pesquisaFiltradaImovelDTO.getAreaTotalMinimo() : null,
-                pesquisaFiltradaImovelDTO.isImvDestaque(),
-                pageable);
-    }
-
-    public Page<ImovelDTO> filterOrdenarValorDesc(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO){
-        Pageable pageable = PageRequest.of(pesquisaFiltradaImovelDTO.getPage(), pesquisaFiltradaImovelDTO.getSize());
-        return dao.getAllFilterOrdenarValorDesc(pesquisaFiltradaImovelDTO.getNgcCodigo(),
-                pesquisaFiltradaImovelDTO.getTpiCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getTpiCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getTpiCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getStiCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getStiCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getStiCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getValorMinimo() != null
-                        && pesquisaFiltradaImovelDTO.getValorMinimo() > 0
-                        ? pesquisaFiltradaImovelDTO.getValorMinimo() : null,
-                pesquisaFiltradaImovelDTO.getValorMaximo() != null
-                        && pesquisaFiltradaImovelDTO.getValorMaximo() > 0
-                        ? pesquisaFiltradaImovelDTO.getValorMaximo() : null,
-                pesquisaFiltradaImovelDTO.getCidCodigo(),
-                pesquisaFiltradaImovelDTO.getEndCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getEndCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getEndCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getConCodigo() != null
-                        && !pesquisaFiltradaImovelDTO.getConCodigo().isEmpty()
-                        ? pesquisaFiltradaImovelDTO.getConCodigo()
-                        : null,
-                pesquisaFiltradaImovelDTO.getImvDormitorio(),
-                pesquisaFiltradaImovelDTO.getImvSuite(),
-                pesquisaFiltradaImovelDTO.getImvGaragem(),
-                pesquisaFiltradaImovelDTO.isImvMinhaCasaMinhaVida(),
-                pesquisaFiltradaImovelDTO.isImvMobiliado(),
-                pesquisaFiltradaImovelDTO.getLcpCodigo(),
-                pesquisaFiltradaImovelDTO.isImvAceitaFinanciamento(),
-                pesquisaFiltradaImovelDTO.getAreaTotalMaximo() != null
-                        && pesquisaFiltradaImovelDTO.getAreaTotalMaximo() > 0
-                        ? pesquisaFiltradaImovelDTO.getAreaTotalMaximo() : null,
-                pesquisaFiltradaImovelDTO.getAreaTotalMinimo() != null
-                        && pesquisaFiltradaImovelDTO.getAreaTotalMinimo() > 0
-                        ? pesquisaFiltradaImovelDTO.getAreaTotalMinimo() : null,
-                pesquisaFiltradaImovelDTO.isImvDestaque(),
+                pesquisaFiltradaImovelDTO.getImvAceitaFinanciamento(),
+                pesquisaFiltradaImovelDTO.getAreaTotalMaximo(),
+                pesquisaFiltradaImovelDTO.getAreaTotalMinimo(),
+                pesquisaFiltradaImovelDTO.getImvDestaque(),
                 pageable);
     }
 
@@ -350,6 +241,106 @@ public class ImovelService {
     public List<ImovelCardDTO> getAllCard(PaginacaoDTO page) {
         Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
         return dao.getAllCard(pageable).stream().toList();
+    }
+
+    public Page<ImovelDTO> getAllFilterDetalhes(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO) {
+        Sort.Direction direction = pesquisaFiltradaImovelDTO.getFilter().equals(1) ?
+                Sort.Direction.ASC : Sort.Direction.DESC;
+        Pageable pageable = PageRequest.of(
+                pesquisaFiltradaImovelDTO.getPage(),
+                pesquisaFiltradaImovelDTO.getSize(),
+                Sort.by(direction, pesquisaFiltradaImovelDTO.getOrdenar())
+        );
+        UsuarioEntity usuario = Util.getUsuarioLogado();
+        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
+            return dao.filterImovelDetalhe(pageable, usuario.getUsrCodigo(), true);
+        }
+        return dao.filterImovelDetalhe(pageable, null, false);
+    }
+    public void atualizaVisualizacao(Long imvCodigo){
+        ImovelEntity imovel = findbyId(imvCodigo);
+        imovel.setImvVisualizacao(imovel.getImvVisualizacao() != null ?
+                                  imovel.getImvVisualizacao() + 1 :
+                                  1);
+        dao.save(imovel);
+    }
+
+    public void atualizaFavorito(ImovelDTO imovelDTO){
+        ImovelEntity imovel = findbyId(imovelDTO.getImvCodigo());
+        imovel.setImvFavorito((imovel.getImvFavorito() != null ?
+                               imovel.getImvFavorito() :
+                               0) + imovelDTO.getImvFavorito());
+        dao.save(imovel);
+    }
+
+    public void atualizaCompartilhamento(Long imvCodigo){
+        ImovelEntity imovel = findbyId(imvCodigo);
+        imovel.setImvCompartilhamento(imovel.getImvCompartilhamento() != null ?
+                                      imovel.getImvCompartilhamento() + 1 :
+                                      1);
+        dao.save(imovel);
+    }
+
+    public ImovelDashboardDTO getDadosDashboard(){
+        UsuarioEntity usuario = Util.getUsuarioLogado();
+        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
+            return dao.getDadosDashboard(usuario.getUsrCodigo());
+        }
+        return dao.getDadosDashboard(null);
+    }
+
+    public Page<ImovelDetalheDashboardDTO> getAllFavorito(PaginacaoDTO page) {
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
+        UsuarioEntity usuario = Util.getUsuarioLogado();
+        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
+            return dao.getAllFavorito(pageable, usuario.getUsrCodigo());
+        }
+        return dao.getAllFavorito(pageable, null);
+    }
+
+    public Page<ImovelDetalheDashboardDTO> getAllCompartilhamento(PaginacaoDTO page) {
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
+        UsuarioEntity usuario = Util.getUsuarioLogado();
+        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
+            return dao.getAllCompartilhamento(pageable, usuario.getUsrCodigo());
+        }
+        return dao.getAllCompartilhamento(pageable, null);
+    }
+
+    public Page<ImovelDetalheDashboardDTO> getAllVisualizacao(PaginacaoDTO page) {
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
+        UsuarioEntity usuario = Util.getUsuarioLogado();
+        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
+            return dao.getAllVisualizacao(pageable, usuario.getUsrCodigo());
+        }
+        return dao.getAllVisualizacao(pageable, null);
+    }
+
+    public Page<ImovelDetalheDashboardDTO> getAllTotal(PaginacaoDTO page) {
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
+        UsuarioEntity usuario = Util.getUsuarioLogado();
+        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
+            return dao.getAllTotal(pageable, usuario.getUsrCodigo());
+        }
+        return dao.getAllTotal(pageable, null);
+    }
+
+    public Page<ImovelDetalheDashboardDTO> getAllAtivo(PaginacaoDTO page) {
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
+        UsuarioEntity usuario = Util.getUsuarioLogado();
+        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
+            return dao.getAllAtivo(pageable, usuario.getUsrCodigo());
+        }
+        return dao.getAllAtivo(pageable, null);
+    }
+
+    public Page<ImovelDetalheDashboardDTO> getAllInativo(PaginacaoDTO page) {
+        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
+        UsuarioEntity usuario = Util.getUsuarioLogado();
+        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
+            return dao.getAllInativo(pageable, usuario.getUsrCodigo());
+        }
+        return dao.getAllInativo(pageable, null);
     }
 }
 

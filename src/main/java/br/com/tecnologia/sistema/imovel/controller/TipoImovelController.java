@@ -16,29 +16,29 @@ import java.util.List;
 public class TipoImovelController {
 
     @Autowired
-    private TipoImovelService dao;
+    private TipoImovelService tipoImovelService;
 
-    @PostMapping(path = "/salvar")
+    @PostMapping
     public ResponseEntity<TipoImovelDTO> salvar(@RequestBody(required = true) TipoImovelDTO tipoImovel){
-        return ResponseEntity.ok(dao.salvar(tipoImovel));
+        return ResponseEntity.ok(tipoImovelService.salvar(tipoImovel));
     }
 
-    @GetMapping(path = "/getById")
-    public ResponseEntity<TipoImovelDTO> getById(@RequestParam(required = false) Long tpiCodigo){
-        return ResponseEntity.ok(dao.getByIdDTO(tpiCodigo));
+    @GetMapping("/{tpiCodigo}")
+    public ResponseEntity<TipoImovelDTO> getById(@PathVariable(required = false) Long tpiCodigo){
+        return ResponseEntity.ok(tipoImovelService.getByIdDTO(tpiCodigo));
     }
 
-    @PostMapping(path = "/getAllPaginado")
+    @PostMapping("/page")
     public ResponseEntity<Page<TipoImovelDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-        return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+        return ResponseEntity.ok(tipoImovelService.getAllPaginado(paginacao));
     }
-    @DeleteMapping(path = "/delete")
-    public void delete(@RequestParam Long tpiCodigo){
-        dao.delete(tpiCodigo);
+    @DeleteMapping("/{tpiCodigo}")
+    public void delete(@PathVariable Long tpiCodigo){
+        tipoImovelService.delete(tpiCodigo);
     }
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<TipoImovelDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAll());
+        return ResponseEntity.ok(tipoImovelService.getAll());
     }
 }

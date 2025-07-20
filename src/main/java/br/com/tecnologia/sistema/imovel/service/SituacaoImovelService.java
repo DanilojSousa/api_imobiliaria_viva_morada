@@ -4,6 +4,7 @@ import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import br.com.tecnologia.sistema.imovel.dto.SituacaoImovelDTO;
 import br.com.tecnologia.sistema.imovel.model.SituacaoImovelEntity;
 import br.com.tecnologia.sistema.imovel.repository.SituacaoImovelRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -40,11 +41,8 @@ public class SituacaoImovelService {
     }
 
     public SituacaoImovelDTO salvar(SituacaoImovelDTO situacaoImovel) {
-        SituacaoImovelEntity si = new SituacaoImovelEntity();
-        if(situacaoImovel.getStiCodigo() != null){
-            si.setStiCodigo(situacaoImovel.getStiCodigo());
-        }
-        si.setStiDescricao(situacaoImovel.getStiDescricao());
+        ModelMapper modelMapper = new ModelMapper();
+        SituacaoImovelEntity si = modelMapper.map(situacaoImovel, SituacaoImovelEntity.class);
         return new SituacaoImovelDTO(dao.save(si));
     }
 }

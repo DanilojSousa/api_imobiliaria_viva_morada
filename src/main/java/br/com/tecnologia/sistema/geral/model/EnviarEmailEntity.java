@@ -17,7 +17,7 @@ public class EnviarEmailEntity implements Serializable {
 	private String evmDestinatario;
 	private String evmAssunto;
 	private String evmConteudo;
-	private boolean evmEnviado;
+	private Boolean evmEnviado;
 	private Date evmData;
 	private Date evmDataEnvio;
 	private EmpresaEntity empresa;
@@ -60,11 +60,11 @@ public class EnviarEmailEntity implements Serializable {
 		this.evmConteudo = evmConteudo;
 	}
 	@Column(name = "evm_enviado", nullable = false)
-	public boolean getEvmEnviado() {
+	public Boolean getEvmEnviado() {
 		return evmEnviado;
 	}
 
-	public void setEvmEnviado(boolean evmEnviado) {
+	public void setEvmEnviado(Boolean evmEnviado) {
 		this.evmEnviado = evmEnviado;
 	}
 	@NotNull

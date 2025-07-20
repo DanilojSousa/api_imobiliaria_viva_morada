@@ -1,9 +1,8 @@
 package br.com.tecnologia.sistema.acesso.controller;
 
 import br.com.tecnologia.sistema.acesso.dto.UsuarioAlterarSenhaDTO;
+import br.com.tecnologia.sistema.acesso.dto.UsuarioDTO;
 import br.com.tecnologia.sistema.acesso.service.UsuarioService;
-import jakarta.annotation.security.PermitAll;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpHeaders;
@@ -17,17 +16,17 @@ import org.springframework.web.bind.annotation.*;
 public class UsuarioPublicController {
 
     @Autowired
-    private UsuarioService dao;
+    private UsuarioService usuarioService;
 
-    @PutMapping("/alterarSenha")
-    public void alterarSenha(@RequestBody @Valid UsuarioAlterarSenhaDTO usuarioAlterarSenhaDTO) {
-        dao.aletrarSenha(usuarioAlterarSenhaDTO);
+    @PutMapping("/senha")
+    public void alterarSenha(@RequestBody UsuarioAlterarSenhaDTO usuarioAlterarSenhaDTO) {
+        usuarioService.aletrarSenha(usuarioAlterarSenhaDTO);
     }
 
-    @GetMapping("/getImagem")
-    public ResponseEntity<ByteArrayResource> getImagem(@RequestParam Long usrCodigo){
+    @GetMapping("/imagem/{usrCodigo}")
+    public ResponseEntity<ByteArrayResource> getImagem(@PathVariable Long usrCodigo){
         try{
-            ByteArrayResource resource = new ByteArrayResource(dao.getImagemPorUsrCodigo(usrCodigo));
+            ByteArrayResource resource = new ByteArrayResource(usuarioService.getImagemPorUsrCodigo(usrCodigo));
 
             return ResponseEntity.ok()
                     .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"usuario" + usrCodigo + ".png\"")
@@ -36,5 +35,9 @@ public class UsuarioPublicController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
+    }
+    @GetMapping("/{usrCodigo}")
+    public ResponseEntity<UsuarioDTO> getByIdDTO(@PathVariable Long usrCodigo) {
+        return new ResponseEntity<>(usuarioService.getByIdDTO(usrCodigo), HttpStatus.OK);
     }
 }

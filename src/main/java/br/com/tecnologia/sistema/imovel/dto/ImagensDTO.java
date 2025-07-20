@@ -10,7 +10,7 @@ import java.util.Base64;
 public class ImagensDTO {
 
     private Long imgCodigo;
-    private String imgImagem;
+    private byte[] imgImagem;
     private boolean imgPrincipal;
 
     public ImagensDTO() {
@@ -18,7 +18,7 @@ public class ImagensDTO {
 
     public ImagensDTO(ImovelImagensEntity imovelImagens) {
         this.imgCodigo = imovelImagens.getImagens().getImgCodigo();
-        this.imgImagem = Base64.getEncoder().encodeToString(imovelImagens.getImagens().getImgImagem());
+        this.imgImagem = imovelImagens.getImagens().getImgImagem();
         this.imgPrincipal = imovelImagens.isImiPrincipal();
     }
 

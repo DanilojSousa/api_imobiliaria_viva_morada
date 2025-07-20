@@ -15,10 +15,10 @@ import java.util.List;
 public class TipoImovelPublicController {
 
     @Autowired
-    private TipoImovelService dao;
+    private TipoImovelService tipoImovelService;
 
-    @GetMapping(path = "/getAllPorImovelAtivo")
+    @GetMapping("/ativo")
     public ResponseEntity<List<TipoImovelDTO>> getAllPorImovelAtivo(){
-        return ResponseEntity.ok(dao.getAllPorImovelAtivo());
+        return ResponseEntity.ok(tipoImovelService.getAllPorImovelAtivo());
     }
 }

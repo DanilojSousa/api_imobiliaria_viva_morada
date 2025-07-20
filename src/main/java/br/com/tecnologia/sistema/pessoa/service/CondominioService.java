@@ -4,6 +4,7 @@ import br.com.tecnologia.sistema.pessoa.dto.CondominioDTO;
 import br.com.tecnologia.sistema.pessoa.model.CondominioEntity;
 import br.com.tecnologia.sistema.pessoa.repository.CondominioRepository;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -32,11 +33,8 @@ public class CondominioService {
     }
 
     public CondominioDTO salvar(CondominioDTO condominio) {
-        CondominioEntity c = new CondominioEntity();
-        if(condominio.getConCodigo() != null){
-            c.setConCodigo(condominio.getConCodigo());
-        };
-        c.setConDescricao(condominio.getConDescricao());
+        ModelMapper modelMapper = new ModelMapper();
+        CondominioEntity c = modelMapper.map(condominio, CondominioEntity.class);
         c.setEndereco(enderecoService.getById(condominio.getEndereco().getEndCodigo()));
         return new CondominioDTO(dao.save(c));
     }

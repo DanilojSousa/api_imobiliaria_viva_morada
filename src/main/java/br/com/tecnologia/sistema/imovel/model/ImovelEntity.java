@@ -15,7 +15,7 @@ public class ImovelEntity implements Serializable {
     private Long imvCodigo;
     private String imvDescricao;
     private Date imvData;
-    private boolean imvAtivo;
+    private Boolean imvAtivo;
     private Double imvValor;
     private Integer imvDormitorio;
     private Integer imvBanheiro;
@@ -25,26 +25,29 @@ public class ImovelEntity implements Serializable {
     private Integer imvSalaJantar;
     private Integer imvCozinha;
     private Integer imvAreaServico;
-    private boolean imvGaragemCoberta;
-    private boolean imvBanheira;
-    private boolean imvPiscina;
-    private boolean imvHidromassagem;
-    private boolean imvOfuro;
+    private Boolean imvGaragemCoberta;
+    private Boolean imvBanheira;
+    private Boolean imvPiscina;
+    private Boolean imvHidromassagem;
+    private Boolean imvOfuro;
     private Double imvAreaConstruida;
     private Double imvAreaTotal;
     private String imvObservacao;
-    private boolean imvDestaque;
-    private boolean imvEscriturado;
-    private boolean imvAverbado;
-    private boolean imvAceitaFinanciamento;
-    private boolean imvMinhaCasaMinhaVida;
-    private boolean imvMobiliado;
+    private Boolean imvDestaque;
+    private Boolean imvEscriturado;
+    private Boolean imvAverbado;
+    private Boolean imvAceitaFinanciamento;
+    private Boolean imvMinhaCasaMinhaVida;
+    private Boolean imvMobiliado;
     private LocalizacaoPraiaEntity localizacaoPraia;
     private SituacaoImovelEntity situacaoImovel;
     private NegocioEntity negocio;
     private TipoImovelEntity tipoImovel;
     private EnderecoEntity endereco;
     private UsuarioEntity usuario;
+    private Long imvVisualizacao;
+    private Long imvFavorito;
+    private Long imvCompartilhamento;
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "imovel_seq")
@@ -76,11 +79,11 @@ public class ImovelEntity implements Serializable {
         this.imvData = imvData;
     }
     @Column(name = "imv_ativo", nullable = false)
-    public boolean getImvAtivo() {
+    public Boolean getImvAtivo() {
         return imvAtivo;
     }
 
-    public void setImvAtivo(boolean imvAtivo) {
+    public void setImvAtivo(Boolean imvAtivo) {
         this.imvAtivo = imvAtivo;
     }
 
@@ -158,42 +161,42 @@ public class ImovelEntity implements Serializable {
     }
 
     @Column(name = "imv_garagem_coberta", nullable = false)
-    public boolean getImvGaragemCoberta() {
+    public Boolean getImvGaragemCoberta() {
         return imvGaragemCoberta;
     }
-    public void setImvGaragemCoberta(boolean imvGaragemCoberta) {
+    public void setImvGaragemCoberta(Boolean imvGaragemCoberta) {
         this.imvGaragemCoberta = imvGaragemCoberta;
     }
     @Column(name = "imv_banheira", nullable = false)
-    public boolean getImvBanheira() {
+    public Boolean getImvBanheira() {
         return imvBanheira;
     }
 
-    public void setImvBanheira(boolean imvBanheira) {
+    public void setImvBanheira(Boolean imvBanheira) {
         this.imvBanheira = imvBanheira;
     }
     @Column(name = "imv_piscina", nullable = false)
-    public boolean getImvPiscina() {
+    public Boolean getImvPiscina() {
         return imvPiscina;
     }
 
-    public void setImvPiscina(boolean imvPiscina) {
+    public void setImvPiscina(Boolean imvPiscina) {
         this.imvPiscina = imvPiscina;
     }
     @Column(name = "imv_hidromassagem", nullable = false)
-    public boolean getImvHidromassagem() {
+    public Boolean getImvHidromassagem() {
         return imvHidromassagem;
     }
 
-    public void setImvHidromassagem(boolean imvHidromassagem) {
+    public void setImvHidromassagem(Boolean imvHidromassagem) {
         this.imvHidromassagem = imvHidromassagem;
     }
     @Column(name = "imv_ofuro", nullable = false)
-    public boolean getImvOfuro() {
+    public Boolean getImvOfuro() {
         return imvOfuro;
     }
 
-    public void setImvOfuro(boolean imvOfuro) {
+    public void setImvOfuro(Boolean imvOfuro) {
         this.imvOfuro = imvOfuro;
     }
 
@@ -223,49 +226,49 @@ public class ImovelEntity implements Serializable {
         this.imvObservacao = imvObservacao;
     }
     @Column(name = "imv_destaque", nullable = false)
-    public boolean getImvDestaque() {
+    public Boolean getImvDestaque() {
         return imvDestaque;
     }
 
-    public void setImvDestaque(boolean imvDestaque) {
+    public void setImvDestaque(Boolean imvDestaque) {
         this.imvDestaque = imvDestaque;
     }
     @Column(name = "imv_escriturado", nullable = false)
-    public boolean getImvEscriturado() {
+    public Boolean getImvEscriturado() {
         return imvEscriturado;
     }
 
-    public void setImvEscriturado(boolean imvEscriturado) {
+    public void setImvEscriturado(Boolean imvEscriturado) {
         this.imvEscriturado = imvEscriturado;
     }
     @Column(name = "imv_averbado", nullable = false)
-    public boolean getImvAverbado() {
+    public Boolean getImvAverbado() {
         return imvAverbado;
     }
 
-    public void setImvAverbado(boolean imvAverbado) {
+    public void setImvAverbado(Boolean imvAverbado) {
         this.imvAverbado = imvAverbado;
     }
     @Column(name = "imv_aceita_financiamento", nullable = false)
-    public boolean getImvAceitaFinanciamento() {
+    public Boolean getImvAceitaFinanciamento() {
         return imvAceitaFinanciamento;
     }
 
-    public void setImvAceitaFinanciamento(boolean imvAceitaFinanciamento) {
+    public void setImvAceitaFinanciamento(Boolean imvAceitaFinanciamento) {
         this.imvAceitaFinanciamento = imvAceitaFinanciamento;
     }
     @Column(name = "imv_minha_casa_minha_vida", nullable = false)
-    public boolean getImvMinhaCasaMinhaVida() {
+    public Boolean getImvMinhaCasaMinhaVida() {
         return imvMinhaCasaMinhaVida;
     }
-    public void setImvMinhaCasaMinhaVida(boolean imvMinhaCasaMinhaVida) {
+    public void setImvMinhaCasaMinhaVida(Boolean imvMinhaCasaMinhaVida) {
         this.imvMinhaCasaMinhaVida = imvMinhaCasaMinhaVida;
     }
     @Column(name = "imv_mobiliado", nullable = false)
-    public boolean getImvMobiliado() {
+    public Boolean getImvMobiliado() {
         return imvMobiliado;
     }
-    public void setImvMobiliado(boolean imvMobiliado) {
+    public void setImvMobiliado(Boolean imvMobiliado) {
         this.imvMobiliado = imvMobiliado;
     }
     @ManyToOne
@@ -319,6 +322,30 @@ public class ImovelEntity implements Serializable {
 
     public void setUsuario(UsuarioEntity usuario) {
         this.usuario = usuario;
+    }
+    @Column(name = "imv_visualizacao")
+    public Long getImvVisualizacao() {
+        return imvVisualizacao;
+    }
+
+    public void setImvVisualizacao(Long imvVisualizacao) {
+        this.imvVisualizacao = imvVisualizacao;
+    }
+    @Column(name = "imv_favorito")
+    public Long getImvFavorito() {
+        return imvFavorito;
+    }
+
+    public void setImvFavorito(Long imvFavorito) {
+        this.imvFavorito = imvFavorito;
+    }
+    @Column(name = "imv_compartilhamento")
+    public Long getImvCompartilhamento() {
+        return imvCompartilhamento;
+    }
+
+    public void setImvCompartilhamento(Long imvCompartilhamento) {
+        this.imvCompartilhamento = imvCompartilhamento;
     }
 
     @Override

@@ -12,6 +12,7 @@ import br.com.tecnologia.sistema.pessoa.model.EmailEntity;
 import br.com.tecnologia.sistema.pessoa.model.RedeSocialEntity;
 import br.com.tecnologia.sistema.pessoa.repository.EmailRepository;
 import jakarta.transaction.Transactional;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,16 +29,8 @@ public class EmailService {
     private EmpresaEmailService empresaEmailService;
 
     public EmailEntity salvar(EmailDTO email){
-        EmailEntity e = new EmailEntity();
-        if(email.getEmaCodigo() != null){
-            e.setEmaCodigo(email.getEmaCodigo());
-        }
-        e.setEmaSenha(email.getEmaSenha());
-        e.setEmaEmail(email.getEmaEmail());
-        e.setEmaPrincipal(true);
-        e.setEmaHost(email.getEmaHost());
-        e.setEmaPort(email.getEmaPort());
-        e.setEmaTlsProtocol(email.getEmaTlsProtocol());
+        ModelMapper modelMapper = new ModelMapper();
+        EmailEntity e = modelMapper.map(email, EmailEntity.class);
         return dao.save(e);
     }
 

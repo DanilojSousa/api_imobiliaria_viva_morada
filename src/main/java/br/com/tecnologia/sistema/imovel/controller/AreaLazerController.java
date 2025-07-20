@@ -15,34 +15,29 @@ import java.util.List;
 public class AreaLazerController {
 
     @Autowired
-    private AreaLazerService dao;
+    private AreaLazerService areaLazerService;
 
-    @GetMapping(path = "/getAllPorImvCodigo")
-    public ResponseEntity<List<AreaLazerDTO>> getAllPorImvCodigo(@RequestParam Long imvCodigo){
-        return ResponseEntity.ok(dao.getAllPorImvCodigo(imvCodigo));
-    }
-
-    @PostMapping(path = "/salvar")
+    @PostMapping
     public ResponseEntity<AreaLazerDTO> salvar(@RequestBody AreaLazerDTO areaLazer){
-        return ResponseEntity.ok(dao.salvarDTO(areaLazer));
+        return ResponseEntity.ok(areaLazerService.salvarDTO(areaLazer));
     }
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<AreaLazerDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAll());
+        return ResponseEntity.ok(areaLazerService.getAll());
     }
 
-    @PostMapping(path = "/getAllPaginado")
+    @PostMapping("/filter")
     public ResponseEntity<Page<AreaLazerDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-        return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+        return ResponseEntity.ok(areaLazerService.getAllPaginado(paginacao));
     }
-    @DeleteMapping(path = "/delete")
-    public void delete(@RequestParam Long arlCodigo){
-        dao.delete(arlCodigo);
+    @DeleteMapping("/{arlCodigo}")
+    public void delete(@PathVariable Long arlCodigo){
+        areaLazerService.delete(arlCodigo);
     }
 
-    @GetMapping(path = "/getById")
-    public ResponseEntity<AreaLazerDTO> getById(@RequestParam(required = false) Long arlCodigo){
-        return ResponseEntity.ok(dao.getByIdDTO(arlCodigo));
+    @GetMapping("/{arlCodigo}")
+    public ResponseEntity<AreaLazerDTO> getById(@PathVariable(required = false) Long arlCodigo){
+        return ResponseEntity.ok(areaLazerService.getByIdDTO(arlCodigo));
     }
 }

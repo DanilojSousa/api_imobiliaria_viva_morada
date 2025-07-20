@@ -13,11 +13,11 @@ import java.util.List;
 public class SituacaoController {
 
     @Autowired
-    private SituacaoService dao;
+    private SituacaoService situacaoService;
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<SituacaoDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAll());
+        return ResponseEntity.ok(situacaoService.getAll());
     }
 	
 }

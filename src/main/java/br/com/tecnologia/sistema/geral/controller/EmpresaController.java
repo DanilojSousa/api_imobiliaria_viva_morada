@@ -3,50 +3,41 @@ package br.com.tecnologia.sistema.geral.controller;
 import br.com.tecnologia.sistema.geral.dto.EmpresaDTO;
 import br.com.tecnologia.sistema.geral.service.EmpresaService;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
-import jakarta.annotation.security.PermitAll;
-import jakarta.websocket.server.PathParam;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.ByteArrayResource;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+@RestController
+@RequestMapping(path="/empresa")
 public class EmpresaController {
 	
 	@Autowired
-	private EmpresaService dao;
+	private EmpresaService empresaService;
 
-	@GetMapping(path = "/getById")
-	public EmpresaDTO getById(@RequestParam Long empCodigo){
-		return dao.getByIdDto(empCodigo);
-	}
-
-	@PostMapping(path = "/getAllPaginado")
+	@PostMapping("/filter")
 	public ResponseEntity<Page<EmpresaDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-		return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+		return ResponseEntity.ok(empresaService.getAllPaginado(paginacao));
 	}
 
-	@DeleteMapping(path = "/delete")
-	public void delete(@RequestParam Long empCodigo){
-		dao.delete(empCodigo);
+	@DeleteMapping("/{empCodigo}")
+	public void delete(@PathVariable Long empCodigo){
+		empresaService.delete(empCodigo);
 	}
 
-	@GetMapping(path = "/desativar")
-	public void desativar(@RequestParam Long empCodigo){
-		dao.desativar(empCodigo);
+	@GetMapping("/desativar/{empCodigo}")
+	public void desativar(@PathVariable Long empCodigo){
+		empresaService.desativar(empCodigo);
 	}
 
-	@GetMapping(path = "/getAll")
+	@GetMapping
 	public ResponseEntity<List<EmpresaDTO>> getAll(){
-		return ResponseEntity.ok(dao.getAll());
+		return ResponseEntity.ok(empresaService.getAll());
 	}
 
-	@PostMapping(path = "/salvar")
+	@PostMapping
 	public ResponseEntity<EmpresaDTO> salvar(@RequestBody EmpresaDTO empresa){
-		return ResponseEntity.ok(dao.salvar(empresa));
+		return ResponseEntity.ok(empresaService.salvar(empresa));
 	}
 }

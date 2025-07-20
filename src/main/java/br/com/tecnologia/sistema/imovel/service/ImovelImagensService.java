@@ -35,7 +35,10 @@ public class ImovelImagensService {
     }
 
     public void getDeletePorImvCodigo(Long imvCodigo) {
-        dao.deleteAll(getAllPorImvCodigo(imvCodigo));
+        List<ImovelImagensEntity> litaImovelImagens = getAllPorImvCodigo(imvCodigo);
+        if(!litaImovelImagens.isEmpty()){
+            dao.deleteAll();
+        }
     }
 
     public void getDeletePorImvCodigoAndImgCodigo(Long imvCodigo, Long imgCodigo) {

@@ -1,19 +1,12 @@
 package br.com.tecnologia.sistema.acesso.controller;
 
-import br.com.tecnologia.sistema.acesso.dto.UsuarioAlterarSenhaDTO;
 import br.com.tecnologia.sistema.acesso.dto.UsuarioDTO;
 import br.com.tecnologia.sistema.acesso.service.UsuarioService;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
-import jakarta.annotation.security.PermitAll;
 import jakarta.validation.Valid;
-import jakarta.websocket.server.PathParam;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.ByteArrayResource;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,49 +16,30 @@ import java.util.List;
 @RequestMapping(path = "/usuario")
 public class UsuarioController {
 	@Autowired
-	private UsuarioService dao;
+	private UsuarioService usuarioService;
 
-	@PostMapping("/salvar")
+	@PostMapping
 	public ResponseEntity<UsuarioDTO> salvar(@RequestBody @Valid UsuarioDTO usuario) {
-		return new ResponseEntity<>(dao.salvar(usuario), HttpStatus.OK);
+		return new ResponseEntity<>(usuarioService.salvar(usuario), HttpStatus.OK);
 	}
 
-	@GetMapping("/getById")
-	public ResponseEntity<UsuarioDTO> getByIdDTO(@RequestParam Long usrCodigo) {
-		return new ResponseEntity<>(dao.getByIdDTO(usrCodigo), HttpStatus.OK);
+	@PostMapping("/desativar/{usrCodigo}")
+	public void desativar(@PathVariable Long usrCodigo){
+		usuarioService.desativar(usrCodigo);
 	}
 
-	@GetMapping(path = "/desativar")
-	public void desativar(@RequestParam Long usrCodigo){
-		dao.desativar(usrCodigo);
-	}
-
-	@PostMapping(path = "/getAllPaginado")
+	@PostMapping("/filter")
 	public ResponseEntity<Page<UsuarioDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-		return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+		return ResponseEntity.ok(usuarioService.getAllPaginado(paginacao));
 	}
 
-	@DeleteMapping(path = "/delete")
-	public void delete(@RequestParam Long usrCodigo){
-		dao.delete(usrCodigo);
+	@DeleteMapping("/{usrCodigo}")
+	public void delete(@PathVariable Long usrCodigo){
+		usuarioService.delete(usrCodigo);
 	}
 
-	@GetMapping("/getAll")
+	@GetMapping
 	public ResponseEntity<List<UsuarioDTO>> getAll() {
-		return new ResponseEntity<>(dao.getAll(), HttpStatus.OK);
-	}
-
-	@GetMapping("/getImagem")
-	public ResponseEntity<ByteArrayResource> imagem(@PathParam("usrCodigo") Integer usrCodigo) {
-		try{
-			ByteArrayResource resource = new ByteArrayResource(dao.getByImagem(usrCodigo));
-
-			return ResponseEntity.ok()
-					.header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"usrCodigo" + usrCodigo + ".png\"")
-					.contentType(MediaType.IMAGE_PNG)
-					.body(resource);
-		} catch (Exception e) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-		}
+		return new ResponseEntity<>(usuarioService.getAll(), HttpStatus.OK);
 	}
 }

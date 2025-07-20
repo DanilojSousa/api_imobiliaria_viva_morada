@@ -1,5 +1,10 @@
 package br.com.tecnologia.sistema.util;
 
+import br.com.tecnologia.sistema.acesso.model.UsuarioEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.text.SimpleDateFormat;
@@ -69,5 +74,17 @@ public class Util {
 	    
 	    public static byte[] decodeBase64(String base64String) {
 	        return Base64.getDecoder().decode(base64String);
-	    } 
+	    }
+
+	public static UsuarioEntity getUsuarioLogado() {
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		if (auth == null || !auth.isAuthenticated()) {
+			return null;
+		}
+		Object principal = auth.getPrincipal();
+		if (principal instanceof UsuarioEntity) {
+			return (UsuarioEntity) principal;
+		}
+		return null;
+	}
 }

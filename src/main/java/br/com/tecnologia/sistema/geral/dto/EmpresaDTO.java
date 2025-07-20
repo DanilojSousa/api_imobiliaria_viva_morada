@@ -16,8 +16,8 @@ public class EmpresaDTO {
 	private String empCnpj;
 	private String empIe;
 	private String empFantasia;
-	private String empLogo;
-	private String empIcone;
+	private byte[] empLogo;
+	private byte[] empIcone;
 	private RedeSocialDTO redeSocial;
 	private ContatoDTO contato;
 	private EmailDTO email;
@@ -28,13 +28,9 @@ public class EmpresaDTO {
 	}
 
 	public EmpresaDTO(EmpresaEntity empresa, ContatoEntity contato, RedeSocialEntity redeSocial, EmailEntity email, EnderecoEntity endereco) {
-		if(empresa.getEmpLogo() != null) {
-			this.empLogo = Base64.getEncoder().encodeToString(empresa.getEmpLogo());
-		}
+		this.empLogo = empresa.getEmpLogo();
 		this.empCodigo = empresa.getEmpCodigo();
-		if(empresa.getEmpIcone() != null){
-			this.empIcone = Base64.getEncoder().encodeToString(empresa.getEmpIcone());
-		}
+		this.empIcone = empresa.getEmpIcone();
 		this.empRazaoSocial = empresa.getEmpRazaoSocial();
 		this.empFantasia = empresa.getEmpFantasia();
 		this.empCnpj = empresa.getEmpCnpj();
@@ -45,13 +41,9 @@ public class EmpresaDTO {
 		this.endereco = new EnderecoDTO(endereco);
 	}
 	public EmpresaDTO(EmpresaEntity empresa) {
-		if(empresa.getEmpLogo() != null) {
-			this.empLogo = Base64.getEncoder().encodeToString(empresa.getEmpLogo());
-		}
+		this.empLogo = empresa.getEmpLogo();
 		this.empCodigo = empresa.getEmpCodigo();
-		if(empresa.getEmpIcone() != null){
-			this.empIcone = Base64.getEncoder().encodeToString(empresa.getEmpIcone());
-		}
+		this.empIcone = empresa.getEmpIcone();
 		this.empRazaoSocial = empresa.getEmpRazaoSocial();
 		this.empFantasia = empresa.getEmpFantasia();
 		this.empCnpj = empresa.getEmpCnpj();

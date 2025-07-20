@@ -50,6 +50,9 @@ public class ImovelDTO {
     private List<ImagensCodigoDTO> imagensCodigo;
     private List<ProximidadeDTO> proximidade;
     private List<AreaLazerDTO> areaLazer;
+    private Long imvVisualizacao;
+    private Long imvFavorito;
+    private Long imvCompartilhamento;
     public ImovelDTO(){}
     public ImovelDTO(ImovelEntity imovel) {
         this.imvCodigo = imovel.getImvCodigo();

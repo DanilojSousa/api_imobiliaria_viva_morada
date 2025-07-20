@@ -13,7 +13,7 @@ public class ImovelImagensEntity implements Serializable {
     private Long imiCodigo;
     private ImagensEntity imagens;
     private ImovelEntity imovel;
-    private boolean imiPrincipal;
+    private Boolean imiPrincipal;
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "imovel_imagens_seq")
@@ -45,11 +45,11 @@ public class ImovelImagensEntity implements Serializable {
     }
 
     @Column(name = "imi_principal", nullable = false)
-    public boolean isImiPrincipal() {
+    public Boolean isImiPrincipal() {
         return imiPrincipal;
     }
 
-    public void setImiPrincipal(boolean imiPrincipal) {
+    public void setImiPrincipal(Boolean imiPrincipal) {
         this.imiPrincipal = imiPrincipal;
     }
 

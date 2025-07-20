@@ -26,16 +26,34 @@ public class SecurityFilter extends OncePerRequestFilter {
     private UsuarioRepository usuarioRepository;
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+        String path = request.getRequestURI();
+        if (path.startsWith("/api/public/")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
         var token = this.recoverToken(request);
         if(token != null){
             var usrCodigo = tokenService.validateToken(token);
+            if (usrCodigo == null || usrCodigo.isEmpty()) {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.setContentType("application/json");
+                response.getWriter().write("{\"error\": \"Token inválido ou expirado\"}");
+                return;
+            }
             UserDetails user = null;
-            if(usrCodigo.contains("@")){
-                user = usuarioRepository.getByUsuarioPorEmaEmail(usrCodigo);
-            }else if(usrCodigo.length() == 11){
-                user = usuarioRepository.findByUsrCpf(usrCodigo);
-            }else {
-                user = usuarioRepository.findByUsrCodigo(Long.valueOf(usrCodigo));
+            try {
+                if(usrCodigo.contains("@")){
+                    user = usuarioRepository.getByUsuarioPorEmaEmail(usrCodigo);
+                }else if(usrCodigo.length() == 11){
+                    user = usuarioRepository.findByUsrCpf(usrCodigo);
+                }else {
+                    user = usuarioRepository.findByUsrCodigo(Long.valueOf(usrCodigo));
+                }
+            } catch (Exception e) {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.setContentType("application/json");
+                response.getWriter().write("{\"error\": \"Erro ao processar token\"}");
+                return;
             }
             if(user != null) {
                 var authentication = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());

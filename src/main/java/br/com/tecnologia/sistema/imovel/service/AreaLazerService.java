@@ -4,6 +4,7 @@ import br.com.tecnologia.sistema.imovel.dto.AreaLazerDTO;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import br.com.tecnologia.sistema.imovel.model.AreaLazerEntity;
 import br.com.tecnologia.sistema.imovel.repository.AreaLazerRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -26,11 +27,8 @@ public class AreaLazerService {
     }
 
     public AreaLazerEntity salvar(AreaLazerDTO areaLazerDTO){
-        AreaLazerEntity al = new AreaLazerEntity();
-        if(areaLazerDTO.getArlCodigo() != null){
-            al.setArlCodigo(areaLazerDTO.getArlCodigo());
-        }
-        al.setArlDescricao(areaLazerDTO.getArlDescricao());
+        ModelMapper modelMapper = new ModelMapper();
+        AreaLazerEntity al = modelMapper.map(areaLazerDTO, AreaLazerEntity.class);
         return dao.save(al);
     }
 

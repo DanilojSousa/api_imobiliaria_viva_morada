@@ -2,8 +2,10 @@ package br.com.tecnologia.sistema.imovel.service;
 
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import br.com.tecnologia.sistema.imovel.dto.ProximidadeDTO;
+import br.com.tecnologia.sistema.imovel.model.LocalizacaoPraiaEntity;
 import br.com.tecnologia.sistema.imovel.model.ProximidadeEntity;
 import br.com.tecnologia.sistema.imovel.repository.ProximidadeRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -25,11 +27,8 @@ public class ProximidadeService {
         return new ProximidadeDTO(salvar(proximidade));
     }
     public ProximidadeEntity salvar(ProximidadeDTO proximidadeDTO){
-        ProximidadeEntity prox = new ProximidadeEntity();
-        if(proximidadeDTO.getPrxCodigo() != null){
-            prox.setPrxCodigo(proximidadeDTO.getPrxCodigo());
-        }
-        prox.setPrxDescricao(proximidadeDTO.getPrxDescricao());
+        ModelMapper modelMapper = new ModelMapper();
+        ProximidadeEntity prox = modelMapper.map(proximidadeDTO, ProximidadeEntity.class);
         return dao.save(prox);
     }
 
