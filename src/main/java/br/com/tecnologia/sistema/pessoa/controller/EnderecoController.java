@@ -2,7 +2,8 @@ package br.com.tecnologia.sistema.pessoa.controller;
 
 import br.com.tecnologia.sistema.pessoa.dto.EnderecoDTO;
 import br.com.tecnologia.sistema.pessoa.service.EnderecoService;
-import br.com.tecnologia.sistema.produto.dto.PaginacaoDTO;
+import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
+import jakarta.annotation.security.PermitAll;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -15,39 +16,35 @@ import java.util.List;
 public class EnderecoController {
 
     @Autowired
-    private EnderecoService dao;
+    private EnderecoService enderecoService;
 
-    @GetMapping(path = "/getAllPorCidCodigo")
-    public ResponseEntity<List<EnderecoDTO>> getAllPorCidCodigo(@RequestParam(required = false) Long cidCodigo){
-        return ResponseEntity.ok(dao.getAllPorCidCodigo(cidCodigo));
-    }
-    @GetMapping(path = "/getAllPorImovelAtivo")
-    public ResponseEntity<List<EnderecoDTO>> getAllPorImovelAtivo(){
-        return ResponseEntity.ok(dao.getAllPorImovelAtivo());
+    @GetMapping("/cidade/{cidCodigo}")
+    public ResponseEntity<List<EnderecoDTO>> getAllPorCidCodigo(@PathVariable Long cidCodigo){
+        return ResponseEntity.ok(enderecoService.getAllPorCidCodigo(cidCodigo));
     }
 
-    @GetMapping(path = "/getById")
-    public ResponseEntity<EnderecoDTO> getById(@RequestParam(required = false) Long endCodigo){
-        return ResponseEntity.ok(dao.getByIdDTO(endCodigo));
+    @GetMapping("/{endCodigo}")
+    public ResponseEntity<EnderecoDTO> getById(@PathVariable Long endCodigo){
+        return ResponseEntity.ok(enderecoService.getByIdDTO(endCodigo));
     }
 
-    @PostMapping(path = "/getAllPaginado")
+    @PostMapping("/page")
     public ResponseEntity<Page<EnderecoDTO>> getAllPaginado(@RequestBody PaginacaoDTO paginacao){
-        return ResponseEntity.ok(dao.getAllPaginado(paginacao));
+        return ResponseEntity.ok(enderecoService.getAllPaginado(paginacao));
     }
-    @GetMapping(path = "/delete")
-    public void delete(@RequestParam Long endCodigo){
-        dao.delete(endCodigo);
+    @DeleteMapping("/{endCodigo}")
+    public void delete(@PathVariable Long endCodigo){
+        enderecoService.delete(endCodigo);
     }
 
-    @GetMapping(path = "/getAll")
+    @GetMapping
     public ResponseEntity<List<EnderecoDTO>> getAll(){
-        return ResponseEntity.ok(dao.getAll());
+        return ResponseEntity.ok(enderecoService.getAll());
     }
 
-    @PostMapping(path = "/salvar")
+    @PostMapping
     public ResponseEntity<EnderecoDTO> salvar(@RequestBody(required = true) EnderecoDTO endereco){
-        return ResponseEntity.ok(dao.salvar(endereco));
+        return ResponseEntity.ok(enderecoService.salvar(endereco));
     }
 
 }

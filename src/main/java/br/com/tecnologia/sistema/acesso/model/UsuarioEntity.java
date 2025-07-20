@@ -37,11 +37,6 @@ public class UsuarioEntity implements UserDetails {
     private RoleEnum role;
     private String usrCreci;
 
-    public UsuarioEntity() {
-        this.situacao = new SituacaoEntity();
-        this.empresa = new EmpresaEntity();
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "usuario_seq")
     @SequenceGenerator(name = "usuario_seq", sequenceName = "acesso_usuario_seq", allocationSize = 1)
@@ -116,7 +111,7 @@ public class UsuarioEntity implements UserDetails {
         this.situacao = situacao;
     }
 
-    @Column(name = "usr_delete")
+    @Column(name = "usr_delete", nullable = false)
     public Boolean getUsrDelete() {
         return usrDelete;
     }

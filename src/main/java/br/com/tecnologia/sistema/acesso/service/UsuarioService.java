@@ -5,10 +5,9 @@ import br.com.tecnologia.sistema.acesso.dto.UsuarioDTO;
 import br.com.tecnologia.sistema.acesso.enuns.RoleEnum;
 import br.com.tecnologia.sistema.acesso.model.*;
 import br.com.tecnologia.sistema.geral.service.EmpresaService;
-import br.com.tecnologia.sistema.pessoa.model.*;
 import br.com.tecnologia.sistema.acesso.repository.UsuarioRepository;
 import br.com.tecnologia.sistema.pessoa.service.*;
-import br.com.tecnologia.sistema.produto.dto.PaginacaoDTO;
+import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
@@ -61,25 +60,19 @@ public class UsuarioService {
 	public UsuarioDTO salvar(UsuarioDTO usuario) {
 
         ExecutorService executorService = Executors.newFixedThreadPool(4);
-
-		UsuarioEntity user = new UsuarioEntity();
+		ModelMapper modelMapper = new ModelMapper();
+		UsuarioEntity user = modelMapper.map(usuario, UsuarioEntity.class);
 		if(usuario.getUsrCodigo() != null){
-			user.setUsrCodigo(usuario.getUsrCodigo());
-			user.setUsrPassword(usuario.getUsrPassword());
-		}else{
+			user.setUsrPassword(usuario.getUsrPassword().trim());
+		}
+		if(!isBCryptHash(user.getPassword())){
 			user.setUsrPassword(new BCryptPasswordEncoder().encode(usuario.getUsrPassword()));
 		}
 		user.setRole(usuario.getRoles().equals("admin") ? RoleEnum.ADMIN : RoleEnum.USER);
 		user.setUsrDelete(false);
 		user.setUsrDataRegistro(new Date());
-		user.setUsrCpf(usuario.getUsrCpf());
-		user.setUsrImagem(usuario.getUsrImagem() != null ? Base64.getDecoder().decode(usuario.getUsrImagem()) : null);
-		user.setUsrLogin(usuario.getUsrLogin());
-		user.setUsrNome(usuario.getUsrNome());
-		user.setUsrNascimento(usuario.getUsrNascimento());
 		user.setSituacao(situacaoService.findById(usuario.getSituacao().getStcCodigo()));
 		user.setEmpresa(empresaService.getById(usuario.getEmpresa().getEmpCodigo()));
-		user.setUsrCreci(usuario.getUsrCreci());
 		user = dao.save(user);
 
 		UsuarioEntity finalUser = user;
@@ -103,12 +96,8 @@ public class UsuarioService {
 		} finally {
 			executorService.shutdown();
 		}
-
-
 		return getByIdDTOSalvo(user.getUsrCodigo());
 	}
-
-
 	public void excluir(UsuarioEntity usuario) {
 		dao.delete(usuario);
 	}
@@ -116,7 +105,6 @@ public class UsuarioService {
 	public UsuarioDTO getByIdDTO(Long usrCodigo) {
 		return dao.getByIdDtoGeral(usrCodigo).orElse(null);
 	}
-
 	public void aletrarSenha(UsuarioAlterarSenhaDTO usuarioAlterarSenhaDTO) {
 		UsuarioEntity user = dao.findById(usuarioAlterarSenhaDTO.getUsrCodigo()).orElse(null);
 		if(user != null){
@@ -172,4 +160,12 @@ public class UsuarioService {
     public byte[] getByImagem(Integer usrCodigo) {
 		return dao.getByImagem(usrCodigo);
     }
+
+    public byte[] getImagemPorUsrCodigo(Long usrCodigo) {
+		return dao.getImagemPorUsrCodigo(usrCodigo);
+    }
+	public boolean isBCryptHash(String value) {
+		return value != null &&
+				value.matches("^\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}$");
+	}
 }

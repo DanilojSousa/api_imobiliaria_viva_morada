@@ -14,8 +14,6 @@ public class SituacaoEntity implements Serializable {
     private Long stcCodigo;
     private String stcDescricao;
 
-    public SituacaoEntity() {}
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "situacao_seq")
     @SequenceGenerator(name = "situacao_seq", sequenceName = "pessoa_situacao_seq", allocationSize = 1)

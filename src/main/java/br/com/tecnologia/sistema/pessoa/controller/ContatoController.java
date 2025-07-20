@@ -10,10 +10,10 @@ import org.springframework.web.bind.annotation.*;
 public class ContatoController {
 
     @Autowired
-    private ContatoService dao;
+    private ContatoService contatoService;
 
-    @GetMapping(path = "/getByUsrCodigo")
-    public ContatoDTO getByUsrCodigo(@RequestParam Long usrCodigo){
-        return dao.getByUsrCodigo(usrCodigo);
+    @GetMapping(path = "/usuario/{usrCodigo}")
+    public ContatoDTO getByUsrCodigo(@PathVariable Long usrCodigo){
+        return contatoService.getByUsrCodigo(usrCodigo);
     }
 }

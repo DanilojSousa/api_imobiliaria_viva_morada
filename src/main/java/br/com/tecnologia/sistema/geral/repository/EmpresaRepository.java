@@ -32,6 +32,11 @@ public interface EmpresaRepository extends JpaRepository<EmpresaEntity, Long> {
             " WHERE e.empCodigo > 0 order by e.empRazaoSocial asc ")
     List<EmpresaDTO> getAll();
 
+    @Query("SELECT new br.com.tecnologia.sistema.geral.dto.EmpresaDTO(e) " +
+            " FROM EmpresaEntity e " +
+            " WHERE e.situacao.stcCodigo = 1")
+    List<EmpresaDTO> getByAtivo();
+
     @Query("SELECT new br.com.tecnologia.sistema.geral.dto.EmpresaDTO(e, ec.contato, ers.redeSocial, ee.email, eed.endereco) " +
             " FROM EmpresaEntity e " +
             " INNER JOIN EmpresaContatoEntity ec ON ec.empresa.empCodigo = e.empCodigo " +
@@ -39,9 +44,13 @@ public interface EmpresaRepository extends JpaRepository<EmpresaEntity, Long> {
             " INNER JOIN EmpresaEmailEntity ee on ee.empresa.empCodigo = e.empCodigo " +
             " INNER JOIN EmpresaEnderecoEntity eed on eed.empresa.empCodigo = e.empCodigo " +
             " WHERE e.situacao.stcCodigo = 1")
-    List<EmpresaDTO> getByAtivo();
+    List<EmpresaDTO> getByAtivoCompleto();
 
     @Query("SELECT e.empLogo FROM EmpresaEntity e " +
            "WHERE e.empCodigo = :empCodigo")
     byte[] getByImagem(Integer empCodigo);
+
+    @Query("SELECT e.empIcone FROM EmpresaEntity e " +
+            "WHERE e.empCodigo = :empCodigo")
+    byte[] getByIcone(Integer empCodigo);
 }

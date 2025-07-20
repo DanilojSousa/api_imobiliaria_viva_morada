@@ -4,11 +4,9 @@ import br.com.tecnologia.sistema.acesso.model.UsuarioEntity;
 import br.com.tecnologia.sistema.acesso.security.DTO.AuthenticationRequest;
 import br.com.tecnologia.sistema.acesso.security.DTO.AuthenticationResponse;
 import br.com.tecnologia.sistema.acesso.security.token.TokenService;
-import br.com.tecnologia.sistema.acesso.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -23,7 +21,7 @@ public class AuthenticationService{
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
         var user = authenticationManager.authenticate(
                                 new UsernamePasswordAuthenticationToken(
-                                request.login(),
+                                request.login().trim(),
                                 request.password()));
         UsuarioEntity usuario = (UsuarioEntity) user.getPrincipal();
 
@@ -35,6 +33,7 @@ public class AuthenticationService{
         var jwtToken = tokenService.generateToken(usuario);
         return new AuthenticationResponse(jwtToken,
                                          ((UsuarioEntity)user.getPrincipal()).getUsrLogin(),
-                                         ((UsuarioEntity)user.getPrincipal()).getRole().toString());
+                                         ((UsuarioEntity)user.getPrincipal()).getRole().toString(),
+                                         ((UsuarioEntity)user.getPrincipal()).getUsrCodigo());
     }
 }

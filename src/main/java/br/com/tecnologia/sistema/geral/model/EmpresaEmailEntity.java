@@ -14,10 +14,6 @@ public class EmpresaEmailEntity implements Serializable {
     private EmpresaEntity empresa;
     private EmailEntity email;
 
-    public EmpresaEmailEntity() {
-        this.empresa = new EmpresaEntity();
-        this.email = new EmailEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "empresa_email_seq")
     @SequenceGenerator(name = "empresa_email_seq", sequenceName = "geral_empresa_email_seq", allocationSize = 1)

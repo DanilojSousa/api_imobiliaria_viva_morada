@@ -14,10 +14,6 @@ public class EmpresaRedeSocialEntity implements Serializable {
     private EmpresaEntity empresa;
     private RedeSocialEntity redeSocial;
 
-    public EmpresaRedeSocialEntity() {
-        this.empresa = new EmpresaEntity();
-        this.redeSocial = new RedeSocialEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "empresa_rede_social_seq")
     @SequenceGenerator(name = "empresa_rede_social_seq", sequenceName = "geral_empresa_rede_social_seq", allocationSize = 1)

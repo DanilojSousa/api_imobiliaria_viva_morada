@@ -13,7 +13,7 @@ public class ContatoEntity {
     private Long cntCodigo;
     private String cntTelefone;
     private String cntWhatsapp;
-    private Boolean cntPrincipal;
+    private boolean cntPrincipal;
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "contato_seq")
@@ -44,12 +44,12 @@ public class ContatoEntity {
     public void setCntWhatsapp(String cntWhatsapp) {
         this.cntWhatsapp = cntWhatsapp;
     }
-    @Column(name = "cnt_principal")
-    public Boolean getCntPrincipal() {
+    @Column(name = "cnt_principal", nullable = false)
+    public boolean getCntPrincipal() {
         return cntPrincipal;
     }
 
-    public void setCntPrincipal(Boolean cntPrincipal) {
+    public void setCntPrincipal(boolean cntPrincipal) {
         this.cntPrincipal = cntPrincipal;
     }
 

@@ -6,6 +6,7 @@ import br.com.tecnologia.sistema.acesso.model.UsuarioEmailEntity;
 import br.com.tecnologia.sistema.acesso.service.UsuarioEmailService;
 import br.com.tecnologia.sistema.geral.dto.EnviaEmailExternoDTO;
 import br.com.tecnologia.sistema.geral.dto.EnviarEmailDTO;
+import br.com.tecnologia.sistema.geral.model.EmpresaEntity;
 import br.com.tecnologia.sistema.geral.model.EnviarEmailEntity;
 import br.com.tecnologia.sistema.geral.repository.EnviarEmailRepositoy;
 import br.com.tecnologia.sistema.pessoa.model.ContatoEntity;
@@ -16,6 +17,7 @@ import br.com.tecnologia.sistema.pessoa.service.EmailService;
 import br.com.tecnologia.sistema.acesso.service.UsuarioService;
 import br.com.tecnologia.sistema.util.Util;
 import jakarta.mail.internet.MimeMessage;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
@@ -42,12 +44,10 @@ public class EnviarEmailService {
 	private final String URL_RECUPERAR_SENHA = 	"https://torres-api.com.br/api/email/esqueceuSenha/";
 
 	public EnviarEmailEntity salvar(EnviarEmailDTO email) {
-		EnviarEmailEntity enviarEmail = new EnviarEmailEntity();
-		enviarEmail.setEmpresa(empresaService.getById(1L));
-		enviarEmail.setEvmAssunto(email.getEvmAssunto());
-		enviarEmail.setEvmConteudo(email.getEvmConteudo());
+		ModelMapper modelMapper = new ModelMapper();
+		EnviarEmailEntity enviarEmail = modelMapper.map(email, EnviarEmailEntity.class);
+		enviarEmail.setEmpresa(modelMapper.map(empresaService.getByAtivo(), EmpresaEntity.class));
 		enviarEmail.setEvmData(new Date());
-		enviarEmail.setEvmDestinatario(email.getEvmDestinatario());
 		enviarEmail.setEvmEnviado(Boolean.FALSE);
 		return dao.save(enviarEmail);
 	}
@@ -103,8 +103,8 @@ public class EnviarEmailService {
 
 		Properties props = mailSender.getJavaMailProperties();
 		props.put("mail.smtp.auth", "true");
-		props.put("mail.smtp.starttls.enable", email.getEmaStarttls() != null ? email.getEmaStarttls().toString() : "false" );
-		props.put("mail.smtp.ssl.enable", email.getEmaSsl() != null ? email.getEmaSsl().toString() : "true");
+		props.put("mail.smtp.starttls.enable", email.getEmaStarttls());
+		props.put("mail.smtp.ssl.enable", email.getEmaSsl());
 		props.put("mail.smtp.ssl.trust", email.getEmaHost());
 
 		return mailSender;
@@ -122,8 +122,8 @@ public class EnviarEmailService {
 		}
 	}
 
-	public void esqueceuSenha(String email) {
-		UsuarioEntity usuario = Optional.ofNullable(usuarioEmailService.getByPorEmaEmail(email))
+	public void esqueceuSenha(String emaEmail) {
+		UsuarioEntity usuario = Optional.ofNullable(usuarioEmailService.getByPorEmaEmail(emaEmail))
 										.map(UsuarioEmailEntity::getUsuario)
 										.orElse(null);
 		Optional.ofNullable(usuario)
@@ -132,14 +132,14 @@ public class EnviarEmailService {
 		EnviarEmailEntity emails = new EnviarEmailEntity();
 		ContatoEntity contato = contatoService.getPrincipalPorEmpCodigo(usuario.getEmpresa().getEmpCodigo());
 		emails.setEvmAssunto("Recuperar senha");
-		emails.setEvmDestinatario(email);
+		emails.setEvmDestinatario(emaEmail);
 		emails.setEvmEnviado(Boolean.FALSE);
 		String logo = Base64.getEncoder().encodeToString(usuario.getEmpresa().getEmpLogo());
 		String url = "";
 		try {
 			url = URL_RECUPERAR_SENHA + Util.encode(usuario.getUsrCodigo().toString(), 60000L);
-		} catch (Exception e) {
-			e.printStackTrace();
+		} catch (Exception ignored) {
+
 		}
 		String corpo = "";
 
@@ -162,7 +162,7 @@ public class EnviarEmailService {
 		corpo +="Anteciosamente;<br/>";
 		corpo +="<br/>";
 		corpo +="<span>&nbsp &nbsp <a style='cursor:pointer;' href='http://localhost:4200/inicio'>"+usuario.getEmpresa().getEmpRazaoSocial()+"</a></span><br/>";
-		corpo +="<span>&nbsp &nbsp Contato:&nbsp "+ email +" </span><br/>";
+		corpo +="<span>&nbsp &nbsp Contato:&nbsp "+ emaEmail +" </span><br/>";
 		corpo +="<span>&nbsp &nbsp Fone:&nbsp "+ contato.getCntTelefone() +"</span><br/>";
 		corpo +="</body>";
 		corpo += "</html>";

@@ -14,11 +14,6 @@ public class UsuarioContatoEntity implements Serializable {
     private UsuarioEntity usuario;
     private ContatoEntity contato;
 
-    public UsuarioContatoEntity() {
-        usuario = new UsuarioEntity();
-        contato = new ContatoEntity();
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "usuario_contato_seq")
     @SequenceGenerator(name = "usuario_contato_seq", sequenceName = "acesso_usuario_contato_seq", allocationSize = 1)

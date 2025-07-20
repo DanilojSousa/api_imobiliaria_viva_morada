@@ -13,10 +13,6 @@ public class EmpresaContatoEntity implements Serializable {
     private EmpresaEntity empresa;
     private ContatoEntity contato;
 
-    public EmpresaContatoEntity() {
-        this.empresa = new EmpresaEntity();
-        this.contato = new ContatoEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "empresa_contato_seq")
     @SequenceGenerator(name = "empresa_contato_seq", sequenceName = "geral_empresa_contato_seq", allocationSize = 1)

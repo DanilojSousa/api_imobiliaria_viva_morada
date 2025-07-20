@@ -4,9 +4,10 @@ import br.com.tecnologia.sistema.geral.dto.EmpresaDTO;
 import br.com.tecnologia.sistema.geral.model.EmpresaEntity;
 import br.com.tecnologia.sistema.geral.repository.EmpresaRepository;
 import br.com.tecnologia.sistema.pessoa.service.*;
-import br.com.tecnologia.sistema.produto.dto.PaginacaoDTO;
+import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -98,19 +99,15 @@ public class EmpresaService {
     }
 
     public EmpresaDTO salvar(EmpresaDTO empresa) {
-		EmpresaEntity emp = new EmpresaEntity();
+		ModelMapper modelMapper = new ModelMapper();
+		EmpresaEntity emp = modelMapper.map(empresa, EmpresaEntity.class);
 		if (empresa.getEmpCodigo() != null) {
 			emp.setEmpCodigo(empresa.getEmpCodigo());
 			emp.setSituacao(situacaoService.findById(empresa.getSituacao().getStcCodigo()));
 		}else{
 			emp.setSituacao(situacaoService.findById(2L));
+			emp.setEmpDelete(false);
 		}
-		emp.setEmpCnpj(empresa.getEmpCnpj());
-		emp.setEmpIe(empresa.getEmpIe());
-		emp.setEmpDataRegistro(new Date());
-		emp.setEmpDelete(false);
-		emp.setEmpLogo(empresa.getEmpLogo() != null ? Base64.getDecoder().decode(empresa.getEmpLogo()) : null);
-		emp.setEmpRazaoSocial(empresa.getEmpRazaoSocial());
 		emp = dao.save(emp);
 
 		return new EmpresaDTO(
@@ -128,6 +125,10 @@ public class EmpresaService {
 
     public byte[] getByImagem(Integer empCodigo) {
 		return dao.getByImagem(empCodigo);
+    }
+
+    public byte[] getByIcone(Integer empCodigo) {
+		return dao.getByIcone(empCodigo);
     }
 }
 

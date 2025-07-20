@@ -14,10 +14,6 @@ public class UsuarioEmailEntity implements Serializable {
     private UsuarioEntity usuario;
     private EmailEntity email;
 
-    public UsuarioEmailEntity() {
-        usuario = new UsuarioEntity();
-        email = new EmailEntity();
-    }
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "usuario_email_seq")
     @SequenceGenerator(name = "usuario_email_seq", sequenceName = "acesso_usuario_email_seq", allocationSize = 1)
