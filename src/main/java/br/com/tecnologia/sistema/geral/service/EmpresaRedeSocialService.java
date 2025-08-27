@@ -8,6 +8,9 @@ import br.com.tecnologia.sistema.pessoa.model.RedeSocialEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class EmpresaRedeSocialService {
 
@@ -15,14 +18,17 @@ public class EmpresaRedeSocialService {
     private EmpresaRedeSocialRepository dao;
 
     public EmpresaRedeSocialEntity salvarEmpresaRedeSocial(RedeSocialEntity redeSocial, EmpresaEntity empresa) {
-        EmpresaRedeSocialEntity empresaRedeSocial = getByPorEmpCodigo(empresa.getEmpCodigo());
-        if(empresaRedeSocial == null){
-            empresaRedeSocial = new EmpresaRedeSocialEntity();
+        Objects.requireNonNull(redeSocial, "Rede social não pode ser null");
+        Objects.requireNonNull(empresa, "Empresa não pode ser null");
+        try {
+            EmpresaRedeSocialEntity empresaRedeSocial = Optional.ofNullable(getByPorEmpCodigo(empresa.getEmpCodigo()))
+                                                                .orElseGet(EmpresaRedeSocialEntity::new);
+            empresaRedeSocial.setEmpresa(empresa);
+            empresaRedeSocial.setRedeSocial(redeSocial);
+            return dao.save(empresaRedeSocial);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar empresa rede social");
         }
-        empresaRedeSocial.setEmpresa(empresa);
-        empresaRedeSocial.setRedeSocial(redeSocial);
-        dao.save(empresaRedeSocial);
-        return empresaRedeSocial;
     }
 
     private EmpresaRedeSocialEntity getByPorEmpCodigo(Long empCodigo) {
@@ -30,9 +36,12 @@ public class EmpresaRedeSocialService {
     }
 
     public void delete(Long empCodigo) {
-        EmpresaRedeSocialEntity empresaRedeSocial = getByPorEmpCodigo(empCodigo);
-        if(empresaRedeSocial != null){
-            dao.delete(empresaRedeSocial);
-        }
+        Optional.ofNullable(getByPorEmpCodigo(empCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw  new IllegalArgumentException("Erro ao deletar empresa rede social");
+                        }
+                );
     }
 }

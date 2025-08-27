@@ -9,19 +9,26 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class EmpresaContatoService {
 
     @Autowired
     private EmpresaContatoRepository dao;
     public EmpresaContatoEntity salvarEmpresaContato(ContatoEntity contato, EmpresaEntity empresa) {
-        EmpresaContatoEntity empresaContato = getByPorUsrCodigo(empresa.getEmpCodigo());
-        if(empresaContato == null){
-            empresaContato = new EmpresaContatoEntity();
+        Objects.requireNonNull(contato, "O contato não pode ser null");
+        Objects.requireNonNull(empresa, "Empresa não pode ser null");
+        try {
+            EmpresaContatoEntity empresaContato = Optional.ofNullable(getByPorUsrCodigo(empresa.getEmpCodigo()))
+                    .orElseGet(EmpresaContatoEntity::new);
+            empresaContato.setEmpresa(empresa);
+            empresaContato.setContato(contato);
+            return dao.save(empresaContato);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao alvar empresa contato");
         }
-        empresaContato.setEmpresa(empresa);
-        empresaContato.setContato(contato);
-        return dao.save(empresaContato);
     }
 
     private EmpresaContatoEntity getByPorUsrCodigo(Long empCodigo) {
@@ -30,9 +37,12 @@ public class EmpresaContatoService {
 
     @Transactional
     public void delete(Long empCodigo) {
-        EmpresaContatoEntity empresaContato = getByPorUsrCodigo(empCodigo);
-        if(empresaContato != null){
-            dao.delete(empresaContato);
-        }
+        Optional.ofNullable(getByPorUsrCodigo(empCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar o empresa contato");
+                        }
+                );
     }
 }

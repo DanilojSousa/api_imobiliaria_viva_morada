@@ -1,17 +1,16 @@
 package br.com.tecnologia.sistema.geral.controller;
 
 import br.com.tecnologia.sistema.geral.dto.EmpresaDTO;
+import br.com.tecnologia.sistema.geral.dto.EmpresaEnderecoDTO;
 import br.com.tecnologia.sistema.geral.service.EmpresaService;
+import br.com.tecnologia.sistema.util.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(path="/public/empresa")
@@ -30,30 +29,32 @@ public class EmpresaPublicController {
         return ResponseEntity.ok(empresaService.getByAtivo());
     }
 
-    @GetMapping("/imagem/{empCodigo}")
-    public ResponseEntity<ByteArrayResource> imagem(@PathVariable Integer empCodigo) {
-        try{
-            ByteArrayResource resource = new ByteArrayResource(empresaService.getByImagem(empCodigo));
-
-            return ResponseEntity.ok()
-                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"empresa_" + empCodigo + ".png\"")
-                    .contentType(MediaType.IMAGE_PNG)
-                    .body(resource);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
+    @GetMapping("/imagem")
+    public ResponseEntity<ByteArrayResource> imagem(@RequestParam(required = false, defaultValue = "0") int width,
+                                                    @RequestParam(required = false, defaultValue = "0") int height,
+                                                    @RequestParam String descricao) {
+        EmpresaDTO empresa = empresaService.getByAtivo();
+        return Util.formataImagem(empresa.getEmpLogo(),
+                                  descricao,
+                                  empresa.getEmpCodigo(),
+                                  width,
+                                  height
+                                 );
     }
-    @GetMapping("/icone/{empCodigo}")
-    public ResponseEntity<ByteArrayResource> getIcone(@PathVariable Integer empCodigo) {
-        try{
-            ByteArrayResource resource = new ByteArrayResource(empresaService.getByIcone(empCodigo));
-
-            return ResponseEntity.ok()
-                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"empresa_" + empCodigo + ".png\"")
-                    .contentType(MediaType.IMAGE_PNG)
-                    .body(resource);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
+    @GetMapping("/icone")
+    public ResponseEntity<ByteArrayResource> getIcone(@RequestParam(required = false, defaultValue = "0") int width,
+                                                      @RequestParam(required = false, defaultValue = "0") int height,
+                                                      @RequestParam String descricao) {
+        EmpresaDTO empresa = empresaService.getByAtivo();
+        return Util.formataImagem(empresa.getEmpIcone(),
+                                  descricao,
+                                  empresa.getEmpCodigo(),
+                                  width,
+                                  height
+                                 );
+    }
+    @GetMapping("/contatos")
+    public ResponseEntity<EmpresaEnderecoDTO> getByEmpresaEndereco(){
+        return ResponseEntity.ok(empresaService.getByEmpresaEndereco());
     }
 }

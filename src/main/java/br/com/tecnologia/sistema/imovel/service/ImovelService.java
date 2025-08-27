@@ -2,12 +2,15 @@ package br.com.tecnologia.sistema.imovel.service;
 
 import br.com.tecnologia.sistema.acesso.model.UsuarioEntity;
 import br.com.tecnologia.sistema.acesso.service.UsuarioService;
+import br.com.tecnologia.sistema.geral.service.EnviarEmailService;
+import br.com.tecnologia.sistema.pessoa.model.EnderecoEntity;
 import br.com.tecnologia.sistema.pessoa.service.CidadeService;
 import br.com.tecnologia.sistema.pessoa.service.EnderecoService;
 import br.com.tecnologia.sistema.imovel.dto.*;
 import br.com.tecnologia.sistema.imovel.model.*;
 import br.com.tecnologia.sistema.imovel.repository.ImovelRepository;
 import br.com.tecnologia.sistema.util.Util;
+import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,10 +20,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class ImovelService {
@@ -53,106 +53,89 @@ public class ImovelService {
     private ImovelAreaLazerService imovelAreaLazerService;
     @Autowired
     private ImovelProximidadeService imovelProximidadeService;
+    @Autowired
+    private EnviarEmailService enviarEmailService;
+    @Autowired
+    private ModelMapper modelMapper;
+    @Autowired
+    private EntityManager entityManager;
 
     @Transactional
     public ImovelDTO salvar(ImovelDTO imovelDTO) {
-        ModelMapper modelMapper = new ModelMapper();
-        ImovelEntity imovel = modelMapper.map(imovelDTO, ImovelEntity.class);
-//        imovel.setImvCodigo(imovelDTO.getImvCodigo());
-//        imovel.setImvDescricao(imovelDTO.getImvDescricao());
-//        imovel.setImvData(new Date());
-//        imovel.setImvValor(imovelDTO.getImvValor());
-//        imovel.setImvObservacao(imovelDTO.getImvObservacao());
-//        imovel.setImvOfuro(imovelDTO.getImvOfuro());
-//        imovel.setImvBanheira(imovelDTO.getImvBanheira());
-//        imovel.setImvHidromassagem(imovelDTO.getImvHidromassagem());
-//        imovel.setImvGaragem(imovelDTO.getImvGaragem());
-//        imovel.setImvPiscina(imovelDTO.getImvPiscina());
-//        imovel.setImvAreaConstruida(imovelDTO.getImvAreaConstruida());
-//        imovel.setImvAreaTotal(imovelDTO.getImvAreaTotal());
-//        imovel.setImvSuite(imovelDTO.getImvSuite());
-//        imovel.setImvAtivo(imovelDTO.getImvAtivo());
-//        imovel.setImvDestaque(imovelDTO.getImvDestaque());
-//        imovel.setImvBanheiro(imovelDTO.getImvBanheiro());
-//        imovel.setImvGaragemCoberta(imovelDTO.getImvGaragemCoberta());
-//        imovel.setImvDormitorio(imovelDTO.getImvDormitorio());
-//        imovel.setImvSalaJantar(imovelDTO.getImvSalaJantar());
-//        imovel.setImvCozinha(imovelDTO.getImvCozinha());
-//        imovel.setImvAreaServico(imovelDTO.getImvAreaServico());
-//        imovel.setImvSalaEstar(imovelDTO.getImvSalaEstar());
-//        imovel.setImvAverbado(imovelDTO.getImvAverbado());
-//        imovel.setImvEscriturado(imovelDTO.getImvEscriturado());
-//        imovel.setImvAceitaFinanciamento(imovelDTO.getImvAceitaFinanciamento());
-//        imovel.setImvMinhaCasaMinhaVida(imovelDTO.getImvMinhaCasaMinhaVida());
-//        imovel.setImvMobiliado(imovelDTO.getImvMobiliado());
-        if(imovelDTO.getLocalizacaoPraia() != null && imovelDTO.getLocalizacaoPraia().getLcpCodigo() != null){
-            imovel.setLocalizacaoPraia(localizacaoPraiaService.getById(imovelDTO.getLocalizacaoPraia().getLcpCodigo()));
-        }else{
-            imovel.setLocalizacaoPraia(null);
-        }
-        imovel.setSituacaoImovel(situacaoImovelService.getById(imovelDTO.getSituacaoImovel().getStiCodigo()));
-        imovel.setTipoImovel(tipoImovelService.getById(imovelDTO.getTipoImovel().getTpiCodigo()));
-        imovel.setNegocio(negocioService.getById(imovelDTO.getNegocio().getNgcCodigo()));
-        imovel.setUsuario(usuarioService.getById(imovelDTO.getUsuario().getUsrCodigo()));
-        imovel.setEndereco(enderecoService.getById(imovelDTO.getEndereco().getEndCodigo()));
-
-        ImovelEntity imovelRetorno = dao.save(imovel);
-        List<ImagensEntity> imagens;
-        imagensService.deletarPorimvCodigo(imovelDTO.getImvCodigo());
-        if(imovelDTO.getImvCodigo() != null){
-            imovelImagensService.getDeletePorImvCodigo(imovelRetorno.getImvCodigo());
-        }
-        imovelDTO.getImagens().forEach(img ->{
-            if(img.getImgCodigo() != null){
-                imagensService.deletar(img.getImgCodigo());
+        try {
+            boolean novoCadastro = imovelDTO.getImvCodigo() == null;
+            ImovelEntity imovel = modelMapper.map(imovelDTO, ImovelEntity.class);
+            //deletar imagens
+            if (imovel.getImvCodigo() != null) {
+                imagensService.deletarPorImvCodigo(imovel.getImvCodigo());
             }
-            imagensService.salvarImagens(img, imovelRetorno);
-        });
+            imovel.setLocalizacaoPraia(
+                    Optional.ofNullable(imovelDTO.getLocalizacaoPraia())
+                            .map(lp -> localizacaoPraiaService.getById(lp.getLcpCodigo()))
+                            .orElse(null)
+            );
+            imovel.setSituacaoImovel(
+                    entityManager.getReference(SituacaoImovelEntity.class, imovelDTO.getSituacaoImovel().getStiCodigo())
+            );
+            imovel.setTipoImovel(
+                    entityManager.getReference(TipoImovelEntity.class, imovelDTO.getTipoImovel().getTpiCodigo())
+            );
+            imovel.setNegocio(
+                    entityManager.getReference(NegocioEntity.class, imovelDTO.getNegocio().getNgcCodigo())
+            );
+            imovel.setUsuario(
+                    entityManager.getReference(UsuarioEntity.class, imovelDTO.getUsuario().getUsrCodigo())
+            );
+            imovel.setEndereco(
+                    entityManager.getReference(EnderecoEntity.class, imovelDTO.getEndereco().getEndCodigo())
+            );
 
-        if(imovelDTO.getAreaLazer() != null && !imovelDTO.getAreaLazer().isEmpty()){
-            salvaImovelCondominio(imovelDTO.getAreaLazer(), imovelRetorno);
+            ImovelEntity imovelRetorno = dao.save(imovel);
+
+            Optional.ofNullable(imovelDTO.getImagens())
+                    .ifPresent(lista -> lista.forEach(img -> imagensService.salvarImagens(img, imovelRetorno)));
+
+            Optional.ofNullable(imovelDTO.getAreaLazer())
+                    .filter(lista -> !lista.isEmpty())
+                    .ifPresent(lista -> imovelAreaLazerService.salvaImovelAreaLazer(lista, imovelRetorno));
+
+            Optional.ofNullable(imovelDTO.getProximidade())
+                    .filter(lista -> !lista.isEmpty())
+                    .ifPresent(lista -> imovelProximidadeService.salvaImovelProximidade(lista, imovelRetorno));
+
+            if (novoCadastro) {
+                enviarEmailService.enviarEmailNewsletter(imovelRetorno.getImvCodigo());
+            }
+            return modelMapper.map(imovelRetorno, ImovelDTO.class);
+        } catch (Exception e) {
+            throw new IllegalArgumentException(String.format("Erro ao salvar imóvel [ERROR]: %s", e.getMessage()));
         }
-        if(imovelDTO.getProximidade() != null && !imovelDTO.getProximidade().isEmpty()){
-            salvaImovelProximidade(imovelDTO.getProximidade(), imovelRetorno);
-        }
-        return getById(imovelRetorno.getImvCodigo());
     }
 
-    public void salvaImovelCondominio(List<AreaLazerDTO> listaAreaLazerDTO, ImovelEntity imovel){
-        for (AreaLazerDTO areaLazer: listaAreaLazerDTO) {
-            imovelAreaLazerService.salvar(areaLazerService.getById(areaLazer.getArlCodigo()), imovel);
-        }
-    }
-    public void salvaImovelProximidade(List<ProximidadeDTO> listaProximidade, ImovelEntity imovel){
-        for (ProximidadeDTO proximidade: listaProximidade) {
-            imovelProximidadeService.salvar(proximidadeService.getById(proximidade.getPrxCodigo()), imovel);
-        }
-    }
-
-//    public List<ImovelCardDTO> getAllDestaque(PaginacaoDTO page) {
-//        Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
-//        return dao.getAllOportunidade(pageable).stream().toList();
-//    }
     public List<ImovelCardDTO> getAllLancamento(PaginacaoDTO page){
         Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
         return dao.getAllLancamento(pageable).stream().toList();
     }
     public Page<ImovelDTO> getAllFilter(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO){
-        Page<ImovelDTO> listaImovel = filterImovel(pesquisaFiltradaImovelDTO);
-
-        listaImovel.stream().parallel().forEach(imovel -> {
-             if (imovel.getImagensCodigo() == null) {
-                imovel.setImagensCodigo(new ArrayList<>());
-            }
-            imovel.getImagensCodigo().addAll(imagensService.getPorImvCodigo(imovel.getImvCodigo()));
-        });
-
-        return listaImovel;
+        try {
+            Page<ImovelDTO> listaImovel = filterImovel(pesquisaFiltradaImovelDTO);
+            listaImovel.forEach(imovel -> {
+                List<ImagensCodigoDTO> imagens = imagensService.getPorImvCodigo(imovel.getImvCodigo());
+                if (imagens != null && !imagens.isEmpty()) {
+                    imovel.getImagensCodigo().addAll(imagens);
+                }
+            });
+            return listaImovel;
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro buscar imóvel");
+        }
     }
 
     public Page<ImovelDTO> filterImovel(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO){
-        Sort.Direction direction = pesquisaFiltradaImovelDTO.getFilter().equals(1) ?
-                                   Sort.Direction.ASC: Sort.Direction.DESC;
+        Sort.Direction direction = pesquisaFiltradaImovelDTO.getFilter().equals(1)
+                                   ? Sort.Direction.ASC
+                                   : Sort.Direction.DESC;
+
         Pageable pageable = PageRequest.of(pesquisaFiltradaImovelDTO.getPage(),
                                            pesquisaFiltradaImovelDTO.getSize(),
                                            Sort.by(direction, pesquisaFiltradaImovelDTO.getOrdenar()));
@@ -179,18 +162,22 @@ public class ImovelService {
     }
 
     public ImovelDTO getById(Long imvCodigo) {
-        ImovelDTO imovel = dao.getByIdDTO(imvCodigo);
-        imovel.setImagensCodigo(new ArrayList<>());
-        imovel.getImagensCodigo().addAll(imagensService.getPorImvCodigo(imovel.getImvCodigo()));
-        adicionaAreLazer(imovel);
-        adicionaProximidade(imovel);
-        return adicionaImagens(imovel);
+        try {
+            ImovelDTO imovel = dao.getByIdDTO(imvCodigo);
+            List<ImagensCodigoDTO> imagens = imagensService.getPorImvCodigo(imvCodigo);
+            imovel.setImagensCodigo(imagens != null ? imagens : Collections.emptyList());
+            adicionaAreLazer(imovel);
+            adicionaProximidade(imovel);
+            return adicionaImagens(imovel);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Imóvel não encontrado");
+        }
     }
     public List<NegocioDTO> getAllNegocio(){
-        return dao.getAllNegocio().parallelStream().map(NegocioDTO::new).toList();
+        return dao.getAllNegocio().stream().map(NegocioDTO::new).toList();
     }
     public List<TipoImovelDTO> getAllTipoImovel(){
-        return dao.getAllTipoImovel().parallelStream().map(TipoImovelDTO::new).toList();
+        return dao.getAllTipoImovel().stream().map(TipoImovelDTO::new).toList();
     }
 
     public List<ImovelOportunidadeDTO> getAllOportunidade(PaginacaoDTO page) {
@@ -198,20 +185,28 @@ public class ImovelService {
         return dao.getAllOportunidade(pageable).stream().toList();
     }
 
-    public void desativar(Long imvCodigo) {
-        Optional<ImovelEntity> imovel = dao.findById(imvCodigo);
-        imovel.ifPresent(imovelEntity -> {
-            imovelEntity.setImvAtivo(!imovelEntity.getImvAtivo());
-            dao.save(imovelEntity);
-        });
+    public void alternarAtivo(Long imvCodigo) {
+        try {
+            Optional<ImovelEntity> imovel = dao.findById(imvCodigo);
+            imovel.ifPresent(imovelEntity -> {
+                imovelEntity.setImvAtivo(!imovelEntity.getImvAtivo());
+                dao.save(imovelEntity);
+            });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao ativar/desativar imóvel");
+        }
     }
 
     public void delete(Long imvCodigo) {
-        imovelImagensService.getDeletePorImvCodigo(imvCodigo);
-        imovelAreaLazerService.deletePorImvCodigo(imvCodigo);
-        imovelProximidadeService.delePorImvCOdigo(imvCodigo);
-        Optional<ImovelEntity> imovel = dao.findById(imvCodigo);
-        imovel.ifPresent(imovelEntity -> dao.delete(imovelEntity));
+        try {
+            imovelImagensService.getDeletePorImvCodigo(imvCodigo);
+            imovelAreaLazerService.deletePorImvCodigo(imvCodigo);
+            imovelProximidadeService.delePorImvCOdigo(imvCodigo);
+            Optional<ImovelEntity> imovel = dao.findById(imvCodigo);
+            imovel.ifPresent(imovelEntity -> dao.delete(imovelEntity));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar Imóvel");
+        }
     }
 
     public Page<ImovelDTO> getAll(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO) {
@@ -220,14 +215,13 @@ public class ImovelService {
     }
 
     public ImovelEntity findbyId(Long imvCodigo){
-        return dao.findById(imvCodigo).orElse(null);
+        return dao.findById(imvCodigo).orElseThrow(() -> new IllegalArgumentException("Imóvel não encontrado"));
     }
 
     public ImovelDTO adicionaImagens(ImovelDTO imovel){
-        List<ImagensDTO> listaImagens = imagensService.getAllPorImvCodigoDTO(imovel.getImvCodigo());
-        if(!listaImagens.isEmpty()){
-            imovel.setImagens(listaImagens);
-        }
+        Optional.ofNullable(imagensService.getAllPorImvCodigoDTO(imovel.getImvCodigo()))
+                .filter(imagens -> !imagens.isEmpty())
+                .ifPresent(imovel::setImagens);
         return imovel;
     }
     public void adicionaProximidade(ImovelDTO imovel) {
@@ -244,103 +238,115 @@ public class ImovelService {
     }
 
     public Page<ImovelDTO> getAllFilterDetalhes(PesquisaFiltradaImovelDTO pesquisaFiltradaImovelDTO) {
-        Sort.Direction direction = pesquisaFiltradaImovelDTO.getFilter().equals(1) ?
-                Sort.Direction.ASC : Sort.Direction.DESC;
+        Sort.Direction direction = pesquisaFiltradaImovelDTO.getFilter().equals(1)
+                                 ? Sort.Direction.ASC
+                                 : Sort.Direction.DESC;
+
         Pageable pageable = PageRequest.of(
                 pesquisaFiltradaImovelDTO.getPage(),
                 pesquisaFiltradaImovelDTO.getSize(),
                 Sort.by(direction, pesquisaFiltradaImovelDTO.getOrdenar())
         );
+
         UsuarioEntity usuario = Util.getUsuarioLogado();
-        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
-            return dao.filterImovelDetalhe(pageable, usuario.getUsrCodigo(), true);
+        boolean isUser = usuario != null && "user".equals(usuario.getRole().getRole());
+        Long usrCodigo = isUser ? usuario.getUsrCodigo() : null;
+
+        String pesquisa = Optional.ofNullable(pesquisaFiltradaImovelDTO.getPesquisa())
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .orElse(null);
+
+        if (pesquisa != null) {
+            if (pesquisa.matches("\\d+")) {
+                return dao.filterImovelDetalhe(pageable, usrCodigo, isUser, Long.parseLong(pesquisa));
+            } else {
+                return dao.filterImovelDetalhe(pageable, usrCodigo, isUser, pesquisa);
+            }
         }
-        return dao.filterImovelDetalhe(pageable, null, false);
+        return dao.filterImovelDetalhe(pageable, usrCodigo, isUser);
     }
     public void atualizaVisualizacao(Long imvCodigo){
         ImovelEntity imovel = findbyId(imvCodigo);
-        imovel.setImvVisualizacao(imovel.getImvVisualizacao() != null ?
-                                  imovel.getImvVisualizacao() + 1 :
-                                  1);
+        Long visualizacao = Objects.requireNonNullElse(imovel.getImvVisualizacao(), 0L) + 1L;
+        imovel.setImvVisualizacao(visualizacao);
         dao.save(imovel);
     }
 
     public void atualizaFavorito(ImovelDTO imovelDTO){
         ImovelEntity imovel = findbyId(imovelDTO.getImvCodigo());
-        imovel.setImvFavorito((imovel.getImvFavorito() != null ?
-                               imovel.getImvFavorito() :
-                               0) + imovelDTO.getImvFavorito());
+        Long favoritoAtual = Objects.requireNonNullElse(imovel.getImvFavorito(), 0L) + 1;
+        imovel.setImvFavorito(favoritoAtual);
         dao.save(imovel);
     }
 
     public void atualizaCompartilhamento(Long imvCodigo){
         ImovelEntity imovel = findbyId(imvCodigo);
-        imovel.setImvCompartilhamento(imovel.getImvCompartilhamento() != null ?
-                                      imovel.getImvCompartilhamento() + 1 :
-                                      1);
+        Long favoritoAtual = Objects.requireNonNullElse(imovel.getImvCompartilhamento(), 0L) + 1;
+        imovel.setImvCompartilhamento(favoritoAtual);
         dao.save(imovel);
     }
 
     public ImovelDashboardDTO getDadosDashboard(){
-        UsuarioEntity usuario = Util.getUsuarioLogado();
-        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
-            return dao.getDadosDashboard(usuario.getUsrCodigo());
-        }
-        return dao.getDadosDashboard(null);
+        Long usrCodigo = Optional.ofNullable(Util.getUsuarioLogado())
+                                 .filter(u -> "user".equals(u.getRole().getRole()))
+                                 .map(UsuarioEntity::getUsrCodigo)
+                                 .orElse(null);
+        return dao.getDadosDashboard(usrCodigo);
     }
 
     public Page<ImovelDetalheDashboardDTO> getAllFavorito(PaginacaoDTO page) {
         Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
-        UsuarioEntity usuario = Util.getUsuarioLogado();
-        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
-            return dao.getAllFavorito(pageable, usuario.getUsrCodigo());
-        }
-        return dao.getAllFavorito(pageable, null);
+        Long usrCodigo = Optional.ofNullable(Util.getUsuarioLogado())
+                                 .filter(u -> "user".equals(u.getRole().getRole()))
+                                 .map(UsuarioEntity::getUsrCodigo)
+                                 .orElse(null);
+        return dao.getAllFavorito(pageable, usrCodigo);
     }
 
     public Page<ImovelDetalheDashboardDTO> getAllCompartilhamento(PaginacaoDTO page) {
         Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
-        UsuarioEntity usuario = Util.getUsuarioLogado();
-        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
-            return dao.getAllCompartilhamento(pageable, usuario.getUsrCodigo());
-        }
-        return dao.getAllCompartilhamento(pageable, null);
+        Long usrCodigo = Optional.ofNullable(Util.getUsuarioLogado())
+                                 .filter(u -> "user".equals(u.getRole().getRole()))
+                                 .map(UsuarioEntity::getUsrCodigo)
+                                 .orElse(null);
+        return dao.getAllCompartilhamento(pageable, usrCodigo);
     }
 
     public Page<ImovelDetalheDashboardDTO> getAllVisualizacao(PaginacaoDTO page) {
         Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
-        UsuarioEntity usuario = Util.getUsuarioLogado();
-        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
-            return dao.getAllVisualizacao(pageable, usuario.getUsrCodigo());
-        }
-        return dao.getAllVisualizacao(pageable, null);
+        Long usrCodigo = Optional.ofNullable(Util.getUsuarioLogado())
+                                 .filter(u -> "user".equals(u.getRole().getRole()))
+                                 .map(UsuarioEntity::getUsrCodigo)
+                                 .orElse(null);
+        return dao.getAllVisualizacao(pageable, usrCodigo);
     }
 
     public Page<ImovelDetalheDashboardDTO> getAllTotal(PaginacaoDTO page) {
         Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
-        UsuarioEntity usuario = Util.getUsuarioLogado();
-        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
-            return dao.getAllTotal(pageable, usuario.getUsrCodigo());
-        }
-        return dao.getAllTotal(pageable, null);
+        Long usrCodigo = Optional.ofNullable(Util.getUsuarioLogado())
+                                 .filter(u -> "user".equals(u.getRole().getRole()))
+                                 .map(UsuarioEntity::getUsrCodigo)
+                                 .orElse(null);
+        return dao.getAllTotal(pageable, usrCodigo);
     }
 
     public Page<ImovelDetalheDashboardDTO> getAllAtivo(PaginacaoDTO page) {
         Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
-        UsuarioEntity usuario = Util.getUsuarioLogado();
-        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
-            return dao.getAllAtivo(pageable, usuario.getUsrCodigo());
-        }
-        return dao.getAllAtivo(pageable, null);
+        Long usrCodigo = Optional.ofNullable(Util.getUsuarioLogado())
+                                 .filter(u -> "user".equals(u.getRole().getRole()))
+                                 .map(UsuarioEntity::getUsrCodigo)
+                                 .orElse(null);
+        return dao.getAllAtivo(pageable, usrCodigo);
     }
 
     public Page<ImovelDetalheDashboardDTO> getAllInativo(PaginacaoDTO page) {
         Pageable pageable = PageRequest.of(page.getPage(), page.getSize());
-        UsuarioEntity usuario = Util.getUsuarioLogado();
-        if (usuario != null && "user".equals(usuario.getRole().getRole())) {
-            return dao.getAllInativo(pageable, usuario.getUsrCodigo());
-        }
-        return dao.getAllInativo(pageable, null);
+        Long usrCodigo = Optional.ofNullable(Util.getUsuarioLogado())
+                                 .filter(u -> "user".equals(u.getRole().getRole()))
+                                 .map(UsuarioEntity::getUsrCodigo)
+                                 .orElse(null);
+        return dao.getAllInativo(pageable, usrCodigo);
     }
 }
 

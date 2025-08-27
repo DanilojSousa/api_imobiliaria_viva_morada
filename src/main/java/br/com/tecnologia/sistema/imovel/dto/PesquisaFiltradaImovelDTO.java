@@ -30,4 +30,5 @@ public class PesquisaFiltradaImovelDTO {
     private String ordenar;
     private Long usrCodigo;
     private Boolean user;
+    private String pesquisa;
 }

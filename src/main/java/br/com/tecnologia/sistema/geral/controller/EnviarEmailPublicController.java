@@ -6,16 +6,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(path = "/public")
+@RequestMapping(path = "/public/email")
 public class EnviarEmailPublicController {
     @Autowired
     private EnviarEmailService enviarEmailService;
 
-    @PostMapping("/salvar")
+    @PostMapping
     public void salvar(@RequestBody EnviarEmailDTO email) {
         enviarEmailService.salvar(email);
     }
-    @PostMapping("/senha")
+    @GetMapping("/senha/{emaEmail}")
     public void esqueceuSenha(@PathVariable String emaEmail) {
         enviarEmailService.esqueceuSenha(emaEmail);
     }

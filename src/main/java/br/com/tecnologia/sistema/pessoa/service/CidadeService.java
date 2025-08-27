@@ -20,7 +20,7 @@ public class CidadeService {
 
     public CidadeEntity getById(Long cidCodigo){
         return dao.findById(cidCodigo)
-                .orElseThrow(() -> new IllegalStateException("Cidade não encontrada"));
+                  .orElseThrow(() -> new IllegalArgumentException("Cidade não encontrada"));
     }
 
     public List<CidadeDTO> getAllPorEstCodigo(Long estCodigo) {

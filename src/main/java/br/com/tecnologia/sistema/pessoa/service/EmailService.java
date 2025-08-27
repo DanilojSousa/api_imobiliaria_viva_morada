@@ -16,6 +16,8 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class EmailService {
 
@@ -24,23 +26,27 @@ public class EmailService {
 
     @Autowired
     private UsuarioEmailService usuarioEmailService;
-
     @Autowired
     private EmpresaEmailService empresaEmailService;
+    @Autowired
+    private ModelMapper modelMapper;
 
     public EmailEntity salvar(EmailDTO email){
-        ModelMapper modelMapper = new ModelMapper();
-        EmailEntity e = modelMapper.map(email, EmailEntity.class);
-        return dao.save(e);
+        try{
+            EmailEntity e = modelMapper.map(email, EmailEntity.class);
+            return dao.save(e);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar e-mail");
+        }
     }
 
     public EmailEntity getPrincipalPorEmpCodigo(Long empCodigo){
         return dao.getPrincipalPorEmpCodigo(empCodigo)
-                    .orElseThrow(() -> new IllegalStateException("Email principal não encontrado"));
+                  .orElseThrow(() -> new IllegalArgumentException("Email principal não encontrado"));
     }
     public EmailEntity getPrincipalPorUsrCodigo(Long usrCodigo){
         return dao.getPrincipalPorUsrCodigo(usrCodigo)
-                .orElseThrow(() -> new IllegalStateException("Email principal não encontrado"));
+                  .orElseThrow(() -> new IllegalArgumentException("Email principal não encontrado"));
     }
 
     public EmailEntity findByEmaEmail(String emaEmail) {
@@ -48,16 +54,25 @@ public class EmailService {
     }
 
     public void salvarEmail(EmailDTO emailDTO, UsuarioEntity user) {
-        EmailEntity email = salvar(emailDTO);
-        usuarioEmailService.salvarUsuarioEmail(email, user);
+        try {
+            Optional.ofNullable(emailDTO)
+                    .map(this::salvar)
+                    .ifPresent(e -> usuarioEmailService.salvarUsuarioEmail(e, user));
+        }catch (Exception e){
+            throw new IllegalArgumentException("Erro ao salvar o email usuário");
+        }
     }
 
     @Transactional
     public void delete(Long usrCodigo) {
-        EmailEntity email = getByIdPorUsrCodigo(usrCodigo);
-        if(email != null){
-            dao.delete(email);
-            usuarioEmailService.delete(usrCodigo);
+        try {
+            Optional.ofNullable(getByIdPorUsrCodigo(usrCodigo))
+                    .ifPresent( email -> {
+                        dao.delete(email);
+                        usuarioEmailService.delete(usrCodigo);
+                    });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar email usuário");
         }
     }
 
@@ -66,17 +81,29 @@ public class EmailService {
     }
 
     public EmailEntity salvarEmailEmpresa(EmailDTO emailDTO, EmpresaEntity empresa) {
-        EmailEntity email = salvar(emailDTO);
-        empresaEmailService.salvarEmpresaEmail(email, empresa);
-        return email;
+        try {
+            Optional.ofNullable(emailDTO)
+                    .map(this::salvar)
+                    .map(email -> {
+                        empresaEmailService.salvarEmpresaEmail(email, empresa);
+                        return email;
+                    });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar email empresa");
+        }
+        return null;
     }
 
     @Transactional
     public void deleteEmpresa(Long empCodigo) {
-        EmailEntity email = getByIdPorEmpCodigo(empCodigo);
-        if(email != null){
-            dao.delete(email);
-            empresaEmailService.delete(empCodigo);
+        try {
+            Optional.ofNullable(getByIdPorEmpCodigo(empCodigo))
+                    .ifPresent( email -> {
+                        dao.delete(email);
+                        empresaEmailService.delete(empCodigo);
+                    });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar email empresa");
         }
     }
 

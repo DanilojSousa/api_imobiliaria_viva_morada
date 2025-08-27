@@ -31,5 +31,6 @@ public interface ImagensRepository extends JpaRepository<ImagensEntity, Long> {
     @Query("SELECT i.imgImagem " +
             " FROM ImagensEntity i " +
             " WHERE i.imgCodigo = :imgCodigo ")
-    byte[] getImagemPorImvCodigo(Long imgCodigo);
+    byte[] getImagemPorImgCodigo(Long imgCodigo);
+
 }

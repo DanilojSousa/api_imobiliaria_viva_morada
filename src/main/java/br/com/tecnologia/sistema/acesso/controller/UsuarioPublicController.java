@@ -3,11 +3,10 @@ package br.com.tecnologia.sistema.acesso.controller;
 import br.com.tecnologia.sistema.acesso.dto.UsuarioAlterarSenhaDTO;
 import br.com.tecnologia.sistema.acesso.dto.UsuarioDTO;
 import br.com.tecnologia.sistema.acesso.service.UsuarioService;
+import br.com.tecnologia.sistema.util.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,17 +23,16 @@ public class UsuarioPublicController {
     }
 
     @GetMapping("/imagem/{usrCodigo}")
-    public ResponseEntity<ByteArrayResource> getImagem(@PathVariable Long usrCodigo){
-        try{
-            ByteArrayResource resource = new ByteArrayResource(usuarioService.getImagemPorUsrCodigo(usrCodigo));
-
-            return ResponseEntity.ok()
-                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"usuario" + usrCodigo + ".png\"")
-                    .contentType(MediaType.IMAGE_PNG)
-                    .body(resource);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
+    public ResponseEntity<ByteArrayResource> getImagem(@PathVariable Long usrCodigo,
+                                                       @RequestParam(required = false, defaultValue = "0") int width,
+                                                       @RequestParam(required = false, defaultValue = "0") int height,
+                                                       @RequestParam String descricao) {
+        return Util.formataImagem(usuarioService.getByImagem(usrCodigo),
+                                  descricao,
+                                  usrCodigo,
+                                  width,
+                                  height
+                                 );
     }
     @GetMapping("/{usrCodigo}")
     public ResponseEntity<UsuarioDTO> getByIdDTO(@PathVariable Long usrCodigo) {

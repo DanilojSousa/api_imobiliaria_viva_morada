@@ -8,6 +8,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class UsuarioContatoService {
 
@@ -23,20 +26,27 @@ public class UsuarioContatoService {
     }
 
     public void salvarUsuarioContato(ContatoEntity contato, UsuarioEntity user) {
-        UsuarioContatoEntity usuarioContato = getByPorUsrCodigo(user.getUsrCodigo());
-        if(usuarioContato == null){
-            usuarioContato = new UsuarioContatoEntity();
+        Objects.requireNonNull(user, "Usuário não pode ser null");
+        Objects.requireNonNull(contato, "Contato não pode ser null");
+        try {
+            UsuarioContatoEntity usuarioContato = Optional.ofNullable(getByPorUsrCodigo(user.getUsrCodigo()))
+                    .orElseGet(UsuarioContatoEntity::new);
+            usuarioContato.setUsuario(user);
+            usuarioContato.setContato(contato);
+            salva(usuarioContato);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar o usuario contato");
         }
-        usuarioContato.setUsuario(user);
-        usuarioContato.setContato(contato);
-        salva(usuarioContato);
     }
 
     @Transactional
     public void delete(Long usrCodigo) {
-        UsuarioContatoEntity usuarioContato = getByPorUsrCodigo(usrCodigo);
-        if(usuarioContato != null) {
-            dao.delete(usuarioContato);
-        }
+        Optional.ofNullable(getByPorUsrCodigo(usrCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar o contato");
+                        }
+                );
     }
 }

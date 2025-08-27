@@ -13,12 +13,15 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProximidadeService {
 
     @Autowired
     private ProximidadeRepository dao;
+    @Autowired
+    private ModelMapper modelMapper;
 
     public List<ProximidadeDTO> getAllPorImvCodigo(Long imvCodigo){
         return dao.getAllPorImvCodigo(imvCodigo);
@@ -27,9 +30,12 @@ public class ProximidadeService {
         return new ProximidadeDTO(salvar(proximidade));
     }
     public ProximidadeEntity salvar(ProximidadeDTO proximidadeDTO){
-        ModelMapper modelMapper = new ModelMapper();
-        ProximidadeEntity prox = modelMapper.map(proximidadeDTO, ProximidadeEntity.class);
-        return dao.save(prox);
+        try {
+            ProximidadeEntity prox = modelMapper.map(proximidadeDTO, ProximidadeEntity.class);
+            return dao.save(prox);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar proximidade");
+        }
     }
 
     public List<ProximidadeDTO> getAll() {
@@ -42,11 +48,17 @@ public class ProximidadeService {
     }
 
     public void delete(Long prxCodigo) {
-        dao.delete(getById(prxCodigo));
+        Optional.ofNullable(getById(prxCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar proximidade");
+                        }
+                );
     }
 
     public ProximidadeEntity getById(Long prxCodigo) {
-        return dao.findById(prxCodigo).orElse(null);
+        return dao.findById(prxCodigo).orElseThrow(() -> new IllegalArgumentException("Proximidade não foi encontrado"));
     }
 
     public ProximidadeDTO getByIdDTO(Long prxCodigo) {

@@ -1,6 +1,7 @@
 package br.com.tecnologia.sistema.geral.service;
 
 import br.com.tecnologia.sistema.acesso.model.UsuarioEnderecoEntity;
+import br.com.tecnologia.sistema.geral.dto.EmpresaEnderecoDTO;
 import br.com.tecnologia.sistema.geral.model.EmpresaEnderecoEntity;
 import br.com.tecnologia.sistema.geral.model.EmpresaEntity;
 import br.com.tecnologia.sistema.geral.repository.EmpresaEnderecoRepository;
@@ -9,6 +10,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class EmpresaEnderecoService {
 
@@ -16,13 +20,17 @@ public class EmpresaEnderecoService {
     private EmpresaEnderecoRepository dao;
 
     public EmpresaEnderecoEntity salvarEnderecoEmpresa(EnderecoEntity endereco, EmpresaEntity empresa) {
-        EmpresaEnderecoEntity empEnd = getByPorUsrCodigo(empresa.getEmpCodigo());
-        if(empEnd == null){
-            empEnd = new EmpresaEnderecoEntity();
+        Objects.requireNonNull(endereco, "Endereço não pode ser null");
+        Objects.requireNonNull(empresa, "Empresa não pode ser null");
+        try {
+            EmpresaEnderecoEntity empEnd = Optional.ofNullable(getByPorUsrCodigo(empresa.getEmpCodigo()))
+                                                   .orElseGet(EmpresaEnderecoEntity::new);
+            empEnd.setEndereco(endereco);
+            empEnd.setEmpresa(empresa);
+            return dao.save(empEnd);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar endereco empresa");
         }
-        empEnd.setEndereco(endereco);
-        empEnd.setEmpresa(empresa);
-        return dao.save(empEnd);
     }
 
     private EmpresaEnderecoEntity getByPorUsrCodigo(Long empCodigo) {
@@ -31,9 +39,12 @@ public class EmpresaEnderecoService {
 
     @Transactional
     public void deleteEmpresa(Long empCodigo) {
-        EmpresaEnderecoEntity empEnd = getByPorUsrCodigo(empCodigo);
-        if(empEnd != null){
-            dao.delete(empEnd);
-        }
+        Optional.ofNullable(getByPorUsrCodigo(empCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar o empresa endereço");
+                        }
+                );
     }
 }

@@ -6,4 +6,5 @@ import lombok.Data;
 public class PaginacaoDTO {
     private Integer page;
     private Integer size;
+    private String pesquisa;
 }

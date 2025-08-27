@@ -22,7 +22,7 @@ public class ImovelController {
 
     @PostMapping("/desativar/{imvCodigo}")
     public void desativar(@PathVariable Long imvCodigo){
-        imovelService.desativar(imvCodigo);
+        imovelService.alternarAtivo(imvCodigo);
     }
 
     @DeleteMapping("/{imvCodigo}")

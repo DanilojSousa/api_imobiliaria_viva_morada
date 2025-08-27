@@ -16,6 +16,8 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class ContatoService {
 
@@ -23,19 +25,25 @@ public class ContatoService {
     private ContatoRepository dao;
     @Autowired
     private UsuarioContatoService usuarioContatoService;
+    @Autowired
+    private ModelMapper modelMapper;
 
     @Autowired
     private EmpresaContatoService empresaContatoService;
+
     public ContatoEntity salvar(ContatoDTO contato){
-        ModelMapper modelMapper = new ModelMapper();
-        ContatoEntity cont = modelMapper.map(contato, ContatoEntity.class);
-        cont.setCntPrincipal(true);
-        return dao.save(cont);
+        try {
+            ContatoEntity cont = modelMapper.map(contato, ContatoEntity.class);
+            cont.setCntPrincipal(true);
+            return dao.save(cont);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar contato");
+        }
     }
 
     public ContatoEntity getPrincipalPorEmpCodigo(Long empCodigo){
         return dao.getPrincipalPorEmpCodigo(empCodigo)
-                        .orElseThrow(() -> new IllegalStateException("Contato principal não encontrado"));
+                        .orElseThrow(() -> new IllegalArgumentException("Contato principal não encontrado"));
     }
     public ContatoDTO getByUsrCodigo(Long usrCodigo){
         return new ContatoDTO(dao.getByUsrCodigo(usrCodigo));
@@ -46,31 +54,52 @@ public class ContatoService {
     }
 
     public void salvarContato(ContatoDTO contatoDTO, UsuarioEntity user) {
-        ContatoEntity contato = salvar(contatoDTO);
-        usuarioContatoService.salvarUsuarioContato(contato, user);
+        try{
+            Optional.ofNullable(contatoDTO)
+                    .map(this::salvar)
+                    .ifPresent(c -> usuarioContatoService.salvarUsuarioContato(c, user));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar contato usuário");
+        }
     }
 
     @Transactional
     public void delete(Long usrCodigo) {
-        ContatoDTO contato = getByUsrCodigo(usrCodigo);
-        if(contato != null){
-            dao.delete(getById(contato.getCntCodigo()));
-            usuarioContatoService.delete(usrCodigo);
+        try{
+            Optional.ofNullable(getByUsrCodigo(usrCodigo))
+                    .ifPresent(contato -> {
+                        dao.deleteById(contato.getCntCodigo());
+                        usuarioContatoService.delete(usrCodigo);
+                    });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar contato usuário");
         }
     }
 
     public ContatoEntity salvarContatoEmpresa(ContatoDTO contatoDTO, EmpresaEntity empresa) {
-        ContatoEntity contato = salvar(contatoDTO);
-        empresaContatoService.salvarEmpresaContato(contato, empresa);
-        return contato;
+        try{
+            return Optional.ofNullable(contatoDTO)
+                    .map(this::salvar)
+                    .map(c -> {
+                        empresaContatoService.salvarEmpresaContato(c, empresa);
+                        return c;
+                    })
+                    .orElse(null);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar contato empresa");
+        }
     }
 
     @Transactional
     public void deleteEmpresa(Long empCodigo) {
-        ContatoEntity contato = getByIdPorEmpCodigo(empCodigo);
-        if(contato != null){
-            dao.delete(contato);
-            empresaContatoService.delete(empCodigo);
+        try{
+            Optional.ofNullable(getByIdPorEmpCodigo(empCodigo))
+                    .ifPresent(contato -> {
+                        dao.delete(contato);;
+                        empresaContatoService.delete(empCodigo);
+                    });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar contato empresa");
         }
     }
 

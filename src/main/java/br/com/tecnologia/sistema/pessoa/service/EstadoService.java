@@ -1,5 +1,6 @@
 package br.com.tecnologia.sistema.pessoa.service;
 
+import br.com.tecnologia.sistema.pessoa.dto.CidadeDTO;
 import br.com.tecnologia.sistema.pessoa.dto.EstadoCidadeDTO;
 import br.com.tecnologia.sistema.pessoa.dto.EstadoDTO;
 import br.com.tecnologia.sistema.pessoa.model.EstadoEntity;
@@ -21,11 +22,14 @@ public class EstadoService {
     private CidadeService cidadeService;
 
     public List<EstadoCidadeDTO> getAllPorImovelAtivo(){
-        List<EstadoCidadeDTO> estadoCidade = dao.getAllPorImvovelAtivo();
-        estadoCidade.parallelStream()
-                    .forEach(x -> x.getCidade()
-                               .addAll(cidadeService.getAllPorEstCodigo(x.getEstCodigo())));
-        return estadoCidade;
+        List<EstadoCidadeDTO> estados = dao.getAllPorImvovelAtivo();
+        estados.forEach(estado -> {
+            List<CidadeDTO> cidades = cidadeService.getAllPorEstCodigo(estado.getEstCodigo());
+            if (cidades != null && !cidades.isEmpty()) {
+                estado.getCidade().addAll(cidades);
+            }
+        });
+        return estados;
     }
 
     public List<EstadoDTO> getAllDTO() {

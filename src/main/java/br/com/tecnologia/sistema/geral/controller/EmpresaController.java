@@ -1,6 +1,7 @@
 package br.com.tecnologia.sistema.geral.controller;
 
 import br.com.tecnologia.sistema.geral.dto.EmpresaDTO;
+import br.com.tecnologia.sistema.geral.dto.EmpresaEnderecoDTO;
 import br.com.tecnologia.sistema.geral.service.EmpresaService;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
