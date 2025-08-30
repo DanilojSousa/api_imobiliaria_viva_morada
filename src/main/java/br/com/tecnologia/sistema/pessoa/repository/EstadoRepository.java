@@ -28,4 +28,6 @@ public interface EstadoRepository extends JpaRepository<EstadoEntity, Long> {
             " FROM EstadoEntity e " +
             " WHERE e.estCodigo > 0 order by e.estSigla asc")
     List<EstadoDTO> getAllDTO();
+
+    EstadoEntity findByEstCodigoIbge(Integer estCodigoIbge);
 }

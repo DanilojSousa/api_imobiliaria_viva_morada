@@ -13,6 +13,8 @@ public class EstadoEntity implements Serializable {
     private Long estCodigo;
     private String estDescricao;
     private String estSigla;
+    private Integer estCodigoIbge;
+    private RegiaoEstadoEntity regiaoEstado;
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "estado_seq")
@@ -42,6 +44,24 @@ public class EstadoEntity implements Serializable {
 
     public void setEstSigla(String estSigla) {
         this.estSigla = estSigla;
+    }
+
+    @Column(name = "est_codigo_ibge")
+    public Integer getEstCodigoIbge() {
+        return estCodigoIbge;
+    }
+
+    public void setEstCodigoIbge(Integer estCodigoIbge) {
+        this.estCodigoIbge = estCodigoIbge;
+    }
+    @ManyToOne
+    @JoinColumn(name="ree_codigo")
+    public RegiaoEstadoEntity getRegiaoEstado() {
+        return regiaoEstado;
+    }
+
+    public void setRegiaoEstado(RegiaoEstadoEntity regiaoEstado) {
+        this.regiaoEstado = regiaoEstado;
     }
 
     @Override

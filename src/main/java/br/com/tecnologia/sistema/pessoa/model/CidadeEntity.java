@@ -12,6 +12,8 @@ public class CidadeEntity implements Serializable {
 
     private Long cidCodigo;
     private String cidDescricao;
+    private Integer cidCodigoIbge;
+    private RegiaoCidadeEntity regiaoCidade;
     private EstadoEntity estado;
 
     @Id
@@ -34,6 +36,26 @@ public class CidadeEntity implements Serializable {
     public void setCidDescricao(String cidDescricao) {
         this.cidDescricao = cidDescricao;
     }
+
+    @Column(name = "cid_codigo_ibge")
+    public Integer getCidCodigoIbge() {
+        return cidCodigoIbge;
+    }
+
+    public void setCidCodigoIbge(Integer cidCodigoIbge) {
+        this.cidCodigoIbge = cidCodigoIbge;
+    }
+
+    @ManyToOne
+    @JoinColumn(name="rec_codigo")
+    public RegiaoCidadeEntity getRegiaoCidade() {
+        return regiaoCidade;
+    }
+
+    public void setRegiaoCidade(RegiaoCidadeEntity regiaoCidade) {
+        this.regiaoCidade = regiaoCidade;
+    }
+
     @ManyToOne
     @JoinColumn(name="est_codigo")
     public EstadoEntity getEstado() {

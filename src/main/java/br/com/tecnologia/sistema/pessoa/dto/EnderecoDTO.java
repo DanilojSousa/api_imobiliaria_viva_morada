@@ -1,5 +1,6 @@
 package br.com.tecnologia.sistema.pessoa.dto;
 
+import br.com.tecnologia.sistema.api.apiViaCep.ViaCepRetorno;
 import br.com.tecnologia.sistema.pessoa.model.EnderecoEntity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -29,4 +30,10 @@ public class EnderecoDTO {
         this.cidade = new CidadeDTO(endereco.getCidade());
     }
 
+    public EnderecoDTO(ViaCepRetorno viaCep) {
+        this.endEndereco = viaCep.getLogradouro();
+        this.endComplemento = viaCep.getComplemento();
+        this.endCep = viaCep.getCep();
+        this.endBairro = viaCep.getBairro();
+    }
 }
