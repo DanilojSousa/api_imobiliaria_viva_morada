@@ -47,4 +47,8 @@ public class EnderecoController {
         return ResponseEntity.ok(enderecoService.salvar(endereco));
     }
 
+    @GetMapping("/cep/{cep}")
+    public ResponseEntity<EnderecoDTO> buscarEnderecoViaCep(@PathVariable String cep){
+        return ResponseEntity.ok(enderecoService.buscarEnderecoViaCep(cep));
+    }
 }

@@ -1,5 +1,6 @@
 package br.com.tecnologia.sistema.pessoa.controller;
 
+import br.com.tecnologia.sistema.api.service.IbgeService;
 import br.com.tecnologia.sistema.pessoa.dto.EstadoCidadeDTO;
 import br.com.tecnologia.sistema.pessoa.service.EstadoService;
 import org.springframework.beans.factory.annotation.Autowired;
