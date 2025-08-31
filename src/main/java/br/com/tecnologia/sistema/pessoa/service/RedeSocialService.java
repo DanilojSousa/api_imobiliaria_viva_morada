@@ -15,6 +15,8 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class RedeSocialService {
 
@@ -22,30 +24,44 @@ public class RedeSocialService {
     private RedeSocialRepository dao;
     @Autowired
     private UsuarioRedeSocialService usuarioRedeSocialService;
-
+    @Autowired
+    private ModelMapper modelMapper;
     @Autowired
     private EmpresaRedeSocialService empresaRedeSocialService;
 
     public RedeSocialEntity salvar(RedeSocialDTO redeSocial){
-        ModelMapper modelMapper = new ModelMapper();
-        RedeSocialEntity rs = modelMapper.map(redeSocial, RedeSocialEntity.class);
-        return dao.save(rs);
+        try{
+            RedeSocialEntity rs = modelMapper.map(redeSocial, RedeSocialEntity.class);
+            return dao.save(rs);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar rede social");
+        }
     }
 
     public void salvarRedeSocial(RedeSocialDTO redeSocialDTO, UsuarioEntity user) {
-		RedeSocialEntity redeSocial = salvar(redeSocialDTO);
-		usuarioRedeSocialService.salvarUsuarioredeSocial(redeSocial, user);
+        try {
+            Optional.ofNullable(redeSocialDTO)
+                    .map(this::salvar)
+                    .ifPresent(rs -> usuarioRedeSocialService.salvarUsuarioRedeSocial(rs, user));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar a Rede social usuário");
+        }
     }
 
     public RedeSocialEntity getById(Long rsoCodigo){
         return dao.findById(rsoCodigo).orElse(null);
     }
     @Transactional
+
     public void delete(Long usrCodigo) {
-        RedeSocialEntity redeSocial = getByUsrCodigo(usrCodigo);
-        if(redeSocial != null){
-            dao.delete(redeSocial);
-            usuarioRedeSocialService.delete(usrCodigo);
+        try {
+            Optional.ofNullable(getByUsrCodigo(usrCodigo))
+                    .ifPresent(rs -> {
+                        dao.delete(rs);
+                        usuarioRedeSocialService.delete(usrCodigo);
+                    });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar rede social usuário");
         }
     }
 
@@ -54,20 +70,30 @@ public class RedeSocialService {
     }
 
     public RedeSocialEntity salvarRedeSocialEmpresa(RedeSocialDTO redeSocialDTO, EmpresaEntity empresa) {
-        if(redeSocialDTO.getRsoInstagram() != null) {
-            RedeSocialEntity redeSocial = salvar(redeSocialDTO);
-            empresaRedeSocialService.salvarEmpresaRedeSocial(redeSocial, empresa);
-            return redeSocial;
+        try {
+            Optional.ofNullable(redeSocialDTO)
+                    .filter(f -> f.getRsoInstagram() != null)
+                    .map(this::salvar)
+                    .map(rs -> {
+                        empresaRedeSocialService.salvarEmpresaRedeSocial(rs, empresa);
+                        return rs;
+                    });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar rede social empresa");
         }
-        return new RedeSocialEntity();
+        return null;
     }
 
     @Transactional
     public void deleteEmpresa(Long empCodigo) {
-        RedeSocialEntity redeSocial = getByIdPorEmpCodigo(empCodigo);
-        if(redeSocial != null){
-            dao.delete(redeSocial);
-            empresaRedeSocialService.delete(empCodigo);
+        try{
+            Optional.ofNullable(getByIdPorEmpCodigo(empCodigo))
+                    .ifPresent(rs -> {
+                        dao.delete(rs);
+                        empresaRedeSocialService.delete(empCodigo);
+                    });
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar rede social empresa");
         }
     }
 

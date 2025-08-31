@@ -9,6 +9,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class UsuarioEnderecoService {
 
@@ -26,24 +29,33 @@ public class UsuarioEnderecoService {
     public void delete(UsuarioEnderecoEntity usuarioEndereco){
         dao.delete(usuarioEndereco);
     }
+
     public UsuarioEnderecoEntity getById(Long useCodigo){
-        return dao.findById(useCodigo).orElse(null);
+        return dao.findById(useCodigo)
+                  .orElseThrow(() -> new IllegalArgumentException("Usuario endereço não encontrado"));
     }
 
     public void salvarEndereco(EnderecoEntity endereco, UsuarioEntity user) {
-        UsuarioEnderecoEntity userEnd = getByPorUsrCodigo(user.getUsrCodigo());
-        if(userEnd == null){
-            userEnd = new UsuarioEnderecoEntity();
+        Objects.requireNonNull(endereco, "Endereço não pode ser null");
+        Objects.requireNonNull(user, "Usuário não pode ser null");
+        try {
+            UsuarioEnderecoEntity userEnd = Optional.ofNullable(getByPorUsrCodigo(user.getUsrCodigo()))
+                                                    .orElseGet(UsuarioEnderecoEntity::new);
+            userEnd.setEndereco(endereco);
+            userEnd.setUsuario(user);
+            salva(userEnd);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar o usuario endereço");
         }
-        userEnd.setEndereco(endereco);
-        userEnd.setUsuario(user);
-        salva(userEnd);
     }
 
     public void deleteUsrCodigo(Long usrCodigo) {
-        UsuarioEnderecoEntity ue = getByPorUsrCodigo(usrCodigo);
-        if(ue != null){
-            delete(ue);
-        }
+        Optional.ofNullable(getByPorUsrCodigo(usrCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar o endereço");
+                        }
+                );
     }
 }

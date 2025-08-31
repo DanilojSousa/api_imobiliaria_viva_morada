@@ -20,8 +20,12 @@ public class LocalizacaoPraiaService {
     @Autowired
     private LocalizacaoPraiaRepository dao;
 
+    @Autowired
+    private ModelMapper modelMapper;
+
     public LocalizacaoPraiaEntity getById(Long lcpCodigo){
-        return dao.findById(lcpCodigo).orElse(null);
+        return dao.findById(lcpCodigo)
+                  .orElseThrow(() -> new IllegalArgumentException("Localizacao praia não encontrado"));
     }
 
     public LocalizacaoPraiaDTO getByIdDTO(Long lcpCodigo) {
@@ -42,8 +46,11 @@ public class LocalizacaoPraiaService {
     }
 
     public LocalizacaoPraiaDTO salvar(LocalizacaoPraiaDTO localizacaoPraia) {
-        ModelMapper modelMapper = new ModelMapper();
-        LocalizacaoPraiaEntity lp = modelMapper.map(localizacaoPraia, LocalizacaoPraiaEntity.class);
-        return new LocalizacaoPraiaDTO(dao.save(lp));
+        try {
+            LocalizacaoPraiaEntity lp = modelMapper.map(localizacaoPraia, LocalizacaoPraiaEntity.class);
+            return new LocalizacaoPraiaDTO(dao.save(lp));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar a localização praia");
+        }
     }
 }

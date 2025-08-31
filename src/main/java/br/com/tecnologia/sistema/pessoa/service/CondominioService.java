@@ -11,6 +11,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -18,9 +19,10 @@ public class CondominioService {
 
     @Autowired
     private CondominioRepository dao;
-
     @Autowired
     private EnderecoService enderecoService;
+    @Autowired
+    private ModelMapper modelMapper;
     public List<CondominioDTO> getAllPorEndCodigo(Long endCodigo) {
         return dao.getAllPorEndCodigo(endCodigo);
     }
@@ -33,18 +35,19 @@ public class CondominioService {
     }
 
     public CondominioDTO salvar(CondominioDTO condominio) {
-        ModelMapper modelMapper = new ModelMapper();
-        CondominioEntity c = modelMapper.map(condominio, CondominioEntity.class);
-        c.setEndereco(enderecoService.getById(condominio.getEndereco().getEndCodigo()));
-        return new CondominioDTO(dao.save(c));
+        try {
+            CondominioEntity c = modelMapper.map(condominio, CondominioEntity.class);
+            c.setEndereco(enderecoService.getById(condominio.getEndereco().getEndCodigo()));
+            return new CondominioDTO(dao.save(c));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Error ao salvar condominio");
+        }
     }
 
     public CondominioDTO getById(Long conCodigo) {
-        CondominioEntity condominio = dao.findById(conCodigo).orElse(null);
-        if(condominio != null){
-            return new CondominioDTO(condominio);
-        }
-        return new CondominioDTO();
+        return dao.findById(conCodigo)
+                  .map(entity -> modelMapper.map(entity, CondominioDTO.class))
+                  .orElseGet(CondominioDTO::new);
     }
 
     public Page<CondominioDTO> getAllPaginado(PaginacaoDTO paginacao) {
@@ -53,9 +56,6 @@ public class CondominioService {
     }
 
     public void delete(Long conCodigo) {
-        CondominioEntity condominio = dao.findById(conCodigo).orElse(null);
-        if(condominio != null){
-            dao.delete(condominio);
-        }
+        dao.findById(conCodigo).ifPresent(dao::delete);
     }
 }

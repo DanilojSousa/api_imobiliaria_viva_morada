@@ -18,7 +18,8 @@ public class SituacaoService {
     private SituacaoRepository dao;
 
     public SituacaoEntity findById(Long stcCodigo){
-        return dao.findById(stcCodigo).orElseThrow(() -> new IllegalStateException("Situação não encontrada"));
+        return dao.findById(stcCodigo)
+                  .orElseThrow(() -> new IllegalStateException("Situação não encontrada"));
     }
 
     public List<SituacaoDTO> getAll() {

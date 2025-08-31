@@ -55,6 +55,18 @@ public interface UsuarioRepository extends JpaRepository<UsuarioEntity, Long> {
 
 	@Query("SELECT new br.com.tecnologia.sistema.acesso.dto.UsuarioDTO(u)" +
 			" FROM UsuarioEntity u " +
+			" WHERE (:usrCodigo IS NOT NULL AND u.usrCodigo = :usrCodigo )" +
+			" order by u.usrCodigo asc ")
+	Page<UsuarioDTO> getAllPaginado(Pageable pageable, Long usrCodigo);
+
+	@Query("SELECT new br.com.tecnologia.sistema.acesso.dto.UsuarioDTO(u)" +
+			" FROM UsuarioEntity u " +
+			" WHERE (:usrNome IS NOT NULL AND lower(u.usrNome) like concat('%',lower(:usrNome),'%')) "+
+			"order by u.usrCodigo asc ")
+	Page<UsuarioDTO> getAllPaginado(Pageable pageable, String usrNome);
+
+	@Query("SELECT new br.com.tecnologia.sistema.acesso.dto.UsuarioDTO(u)" +
+			" FROM UsuarioEntity u " +
 			" WHERE u.usrCodigo > 0 order by u.usrNome asc ")
 	List<UsuarioDTO> getAll();
 
@@ -69,7 +81,7 @@ public interface UsuarioRepository extends JpaRepository<UsuarioEntity, Long> {
 	@Query(" SELECT u.usrImagem" +
 			" FROM UsuarioEntity u " +
 			" WHERE u.usrCodigo = :usrCodigo AND u.usrDelete = false ")
-    byte[] getByImagem(Integer usrCodigo);
+    byte[] getByImagem(Long usrCodigo);
 
 	@Query("SELECT u.usrImagem " +
 			" FROM UsuarioEntity u " +

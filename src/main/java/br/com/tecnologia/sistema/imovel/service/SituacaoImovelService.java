@@ -12,15 +12,18 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class SituacaoImovelService {
 
     @Autowired
     private SituacaoImovelRepository dao;
+    @Autowired
+    private ModelMapper modelMapper;
 
     public SituacaoImovelEntity getById(Long stiCodigo){
-        return dao.findById(stiCodigo).orElse(null);
+        return dao.findById(stiCodigo).orElseThrow(() -> new IllegalArgumentException("Situação imovel não foi encontrado"));
     }
 
     public SituacaoImovelDTO getByIdDTO(Long stiCodigo) {
@@ -33,7 +36,13 @@ public class SituacaoImovelService {
     }
 
     public void delete(Long stiCodigo) {
-        dao.delete(getById(stiCodigo));
+        Optional.ofNullable(getById(stiCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar situação imóvel");
+                        }
+                );
     }
 
     public List<SituacaoImovelDTO> getAll() {
@@ -41,8 +50,11 @@ public class SituacaoImovelService {
     }
 
     public SituacaoImovelDTO salvar(SituacaoImovelDTO situacaoImovel) {
-        ModelMapper modelMapper = new ModelMapper();
-        SituacaoImovelEntity si = modelMapper.map(situacaoImovel, SituacaoImovelEntity.class);
-        return new SituacaoImovelDTO(dao.save(si));
+        try {
+            SituacaoImovelEntity si = modelMapper.map(situacaoImovel, SituacaoImovelEntity.class);
+            return new SituacaoImovelDTO(dao.save(si));
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar a situação imovel");
+        }
     }
 }

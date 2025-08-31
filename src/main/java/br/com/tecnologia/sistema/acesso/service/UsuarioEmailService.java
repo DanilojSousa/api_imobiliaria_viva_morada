@@ -10,6 +10,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class UsuarioEmailService {
 
@@ -17,7 +20,11 @@ public class UsuarioEmailService {
     private UsuarioEmailRepository dao;
 
     public UsuarioEmailEntity salva(UsuarioEmailEntity usuarioEmail){
-        return dao.save(usuarioEmail);
+        try {
+            return dao.save(usuarioEmail);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Usuario email não encontrado");
+        }
     }
 
     public UsuarioEmailEntity getByPorEmaEmail(String emaEmail){
@@ -29,21 +36,28 @@ public class UsuarioEmailService {
     }
 
     public void salvarUsuarioEmail(EmailEntity email, UsuarioEntity user) {
-        UsuarioEmailEntity usuarioEmail = getByPorUsrCodigo(user.getUsrCodigo());
-        if(usuarioEmail == null){
-            usuarioEmail = new UsuarioEmailEntity();
+        Objects.requireNonNull(user, "Usuário não pode ser null");
+        Objects.requireNonNull(email, "Email não pode ser null");
+        try {
+            UsuarioEmailEntity usuarioEmail = Optional.ofNullable(getByPorUsrCodigo(user.getUsrCodigo())).orElseGet(UsuarioEmailEntity::new);
+
+            usuarioEmail.setUsuario(user);
+            usuarioEmail.setEmail(email);
+            salva(usuarioEmail);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar o usuario email");
         }
-        usuarioEmail.setUsuario(user);
-        usuarioEmail.setEmail(email);
-        salva(usuarioEmail);
     }
 
     @Transactional
     public void delete(Long  usrCodigo) {
-        UsuarioEmailEntity usuarioEmail = getByPorUsrCodigo(usrCodigo);
-        if(usuarioEmail != null) {
-            dao.delete(usuarioEmail);
-        }
+        Optional.ofNullable(getByPorUsrCodigo(usrCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar o usuário e-mail");
+                        }
+                );
     }
 
 

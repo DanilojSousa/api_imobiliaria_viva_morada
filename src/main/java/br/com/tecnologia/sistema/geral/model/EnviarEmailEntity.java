@@ -17,10 +17,12 @@ public class EnviarEmailEntity implements Serializable {
 	private String evmDestinatario;
 	private String evmAssunto;
 	private String evmConteudo;
-	private Boolean evmEnviado;
+	private boolean evmEnviado;
 	private Date evmData;
 	private Date evmDataEnvio;
-	private EmpresaEntity empresa;
+	private Long empCodigo;
+	private boolean evmCabecalho;
+	private boolean evmRodape;
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "enviar_email_seq")
@@ -60,11 +62,11 @@ public class EnviarEmailEntity implements Serializable {
 		this.evmConteudo = evmConteudo;
 	}
 	@Column(name = "evm_enviado", nullable = false)
-	public Boolean getEvmEnviado() {
+	public boolean getEvmEnviado() {
 		return evmEnviado;
 	}
 
-	public void setEvmEnviado(Boolean evmEnviado) {
+	public void setEvmEnviado(boolean evmEnviado) {
 		this.evmEnviado = evmEnviado;
 	}
 	@NotNull
@@ -87,14 +89,29 @@ public class EnviarEmailEntity implements Serializable {
 		this.evmDataEnvio = evmDataEnvio;
 	}
 
-	@ManyToOne
-	@JoinColumn(name = "emp_codigo")
-	public EmpresaEntity getEmpresa() {
-		return empresa;
+	@Column(name = "emp_codigo")
+	public Long getEmpCodigo() {
+		return empCodigo;
 	}
 
-	public void setEmpresa(EmpresaEntity empresa) {
-		this.empresa = empresa;
+	public void setEmpCodigo(Long empCodigo) {
+		this.empCodigo = empCodigo;
+	}
+	@Column(name = "evm_cabecalho")
+	public boolean isEvmCabecalho() {
+		return evmCabecalho;
+	}
+
+	public void setEvmCabecalho(boolean evmCabecalho) {
+		this.evmCabecalho = evmCabecalho;
+	}
+	@Column(name = "evm_rodape")
+	public boolean isEvmRodape() {
+		return evmRodape;
+	}
+
+	public void setEvmRodape(boolean evmRodape) {
+		this.evmRodape = evmRodape;
 	}
 
 	@Override

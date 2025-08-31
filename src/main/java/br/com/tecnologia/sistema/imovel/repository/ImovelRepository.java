@@ -95,9 +95,19 @@ public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
     Page<ImovelCardDTO> getAllCard(Pageable pageable);
 
     @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDTO(i) " +
-            " FROM ImovelEntity i" +
-            "   WHERE (:user = false OR i.usuario.usrCodigo = :usrCodigo)")
+            "FROM ImovelEntity i " +
+            "WHERE (:user = false OR i.usuario.usrCodigo = :usrCodigo) ")
     Page<ImovelDTO> filterImovelDetalhe(Pageable pageable, Long usrCodigo, Boolean user);
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDTO(i) " +
+            "FROM ImovelEntity i " +
+            "WHERE (:user = false OR i.usuario.usrCodigo = :usrCodigo) " +
+            "AND (:imvCodigo IS NOT NULL AND i.imvCodigo = :imvCodigo) " )
+    Page<ImovelDTO> filterImovelDetalhe(Pageable pageable, Long usrCodigo, Boolean user, Long imvCodigo);
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDTO(i) " +
+            "FROM ImovelEntity i " +
+            "WHERE (:user = false OR i.usuario.usrCodigo = :usrCodigo) " +
+            "AND (:imvDescricao IS NOT NULL AND LOWER(i.imvDescricao) LIKE LOWER(CONCAT('%', :imvDescricao, '%'))) ")
+    Page<ImovelDTO> filterImovelDetalhe(Pageable pageable, Long usrCodigo, Boolean user, String imvDescricao);
 
     @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelDashboardDTO(" +
             " sum(CASE WHEN i.imvAtivo = true THEN i.imvVisualizacao ELSE 0 END), " +

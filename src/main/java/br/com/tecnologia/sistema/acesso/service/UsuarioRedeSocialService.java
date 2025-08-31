@@ -8,6 +8,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+import java.util.Optional;
+
 @Service
 public class UsuarioRedeSocialService {
 
@@ -22,21 +25,28 @@ public class UsuarioRedeSocialService {
         return dao.getByPorUsrCodigo(usrCodigo);
     }
 
-    public void salvarUsuarioredeSocial(RedeSocialEntity redeSocial, UsuarioEntity user) {
-        UsuarioRedeSocialEntity usuarioRedeSocial = getByPorUsrCodigo(user.getUsrCodigo());
-        if(usuarioRedeSocial == null){
-            usuarioRedeSocial = new UsuarioRedeSocialEntity();
+    public void salvarUsuarioRedeSocial(RedeSocialEntity redeSocial, UsuarioEntity user) {
+        Objects.requireNonNull(redeSocial, "A rede Social não pode ser null");
+        Objects.requireNonNull(user, "O Usuário não pode ser null");
+        try {
+            UsuarioRedeSocialEntity usuarioRedeSocial = Optional.ofNullable(getByPorUsrCodigo(user.getUsrCodigo()))
+                                                                .orElseGet(UsuarioRedeSocialEntity::new);
+            usuarioRedeSocial.setUsuario(user);
+            usuarioRedeSocial.setRedeSocial(redeSocial);
+            salva(usuarioRedeSocial);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar o usuario rede social");
         }
-        usuarioRedeSocial.setUsuario(user);
-        usuarioRedeSocial.setRedeSocial(redeSocial);
-        salva(usuarioRedeSocial);
     }
 
     @Transactional
     public void delete(Long usrCodigo) {
-        UsuarioRedeSocialEntity usuarioRedeSocial = getByPorUsrCodigo(usrCodigo);
-        if(usuarioRedeSocial != null){
-            dao.delete(usuarioRedeSocial);
-        }
+        Optional.ofNullable(getByPorUsrCodigo(usrCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar a ede social");
+                        }
+                );
     }
 }

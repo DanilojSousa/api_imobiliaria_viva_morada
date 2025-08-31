@@ -1,6 +1,7 @@
 package br.com.tecnologia.sistema.geral.repository;
 
 import br.com.tecnologia.sistema.geral.dto.EmpresaDTO;
+import br.com.tecnologia.sistema.geral.dto.EmpresaEnderecoDTO;
 import br.com.tecnologia.sistema.geral.model.EmpresaEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -34,8 +35,8 @@ public interface EmpresaRepository extends JpaRepository<EmpresaEntity, Long> {
 
     @Query("SELECT new br.com.tecnologia.sistema.geral.dto.EmpresaDTO(e) " +
             " FROM EmpresaEntity e " +
-            " WHERE e.situacao.stcCodigo = 1")
-    List<EmpresaDTO> getByAtivo();
+            " WHERE e.situacao.stcCodigo = 1 ")
+    List<EmpresaDTO> getByAtivo(Pageable pageable);
 
     @Query("SELECT new br.com.tecnologia.sistema.geral.dto.EmpresaDTO(e, ec.contato, ers.redeSocial, ee.email, eed.endereco) " +
             " FROM EmpresaEntity e " +
@@ -44,13 +45,29 @@ public interface EmpresaRepository extends JpaRepository<EmpresaEntity, Long> {
             " INNER JOIN EmpresaEmailEntity ee on ee.empresa.empCodigo = e.empCodigo " +
             " INNER JOIN EmpresaEnderecoEntity eed on eed.empresa.empCodigo = e.empCodigo " +
             " WHERE e.situacao.stcCodigo = 1")
-    List<EmpresaDTO> getByAtivoCompleto();
+    List<EmpresaDTO> getByAtivoCompleto(Pageable pageable);
 
     @Query("SELECT e.empLogo FROM EmpresaEntity e " +
            "WHERE e.empCodigo = :empCodigo")
-    byte[] getByImagem(Integer empCodigo);
+    byte[] getByImagem(Long empCodigo);
 
     @Query("SELECT e.empIcone FROM EmpresaEntity e " +
             "WHERE e.empCodigo = :empCodigo")
     byte[] getByIcone(Integer empCodigo);
+
+    @Query("SELECT new br.com.tecnologia.sistema.geral.dto.EmpresaEnderecoDTO(en.endereco, co.contato, em.email)" +
+            " FROM EmpresaEntity e " +
+            " INNER JOIN EmpresaEnderecoEntity en ON en.empresa.empCodigo = e.empCodigo" +
+            " INNER JOIN EmpresaContatoEntity co ON co.empresa.empCodigo = e.empCodigo " +
+            " INNER JOIN EmpresaEmailEntity em ON em.empresa.empCodigo = e.empCodigo " +
+            " WHERE e.situacao.stcCodigo = 1 ")
+    EmpresaEnderecoDTO getByEmpresaEndereco();
+
+    @Query("SELECT e.empLogo FROM EmpresaEntity e " +
+           " WHERE e.situacao.stcCodigo = 1 ")
+    List<byte[]> getByImagemEmresaAtivo(Pageable pageable);
+
+    @Query("SELECT e.empIcone FROM EmpresaEntity e " +
+            " WHERE e.situacao.stcCodigo = 1 ")
+    List<byte[]> getByIconeEmresaAtivo(Pageable pageable);
 }

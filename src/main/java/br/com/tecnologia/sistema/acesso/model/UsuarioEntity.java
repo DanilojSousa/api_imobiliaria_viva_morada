@@ -30,7 +30,7 @@ public class UsuarioEntity implements UserDetails {
     private byte[] usrImagem;
     private Date usrDataRegistro;
     private SituacaoEntity situacao;
-    private Boolean usrDelete;
+    private boolean usrDelete;
     private EmpresaEntity empresa;
     private String id_google;
     private String usrCpf;
@@ -112,11 +112,11 @@ public class UsuarioEntity implements UserDetails {
     }
 
     @Column(name = "usr_delete", nullable = false)
-    public Boolean getUsrDelete() {
+    public boolean getUsrDelete() {
         return usrDelete;
     }
 
-    public void setUsrDelete(Boolean usrDelete) {
+    public void setUsrDelete(boolean usrDelete) {
         this.usrDelete = usrDelete;
     }
 

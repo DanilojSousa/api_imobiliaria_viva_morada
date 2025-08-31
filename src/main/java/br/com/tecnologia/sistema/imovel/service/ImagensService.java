@@ -12,9 +12,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Base64;
-import java.util.List;
+import java.util.*;
 
 
 @Service
@@ -22,21 +20,26 @@ public class ImagensService {
 
     @Autowired
     private ImagensRepository dao;
-
     @Autowired
     private ImovelImagensService imovelImagensService;
+    @Autowired
+    private ModelMapper modelMapper;
 
     @Transactional
     public ImagensEntity salvar(ImagensDTO imagensDTO){
-        ModelMapper modelMapper = new ModelMapper();
-        ImagensEntity imagens = modelMapper.map(imagensDTO, ImagensEntity.class);
-        return dao.save(imagens);
+        try {
+            ImagensEntity imagens = modelMapper.map(imagensDTO, ImagensEntity.class);
+            return dao.save(imagens);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salva imagens");
+        }
     }
     public List<ImagensDTO> getAllPorImvCodigoDTO(Long imvCodigo){
         return dao.getAllPorImvCodigoDTO(imvCodigo);
     }
+
     public ImagensEntity getById(Long imgCodigo){
-        return dao.findById(imgCodigo).orElse(null);
+        return dao.findById(imgCodigo).orElseThrow(() -> new IllegalArgumentException("Imagem não encontrada"));
     }
 
     public List<ImagensEntity> getAllPorImvCodigo(Long imvCodigo){
@@ -44,27 +47,50 @@ public class ImagensService {
     }
     @Transactional
     public void deletar(Long imgCodigo){
-        ImagensEntity imagens = getById(imgCodigo);
-        if(imagens != null){
-            dao.delete(imagens);
-        }
+        Optional.ofNullable(getById(imgCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar imagens");
+                        }
+                );
     }
 
-    public void deletarPorimvCodigo(Long imvCodigo){
-        List<ImovelImagensEntity> listaImovelImagens = imovelImagensService.getAllPorImvCodigo(imvCodigo);
-        listaImovelImagens.forEach(x-> imovelImagensService.deletar(x.getImiCodigo()));
-        listaImovelImagens.forEach(x -> deletar(getById(x.getImagens().getImgCodigo()).getImgCodigo()));
+    public void deletarPorImvCodigo(Long imvCodigo){
+        try {
+            List<ImovelImagensEntity> listaImovelImagens = Optional.ofNullable(imovelImagensService.getAllPorImvCodigo(imvCodigo))
+                    .orElse(Collections.emptyList());
+            List<ImagensEntity> listaImagens = Optional.ofNullable(getAllPorImvCodigo(imvCodigo))
+                    .orElse(Collections.emptyList());
+            if (!listaImovelImagens.isEmpty()) {
+                imovelImagensService.deletaAll(listaImovelImagens);
+            }
+            if (!listaImagens.isEmpty()) {
+                deletaAll(listaImagens);
+            }
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao deletar as imagens");
+        }
     }
     public List<ImagensCodigoDTO> getPorImvCodigo(Long imvCodigo){
         return dao.getPorImvCodigo(imvCodigo);
     }
 
-    public byte[] getImagemPorImvCodigo(Long imgCodigo) {
-        return dao.getImagemPorImvCodigo(imgCodigo);
+    public byte[] getImagemPorImgCodigo(Long imgCodigo) {
+        return dao.getImagemPorImgCodigo(imgCodigo);
     }
 
     public void salvarImagens(ImagensDTO img, ImovelEntity imovel) {
-        ImagensEntity imagens = salvar(img);
-        imovelImagensService.salvaImovlImagens(imagens, imovel, img.isImgPrincipal());
+        try {
+            ImagensEntity imagens = salvar(img);
+            imovelImagensService.salvaImovlImagens(imagens, imovel, img.isImgPrincipal());
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar as imagens");
+        }
     }
+
+    public void deletaAll(List<ImagensEntity> imagens){
+        dao.deleteAll(imagens);
+    }
+
 }

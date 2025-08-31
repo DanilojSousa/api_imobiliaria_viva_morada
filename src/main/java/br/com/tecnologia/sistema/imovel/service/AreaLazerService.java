@@ -12,12 +12,15 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AreaLazerService {
 
     @Autowired
     private AreaLazerRepository dao;
+    @Autowired
+    private ModelMapper modelMapper;
 
     public List<AreaLazerDTO> getAllPorImvCodigo(Long imvCodigo){
         return dao.getAllPorImvCodigo(imvCodigo);
@@ -26,10 +29,13 @@ public class AreaLazerService {
         return new AreaLazerDTO(salvar(areaLazerDTO));
     }
 
-    public AreaLazerEntity salvar(AreaLazerDTO areaLazerDTO){
-        ModelMapper modelMapper = new ModelMapper();
-        AreaLazerEntity al = modelMapper.map(areaLazerDTO, AreaLazerEntity.class);
-        return dao.save(al);
+    public AreaLazerEntity salvar(AreaLazerDTO areaLazerDTO) {
+        try{
+            AreaLazerEntity al = modelMapper.map(areaLazerDTO, AreaLazerEntity.class);
+            return dao.save(al);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Erro ao salvar area lazer");
+        }
     }
 
     public List<AreaLazerDTO> getAll() {
@@ -42,11 +48,17 @@ public class AreaLazerService {
     }
 
     public void delete(Long arlCodigo) {
-        dao.delete(getById(arlCodigo));
+        Optional.ofNullable(getById(arlCodigo))
+                .ifPresentOrElse(
+                        dao::delete,
+                        () -> {
+                            throw new IllegalArgumentException("Erro ao deletar Area lazer");
+                        }
+                );
     }
 
     public AreaLazerEntity getById(Long arlCodigo) {
-        return dao.findById(arlCodigo).orElse(null);
+        return dao.findById(arlCodigo).orElseThrow(() -> new IllegalArgumentException("Area lazer não encontrado"));
     }
 
     public AreaLazerDTO getByIdDTO(Long arlCodigo) {
