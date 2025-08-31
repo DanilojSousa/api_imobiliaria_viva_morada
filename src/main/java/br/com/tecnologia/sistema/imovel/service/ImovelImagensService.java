@@ -1,10 +1,12 @@
 package br.com.tecnologia.sistema.imovel.service;
 
-import br.com.tecnologia.sistema.imovel.model.ImagensEntity;
+import br.com.tecnologia.sistema.imovel.dto.ImovelImagensCodigoDTO;
+import br.com.tecnologia.sistema.imovel.dto.ImovelImagensDTO;
 import br.com.tecnologia.sistema.imovel.model.ImovelEntity;
 import br.com.tecnologia.sistema.imovel.model.ImovelImagensEntity;
 import br.com.tecnologia.sistema.imovel.repository.ImovelImagensRepository;
 import jakarta.transaction.Transactional;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +18,8 @@ public class ImovelImagensService {
 
     @Autowired
     private ImovelImagensRepository dao;
+    @Autowired
+    private ModelMapper modelMapper;
 
     @Transactional
     public ImovelImagensEntity salvar(ImovelImagensEntity imovelImagens){
@@ -28,7 +32,7 @@ public class ImovelImagensService {
 
     public ImovelImagensEntity getById(Long imiCodigo){
         return dao.findById(imiCodigo)
-                .orElseThrow(() -> new IllegalArgumentException("Imóvel imagens não foi encontrado"));
+                .orElseThrow(() -> new IllegalArgumentException("Imagem não foi encontrado"));
     }
 
     @Transactional
@@ -37,41 +41,50 @@ public class ImovelImagensService {
                 .ifPresentOrElse(
                         dao::delete,
                         () ->{
-                            throw new IllegalArgumentException("Erro ao deletar Imóvel Imagens");
+                            throw new IllegalArgumentException("Erro ao deletar  Imagem");
                         }
                 );
     }
 
-    public void getDeletePorImvCodigo(Long imvCodigo) {
-        dao.deleteAll(getAllPorImvCodigo(imvCodigo));
+    public void deletePorImvCodigo(Long imvCodigo) {
+        Optional.ofNullable(getAllPorImvCodigo(imvCodigo))
+                .ifPresentOrElse(
+                        this::deletaAll,
+                        () -> {
+                            throw new IllegalArgumentException(String.format("Erro ao deletar as imagens do imovel: %s", imvCodigo));
+                        }
+                );
     }
-
-    public void getDeletePorImvCodigoAndImgCodigo(Long imvCodigo, Long imgCodigo) {
-        var imiCodigo = getByImvCodigoAndImgCodigo(imvCodigo, imgCodigo).getImiCodigo();
-        deletar(imiCodigo);
-    }
-
-    private ImovelImagensEntity getByImvCodigoAndImgCodigo(Long imvCodigo, Long imgCodigo) {
-        return dao.getByImvCodigoAndImgCodigo(imvCodigo, imgCodigo);
-    }
-
-    public void salvaImovlImagens(ImagensEntity imagens, ImovelEntity imovel, boolean imgPrincipal) {
+    @Transactional
+    public void salvaImovelImagens(ImovelImagensDTO imovelImagensDTO, ImovelEntity imovel) {
         try{
-            ImovelImagensEntity imovelImagens = new ImovelImagensEntity();
-            imovelImagens.setImagens(imagens);
+            ImovelImagensEntity imovelImagens = modelMapper.map(imovelImagensDTO, ImovelImagensEntity.class);
             imovelImagens.setImovel(imovel);
-            imovelImagens.setImiPrincipal(imgPrincipal);
             salvar(imovelImagens);
         } catch (Exception e) {
-            throw new IllegalArgumentException("Erro ao salvar imóvel imagens");
+            throw new IllegalArgumentException("Erro ao salvar a imagem");
         }
     }
 
     public void deletaAll(List<ImovelImagensEntity> listaImovelImagens) {
-        try{
-            dao.deleteAll(listaImovelImagens);
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Erro ao deletar imóvel imagens");
-        }
+        Optional.ofNullable(listaImovelImagens)
+                .ifPresentOrElse(
+                        dao::deleteAll,
+                        () -> {
+                              throw  new IllegalArgumentException("Erro ao deletar as imagens");
+                        }
+                );
+    }
+
+    public List<ImovelImagensDTO> getAllPorImvCodigoDTO(Long imvCodigo){
+        return dao.getAllPorImvCodigoDTO(imvCodigo);
+    }
+
+    public List<ImovelImagensCodigoDTO> getPorImvCodigo(Long imvCodigo){
+        return dao.getPorImvCodigo(imvCodigo);
+    }
+
+    public byte[] getImagemPorImiCodigo(Long imiCodigo) {
+        return dao.getImagemPorImiCodigo(imiCodigo);
     }
 }

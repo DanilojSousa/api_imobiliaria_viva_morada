@@ -16,12 +16,12 @@ import java.util.List;
 @Repository
 public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
 
-    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imagens.imgCodigo) " +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imiCodigo) " +
             " FROM ImovelEntity i " +
             " inner join ImovelImagensEntity ii on ii.imovel.imvCodigo = i.imvCodigo " +
             " WHERE i.imvAtivo = true AND i.imvDestaque = true AND ii.imiPrincipal = true")
     Page<ImovelCardDTO>getAllDestaque(Pageable pageable);
-    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imagens.imgCodigo) " +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imiCodigo) " +
             " FROM ImovelEntity i " +
             " inner join ImovelImagensEntity ii on ii.imovel.imvCodigo = i.imvCodigo " +
             " WHERE i.imvAtivo = true AND ii.imiPrincipal = true order by i.imvData desc")
@@ -69,7 +69,7 @@ public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
             " WHERE i.imvAtivo = true ")
     List<TipoImovelEntity> getAllTipoImovel();
 
-    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelOportunidadeDTO(i, ii.imagens.imgCodigo) " +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelOportunidadeDTO(i, ii.imiCodigo) " +
             " FROM ImovelEntity i " +
             " inner join ImovelImagensEntity ii on ii.imovel.imvCodigo = i.imvCodigo " +
             " WHERE i.imvAtivo = true " +
@@ -88,7 +88,7 @@ public interface ImovelRepository extends JpaRepository<ImovelEntity, Long> {
             " WHERE i.imvCodigo = :imvCodigo")
     ImovelDTO getByIdDTO(Long imvCodigo);
 
-    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imagens.imgCodigo) " +
+    @Query("SELECT new br.com.tecnologia.sistema.imovel.dto.ImovelCardDTO(i, ii.imiCodigo) " +
             " FROM ImovelEntity i " +
             " inner join ImovelImagensEntity ii on ii.imovel.imvCodigo = i.imvCodigo " +
             " WHERE i.imvAtivo = true AND ii.imiPrincipal = true order by i.imvData desc")

@@ -46,8 +46,8 @@ public class ImovelDTO {
     private TipoImovelDTO tipoImovel;
     private EnderecoDTO endereco;
     private UsuarioDTO usuario;
-    private List<ImagensDTO> imagens;
-    private List<ImagensCodigoDTO> imagensCodigo;
+    private List<ImovelImagensDTO> imagens;
+    private List<ImovelImagensCodigoDTO> imagensCodigo;
     private List<ProximidadeDTO> proximidade;
     private List<AreaLazerDTO> areaLazer;
     private Long imvVisualizacao;

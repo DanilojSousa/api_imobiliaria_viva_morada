@@ -1,8 +1,6 @@
 package br.com.tecnologia.sistema.imovel.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -11,7 +9,7 @@ import java.util.Objects;
 public class ImovelImagensEntity implements Serializable {
 
     private Long imiCodigo;
-    private ImagensEntity imagens;
+    private byte[] imiImagem;
     private ImovelEntity imovel;
     private Boolean imiPrincipal;
 
@@ -25,15 +23,15 @@ public class ImovelImagensEntity implements Serializable {
     public void setImiCodigo(Long imiCodigo) {
         this.imiCodigo = imiCodigo;
     }
-    @ManyToOne
-    @JoinColumn(name="img_codigo")
-    public ImagensEntity getImagens() {
-        return imagens;
+    @Column(name = "imi_imagem")
+    public byte[] getImiImagem() {
+        return imiImagem;
     }
 
-    public void setImagens(ImagensEntity imagens) {
-        this.imagens = imagens;
+    public void setImiImagem(byte[] imiImagem) {
+        this.imiImagem = imiImagem;
     }
+
     @ManyToOne
     @JoinColumn(name="imv_codigo")
     public ImovelEntity getImovel() {
