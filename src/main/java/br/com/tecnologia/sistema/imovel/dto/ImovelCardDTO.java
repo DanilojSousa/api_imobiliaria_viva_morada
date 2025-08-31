@@ -25,10 +25,10 @@ public class ImovelCardDTO {
     private String usrNome;
     private String usrCreci;
     private String role;
-    private Long imgCodigo;
+    private Long imiCodigo;
 
     public ImovelCardDTO(){}
-    public ImovelCardDTO(ImovelEntity imovel, Long imgCodigo) {
+    public ImovelCardDTO(ImovelEntity imovel, Long imiCodigo) {
         this.imvCodigo = imovel.getImvCodigo();
         this.imvDescricao = imovel.getImvDescricao();
         this.imvDormitorio = imovel.getImvDormitorio();
@@ -46,6 +46,6 @@ public class ImovelCardDTO {
         this.usrNome = imovel.getUsuario().getUsrNome();
         this.usrCreci = imovel.getUsuario().getUsrCreci();
         this.role = imovel.getUsuario().getRole().name();
-        this.imgCodigo = imgCodigo;
+        this.imiCodigo = imiCodigo;
     }
 }

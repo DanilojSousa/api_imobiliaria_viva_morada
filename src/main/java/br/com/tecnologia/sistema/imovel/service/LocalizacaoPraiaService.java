@@ -2,7 +2,6 @@ package br.com.tecnologia.sistema.imovel.service;
 
 import br.com.tecnologia.sistema.imovel.dto.LocalizacaoPraiaDTO;
 import br.com.tecnologia.sistema.imovel.dto.PaginacaoDTO;
-import br.com.tecnologia.sistema.imovel.model.ImagensEntity;
 import br.com.tecnologia.sistema.imovel.model.LocalizacaoPraiaEntity;
 import br.com.tecnologia.sistema.imovel.repository.LocalizacaoPraiaRepository;
 import org.modelmapper.ModelMapper;

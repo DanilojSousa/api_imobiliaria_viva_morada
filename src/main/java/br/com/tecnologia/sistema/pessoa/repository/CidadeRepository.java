@@ -4,6 +4,7 @@ import br.com.tecnologia.sistema.pessoa.dto.CidadeDTO;
 import br.com.tecnologia.sistema.pessoa.model.CidadeEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,4 +25,6 @@ public interface CidadeRepository extends JpaRepository<CidadeEntity, Long> {
             " WHERE c.estado.estCodigo = :estCodigo " +
             " order by c.cidDescricao asc ")
     List<CidadeDTO> getAllPorEstCodigoGeral(Long estCodigo);
+
+    CidadeEntity findByCidCodigoIbge(Integer cidCodigoIbge);
 }

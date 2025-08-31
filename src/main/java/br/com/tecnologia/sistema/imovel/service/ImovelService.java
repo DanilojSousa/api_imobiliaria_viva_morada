@@ -28,8 +28,6 @@ public class ImovelService {
     @Autowired
     private ImovelRepository dao;
     @Autowired
-    private ImagensService imagensService;
-    @Autowired
     private ImovelImagensService imovelImagensService;
     @Autowired
     private TipoImovelService tipoImovelService;
@@ -67,7 +65,7 @@ public class ImovelService {
             ImovelEntity imovel = modelMapper.map(imovelDTO, ImovelEntity.class);
             //deletar imagens
             if (imovel.getImvCodigo() != null) {
-                imagensService.deletarPorImvCodigo(imovel.getImvCodigo());
+                imovelImagensService.deletePorImvCodigo(imovel.getImvCodigo());
             }
             imovel.setLocalizacaoPraia(
                     Optional.ofNullable(imovelDTO.getLocalizacaoPraia())
@@ -93,7 +91,7 @@ public class ImovelService {
             ImovelEntity imovelRetorno = dao.save(imovel);
 
             Optional.ofNullable(imovelDTO.getImagens())
-                    .ifPresent(lista -> lista.forEach(img -> imagensService.salvarImagens(img, imovelRetorno)));
+                    .ifPresent(lista -> lista.forEach(img -> imovelImagensService.salvaImovelImagens(img, imovelRetorno)));
 
             Optional.ofNullable(imovelDTO.getAreaLazer())
                     .filter(lista -> !lista.isEmpty())
@@ -120,7 +118,7 @@ public class ImovelService {
         try {
             Page<ImovelDTO> listaImovel = filterImovel(pesquisaFiltradaImovelDTO);
             listaImovel.forEach(imovel -> {
-                List<ImagensCodigoDTO> imagens = imagensService.getPorImvCodigo(imovel.getImvCodigo());
+                List<ImovelImagensCodigoDTO> imagens = imovelImagensService.getPorImvCodigo(imovel.getImvCodigo());
                 if (imagens != null && !imagens.isEmpty()) {
                     imovel.getImagensCodigo().addAll(imagens);
                 }
@@ -164,7 +162,7 @@ public class ImovelService {
     public ImovelDTO getById(Long imvCodigo) {
         try {
             ImovelDTO imovel = dao.getByIdDTO(imvCodigo);
-            List<ImagensCodigoDTO> imagens = imagensService.getPorImvCodigo(imvCodigo);
+            List<ImovelImagensCodigoDTO> imagens = imovelImagensService.getPorImvCodigo(imvCodigo);
             imovel.setImagensCodigo(imagens != null ? imagens : Collections.emptyList());
             adicionaAreLazer(imovel);
             adicionaProximidade(imovel);
@@ -199,7 +197,7 @@ public class ImovelService {
 
     public void delete(Long imvCodigo) {
         try {
-            imovelImagensService.getDeletePorImvCodigo(imvCodigo);
+            imovelImagensService.deletePorImvCodigo(imvCodigo);
             imovelAreaLazerService.deletePorImvCodigo(imvCodigo);
             imovelProximidadeService.delePorImvCOdigo(imvCodigo);
             Optional<ImovelEntity> imovel = dao.findById(imvCodigo);
@@ -219,7 +217,7 @@ public class ImovelService {
     }
 
     public ImovelDTO adicionaImagens(ImovelDTO imovel){
-        Optional.ofNullable(imagensService.getAllPorImvCodigoDTO(imovel.getImvCodigo()))
+        Optional.ofNullable(imovelImagensService.getAllPorImvCodigoDTO(imovel.getImvCodigo()))
                 .filter(imagens -> !imagens.isEmpty())
                 .ifPresent(imovel::setImagens);
         return imovel;

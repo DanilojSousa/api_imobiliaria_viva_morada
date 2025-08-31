@@ -1,5 +1,8 @@
 package br.com.tecnologia.sistema.pessoa.service;
 
+import br.com.tecnologia.sistema.api.apiViaCep.ViaCepRetorno;
+import br.com.tecnologia.sistema.api.service.ViaCepService;
+import br.com.tecnologia.sistema.pessoa.dto.CidadeDTO;
 import br.com.tecnologia.sistema.pessoa.dto.EnderecoDTO;
 import br.com.tecnologia.sistema.pessoa.model.EnderecoEntity;
 import br.com.tecnologia.sistema.pessoa.repository.EnderecoRepository;
@@ -21,6 +24,8 @@ public class EnderecoService {
     private EnderecoRepository dao;
     @Autowired
     private CidadeService cidadeService;
+    @Autowired
+    private ViaCepService viaCepService;
     @Autowired
     private ModelMapper modelMapper;
 
@@ -77,4 +82,19 @@ public class EnderecoService {
         return dao.getAll();
     }
 
+    public EnderecoDTO buscarEnderecoViaCep(String endCep) {
+        try {
+            ViaCepRetorno viaCep = viaCepService.buscarEnderecoViaCep(endCep);
+            if(viaCep == null || viaCep.getCep() == null){
+                throw new IllegalArgumentException("Endereço não encontrado para o CEP: " + endCep);
+            }
+            EnderecoDTO endereco = new EnderecoDTO(viaCep);
+            endereco.setCidade(new CidadeDTO(cidadeService.getByCodigoIbge(Integer.parseInt(viaCep.getIbge()))));
+            return endereco;
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new RuntimeException("Erro inesperado ao buscar endereço via CEP", e);
+        }
+    }
 }

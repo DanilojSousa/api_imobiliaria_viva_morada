@@ -2,15 +2,10 @@ package br.com.tecnologia.sistema.pessoa.service;
 
 import br.com.tecnologia.sistema.pessoa.dto.CidadeDTO;
 import br.com.tecnologia.sistema.pessoa.model.CidadeEntity;
-import br.com.tecnologia.sistema.pessoa.model.EstadoEntity;
 import br.com.tecnologia.sistema.pessoa.repository.CidadeRepository;
-import br.com.tecnologia.sistema.util.IbgeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class CidadeService {
@@ -31,4 +26,11 @@ public class CidadeService {
         return dao.getAllPorEstCodigoGeral(estCodigo);
     }
 
+    public CidadeEntity getByCodigoIbge(Integer cidCodigoIbge) {
+        return dao.findByCidCodigoIbge(cidCodigoIbge);
+    }
+
+    public CidadeEntity salva(CidadeEntity cidade) {
+        return dao.save(cidade);
+    }
 }
