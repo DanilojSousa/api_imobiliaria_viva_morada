@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: imobiliaria
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Torres56@@
+      POSTGRES_PASSWORD: *******
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -26,7 +26,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/imobiliaria
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: Torres56@@
+      SPRING_DATASOURCE_PASSWORD: *******
     depends_on:
       postgres-db:
         condition: service_healthy

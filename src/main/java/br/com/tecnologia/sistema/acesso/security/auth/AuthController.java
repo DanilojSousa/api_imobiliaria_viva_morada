@@ -5,6 +5,7 @@ import br.com.tecnologia.sistema.acesso.security.DTO.AuthenticationResponse;
 import br.com.tecnologia.sistema.acesso.security.token.TokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

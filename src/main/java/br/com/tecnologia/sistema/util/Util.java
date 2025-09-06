@@ -102,7 +102,7 @@ public class Util {
 		try {
 			if (imagem == null || imagem.length == 0) {
 				// Garante que não vai tentar converter nada inválido
-				return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+				return null;
 			}
 
 			String formato = detectarFormato(imagem); // "png" ou "jpg"
